@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Robota-RSI: Toward Unified Harness Pre-Training, Consolidation, and Post-Training for Robot-Use Agents."
+    />
+    <meta name="theme-color" content="#f8faf7" />
+    <title>Robota-RSI</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --background: #f8faf7;
+        --surface: #ffffff;
+        --text: #17221b;
+        --muted: #58645b;
+        --line: #dde5da;
+        --green: #76b900;
+        --green-light: #e8f5d4;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        background: var(--background);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      main {
+        width: min(100% - 3rem, 68rem);
+        min-height: 100svh;
+        margin-inline: auto;
+        padding-block: clamp(4rem, 12vh, 8rem) 2rem;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .intro { max-width: 62rem; }
+
+      .accent {
+        width: 3.5rem;
+        height: 0.3rem;
+        margin-bottom: 2rem;
+        background: var(--green);
+        border-radius: 1rem;
+      }
+
+      h1 {
+        margin: 0 0 1.6rem;
+        font-size: clamp(3.4rem, 8vw, 6.25rem);
+        font-weight: 650;
+        line-height: 1;
+        letter-spacing: -0.065em;
+      }
+
+      h1 span { color: #49740b; }
+
+      .subtitle {
+        max-width: 59rem;
+        margin: 0;
+        font-size: clamp(1.6rem, 3.2vw, 2.5rem);
+        font-weight: 450;
+        line-height: 1.3;
+        letter-spacing: -0.025em;
+        text-wrap: balance;
+      }
+
+      .description {
+        max-width: 44rem;
+        margin: 1.8rem 0 0;
+        color: var(--muted);
+        font-size: 1.125rem;
+        line-height: 1.7;
+      }
+
+      .stages {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        margin: 3.5rem 0 4rem;
+        padding: 0;
+        list-style: none;
+        border-block: 1px solid var(--line);
+      }
+
+      .stages li {
+        position: relative;
+        padding: 1.5rem 1.25rem;
+        font-size: 1rem;
+        font-weight: 550;
+        line-height: 1.5;
+        text-align: center;
+      }
+
+      .stages li:first-child { background: var(--green-light); }
+
+      .stages li + li { border-left: 1px solid var(--line); }
+
+      .stages li + li::before {
+        content: "→";
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 1.6rem;
+        height: 1.6rem;
+        background: var(--background);
+        color: var(--muted);
+        font-weight: 400;
+        transform: translate(-50%, -50%);
+      }
+
+      footer {
+        margin-top: auto;
+        padding-block: 1.25rem;
+        border-top: 1px solid var(--line);
+      }
+
+      footer p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 1rem;
+        line-height: 1.6;
+      }
+
+      @media (max-width: 40rem) {
+        main {
+          width: min(100% - 2.5rem, 68rem);
+          padding-top: 3.5rem;
+        }
+
+        .stages {
+          grid-template-columns: 1fr;
+          margin-block: 2.5rem 3rem;
+        }
+
+        .stages li { padding: 1.2rem; }
+
+        .stages li + li {
+          border-top: 1px solid var(--line);
+          border-left: 0;
+        }
+
+        .stages li + li::before {
+          content: "↓";
+          top: 0;
+          left: 50%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header class="intro">
+        <div class="accent" aria-hidden="true"></div>
+        <h1>Robota<span>-RSI</span></h1>
+        <p class="subtitle">Toward Unified Harness Pre-Training, Consolidation, and Post-Training for Robot-Use Agents</p>
+        <p class="description">Pre-train one shared harness, consolidate its tools into reusable skills, and adapt it to downstream robot tasks.</p>
+      </header>
+
+      <ol class="stages" aria-label="Research workflow">
+        <li>Harness pre-training</li>
+        <li>Harness consolidation</li>
+        <li>Harness post-training</li>
+      </ol>
+
+      <footer>
+        <p>Project materials will be added soon.</p>
+      </footer>
+    </main>
+  </body>
+</html>
