@@ -15,3 +15,111 @@
 @media(max-width:420px){.evidence-pair{gap:10px!important}.evidence-pair>div{padding:11px}.shared-steps{grid-template-columns:1fr}.shared-steps b{font-size:14px}.shared-steps span{font-size:12px}.transfer-route{grid-template-columns:1fr;gap:8px}.route-source,.route-target{padding:13px;text-align:center}.route-source b,.route-target b{font-size:14px}.route-source small{font-size:11px}.route-link{min-height:45px;gap:5px}.route-link span{font-size:11px}.route-link i{display:block;transform:rotate(90deg);font-size:24px;line-height:1}.route-target b+b{padding-top:6px;margin-top:3px}.contract-call b{font-size:15px}.contract-skill>div{gap:10px}.contract-skill b{font-size:14px}}
 .libero-results .libero-cost{display:grid;gap:4px}.libero-cost b{white-space:nowrap}
 @media(max-width:640px){.libero-results .tbl td:first-child,.libero-results .tbl th:first-child{width:44%}.libero-results .tbl th:nth-child(2){width:38%}.libero-results .tbl th:nth-child(3){width:18%}}
+
+/* Give demonstrations room without widening the reading column. */
+.skill-examples,.vgrid,.libero-player{margin-block:28px 32px}
+.skill-examples{gap:20px;align-items:stretch}
+.skill-examples figure{padding:10px;border-radius:16px}
+.skill-examples figcaption{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:9px 12px;margin:13px 4px 5px}
+.skill-examples .case-label{font-size:12px;line-height:1.45}
+.skill-examples figcaption>b{font-size:25px;line-height:1.15;letter-spacing:-.035em;margin:0;white-space:nowrap}
+.skill-examples figcaption p{grid-column:1/-1;font-size:13px;line-height:1.6}
+.vgrid{align-items:start}
+.vgrid figcaption,.libero-pair figcaption{padding-inline:2px}
+.libero-player{padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.libero-tabs{width:fit-content;margin:0 0 16px;padding:4px;gap:3px;border:1px solid var(--line);border-radius:999px;background:var(--bg)}
+.libero-tabs button{min-height:38px;padding:7px 15px;border-color:transparent;background:transparent}
+.libero-tabs button[aria-selected="true"]{background:var(--g-soft);border-color:var(--g)}
+.libero-tabs button:focus-visible{outline:2px solid var(--g-text);outline-offset:2px}
+.libero-pair{gap:18px}
+.libero-pair figcaption{font-size:13px;line-height:1.5;font-weight:500;color:var(--ink-2);margin-top:9px}
+.player-caption{font-size:12px;line-height:1.55;margin:14px 2px 0}
+.transfer-demo video{max-width:580px}
+.transfer-demo figcaption{max-width:580px}
+@media(min-width:1200px){
+ .skill-examples,.vgrid,.libero-player{width:calc(100% + min(144px,(100vw - 1020px)/2))}
+}
+
+/* Consistent figure details and table rhythm. */
+.pretraining-flow,.skill-contract,.inherited-case,.transfer-routes,.resource-pair,.libero-results{line-height:1.5}
+.pretraining-flow+figcaption,.skill-contract+figcaption{margin-top:11px}
+.shared-output{padding:15px}
+.source-branches{row-gap:6px}
+.loop-return{margin-top:14px}
+.pattern-explain{margin-top:18px;padding-top:14px;line-height:1.65}
+.inherited-case{gap:24px;align-items:center}
+.inherited-case img{height:auto;aspect-ratio:4/3;object-position:70% center}
+.inherited-case li{line-height:1.55;margin-bottom:15px}
+.transfer-routes{gap:14px}
+.transfer-route{grid-template-columns:minmax(0,1fr) 116px minmax(0,1fr)}
+.route-source,.route-target{padding:14px 16px}
+.route-source small{line-height:1.4}
+.route-link span{line-height:1.45}
+.resource-pair{gap:24px}
+.resource-pair b{font-variant-numeric:tabular-nums}
+.resource-pair>div+div{padding-left:24px}
+.libero-results{gap:22px}
+.libero-results>div+div{padding-top:22px}
+.libero-results>div>p{margin-bottom:10px}
+.libero-results .libero-cost{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 10px;margin-top:13px}
+.tbl.compact-table{font-variant-numeric:tabular-nums}
+.tbl.compact-table th{font-size:12px;line-height:1.4;color:var(--muted);vertical-align:bottom;padding:11px 10px}
+.tbl.compact-table td{font-size:14px;line-height:1.45;padding:12px 10px}
+.tbl.compact-table tr:last-child td{border-bottom:0}
+.tbl.compact-table td.us{font-weight:600}
+
+@media(max-width:640px){
+ .skill-examples,.vgrid,.libero-player{margin-block:24px 28px}
+ .skill-examples{gap:18px}
+ .skill-examples figcaption{gap:9px 10px;margin:12px 2px 3px}
+ .skill-examples figcaption>b{font-size:24px}
+ .skill-examples figcaption p{font-size:13.5px;line-height:1.55}
+ .skill-examples .case-label{font-size:11.5px}
+ .vgrid{gap:20px}
+ .libero-player{padding:12px;border-radius:16px}
+ .libero-tabs{margin-bottom:14px;max-width:100%;gap:2px}
+ .libero-tabs button{font-size:12px;min-height:38px;padding:7px 12px}
+ .libero-pair{gap:18px}
+ .libero-pair figcaption{font-size:12.5px;line-height:1.45;margin-top:7px}
+ .player-caption{font-size:12px;margin-top:13px}
+ .inherited-case{gap:18px;align-items:start}
+ .inherited-case img{aspect-ratio:16/9;object-position:center}
+ .inherited-case li{font-size:13px;line-height:1.55;margin-bottom:13px}
+ .transfer-routes{gap:17px}
+ .transfer-route{grid-template-columns:minmax(0,1fr) 27px minmax(0,1fr);gap:7px 0;align-items:stretch}
+ .route-source,.route-target{grid-row:2;padding:11px 10px;text-align:left;gap:5px}
+ .route-source{grid-column:1}.route-target{grid-column:3}
+ .route-source b,.route-target b{font-size:13px;line-height:1.35}
+ .route-source small{font-size:10.5px;line-height:1.4}
+ .route-link{display:contents}
+ .route-link span{grid-column:1/-1;grid-row:1;display:block;text-align:center;font-size:11px;line-height:1.4}
+ .route-link i{grid-row:2;grid-column:2;align-self:center;justify-self:center;font-size:22px;line-height:1;transform:none}
+ .route-target b+b{padding-top:7px;margin-top:2px}
+ .resource-pair{gap:15px}
+ .resource-pair>div{gap:6px}
+ .resource-pair>div+div{padding-left:0;padding-top:15px}
+ .resource-pair b{font-size:27px}
+ .resource-pair span{font-size:12px}
+ .resource-pair em{font-size:12px}
+ .tbl.compact-table th{font-size:10.5px;line-height:1.4;padding:10px 7px}
+ .tbl.compact-table td{font-size:12.5px;line-height:1.45;padding:11px 7px}
+ .libero-results{gap:20px}
+ .libero-results>div+div{padding-top:20px}
+ .libero-results h4{font-size:17px}
+ .libero-results>div>p{font-size:11.5px;line-height:1.5}
+ .libero-results .libero-cost{font-size:12px}
+}
+@media(max-width:360px){
+ .skill-examples figcaption>b{font-size:22px}
+ .skill-examples figcaption p{font-size:13px}
+ .skill-examples .case-label{font-size:11px}
+ .libero-player{padding:10px}
+ .libero-tabs{width:100%}
+ .libero-tabs button{flex:1;padding-inline:7px;font-size:11.5px}
+ .route-source,.route-target{padding:10px 9px}
+ .route-source b,.route-target b{font-size:12px}
+ .route-source small{font-size:10px}
+ .tbl.compact-table th{font-size:10px;padding-inline:6px}
+ .tbl.compact-table td{font-size:12px;padding-inline:6px}
+ .resource-pair b{font-size:25px}
+}
