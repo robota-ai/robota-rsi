@@ -386,15 +386,15 @@ function plateMesh(parent,w,h,d,fill,edge){var g=new T.Group(),m=new T.Mesh(new 
     direct:{capL:"Opus 5.5",subL:"without a harness",subR:"Robota-Harness native skill calls",nL:43,nR:15,thinkL:.12,
       rows:[["minutes",12.65,5.19,2],["model cost ($)",1.372,.519,3]],dur:[12.65,5.19],
       say:"<b>Without a harness: 12.65 minutes per episode.</b> Robota-Harness: 5.19 minutes, and $0.519 instead of $1.372 in model cost.",
-      note:"Opus 5.5, per-episode means over the 28 layouts solved both with and without the harness; motion is schematic."},
+      note:"Opus 5.5, per-episode means over 28 jointly successful layouts."},
     pre:{capL:"Harness Pre-training",subL:"programs over shared tools",subR:"Robota-Harness native skill calls",nL:6,nR:18,thinkL:.62,
       rows:[["output tokens",18046,5846,0],["minutes",10.12,6.81,2],["decisions",6.35,17.99,2]],dur:[10.12,6.81],
       say:"<b>Shorter outputs, lower execution cost.</b> Consolidation reduces mean output from 18,046 to 5,846 tokens and completion time from 10.12 to 6.81 minutes.",
-      note:"Schematic motion with per-episode means over 101 layouts solved by both Opus 5.5 harnesses."},
+      note:"Opus 5.5, per-episode means over 101 layouts solved by both learned harnesses."},
     pear:{capL:"PEAR",subL:"Opus-pretrained harness, transferred",subR:"PEAR, Robota-Harness transferred",nL:10,nR:15,thinkL:.4,
       rows:[["total tokens (M)",1.440,.476,3],["control steps",422.1,293.0,1]],dur:[422.1,293.0],
       say:"<b>PEAR: 66.9% fewer tokens</b> (1.44M → 0.48M) and 30.6% fewer native control steps after consolidation.",
-      note:"PEAR, per-episode means over the 32 layouts solved by both transferred harnesses; run length follows control steps, motion is schematic."}
+      note:"PEAR, per-episode means over 32 layouts solved by both transferred harnesses. Animation length follows control steps."}
   };
   var BASE=new T.Vector3(-.36,0,-.16),A0=P(-.24,.3,-.02),PATH=[A0,P(-.12,.2,.08),P(-.12,.025,.08),P(-.12,.2,.08),P(.14,.2,.08),P(.14,.065,.08),P(.14,.2,.08),A0];
   var GRIP=[{s:2,w:.05,attach:true},{s:5,w:.09,attach:false}];
