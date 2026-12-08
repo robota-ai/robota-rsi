@@ -704,21 +704,20 @@ figcaption{font-size:13px;line-height:1.55;margin-top:10px}
     </section>
     <section class="sec" id="models">
       <h2>6. Transfer across backbones</h2>
-      <p>The Opus 5.5 pretrained strategy and library transfer unchanged to <b>PEAR</b> and <b>GPT-6.2 Astra</b>, improving success on both. Consolidation adds further gains through direct transfer or refinement with the target model.</p>
+      <p>The pretrained harness and consolidated Robota-Harness both transfer unchanged from Opus 5.5 to <b>PEAR</b> and <b>GPT-6.2 Astra</b>.</p>
       <h3 id="transfer-routes">What transfers unchanged?</h3>
       <figure class="rv"><div class="fig transfer-routes">
         <div class="transfer-route"><div class="route-source"><small>Learned with Opus 5.5</small><b>Pretrained harness</b></div><div class="route-link"><span>Direct transfer</span><i aria-hidden="true">→</i></div><div class="route-target"><b>PEAR</b><b>GPT-6.2 Astra</b></div></div>
-        <div class="transfer-route"><div class="route-source consolidated"><small>Consolidated with Opus 5.5</small><b>Robota-Harness</b></div><div class="route-link"><span>Direct transfer</span><i aria-hidden="true">→</i></div><div class="route-target"><b>GPT-6.2 Astra</b><b>Kimi K3.1 Pro</b></div></div>
-        <div class="transfer-route"><div class="route-source"><small>Transferred from Opus 5.5</small><b>Opus-pretrained harness on PEAR</b></div><div class="route-link"><span>Consolidation<br>with PEAR feedback</span><i aria-hidden="true">→</i></div><div class="route-target consolidated"><b>PEAR +<br>Robota-Harness</b></div></div>
-      </div><figcaption><b>Transfer routes.</b> Astra and Kimi reuse the Opus-consolidated harness directly. PEAR uses consolidation with its own feedback.</figcaption></figure>
+        <div class="transfer-route"><div class="route-source consolidated"><small>Consolidated with Opus 5.5</small><b>Robota-Harness</b></div><div class="route-link"><span>Direct transfer</span><i aria-hidden="true">→</i></div><div class="route-target"><b>PEAR</b><b>GPT-6.2 Astra</b><b>Kimi K3.1 Pro</b></div></div>
+      </div><figcaption><b>Transfer routes.</b> The strategy and tools learned with Opus 5.5 are reused unchanged by other models.</figcaption></figure>
       <figure class="rv"><div class="fig tw"><table class="tbl compact-table">
         <thead><tr><th>Harness setting</th><th class="r">PEAR success</th><th class="r">GPT-6.2 Astra success</th></tr></thead>
         <tbody><tr><td>Without harness</td><td class="r">2.1%</td><td class="r">40.0%</td></tr>
         <tr><td>Harness Pre-training</td><td class="r">16.8%</td><td class="r">48.5%</td></tr>
         <tr><td><b>Robota-Harness</b></td><td class="r us">24.4%</td><td class="r us">65.3%</td></tr></tbody>
       </table></div><figcaption><b>RoboDojo backbone transfer.</b> Success over 340 episodes per setting across 34 configurations.</figcaption></figure>
-      <p>Beyond the gains from pre-training, consolidation adds <b>7.6 percentage points</b> on PEAR and <b>16.8 points</b> on GPT-6.2 Astra. Both Astra harnesses transfer directly from Opus 5.5 without Astra-specific RSI.</p>
-      <figure class="rv"><div class="fig resource-pair"><div><span>Total tokens per episode</span><b>1.440M <i>→</i> 0.476M</b><em>66.9% lower</em></div><div><span>Native control steps</span><b>422.1 <i>→</i> 293.0</b><em>30.6% fewer</em></div></div><figcaption><b>PEAR execution resources.</b> Means over 32 layouts solved by both learned harnesses, before and after consolidation with PEAR feedback.</figcaption></figure>
+      <p>Beyond the gains from pre-training, consolidation with Opus 5.5 adds <b>7.6 percentage points</b> on PEAR and <b>16.8 points</b> on GPT-6.2 Astra through direct harness transfer.</p>
+      <figure class="rv"><div class="fig resource-pair"><div><span>Total tokens per episode</span><b>1.440M <i>→</i> 0.476M</b><em>66.9% lower</em></div><div><span>Native control steps</span><b>422.1 <i>→</i> 293.0</b><em>30.6% fewer</em></div></div><figcaption><b>PEAR execution resources.</b> Means over 32 layouts solved by both transferred harnesses, comparing the pretrained and consolidated versions.</figcaption></figure>
       <p>Direct transfer to <b>Kimi K3.1 Pro</b> raises success from 19/340 (5.6%) to 86/340 (25.3%), without Kimi-specific RSI. GPT-6.2 Astra solves 81 of Kimi's 86 successful episodes with the same harness.</p>
       <figure class="rv transfer-demo"><video data-src="assets/pear_stack_L14.mp4" poster="assets/pear_stack_L14_poster.png" controls muted playsinline loop preload="none" data-auto aria-label="PEAR executes a block-stacking task with Robota-Harness"></video><figcaption><b>Shared tools with PEAR.</b> PEAR uses Robota-Harness to stack blocks in RoboDojo.</figcaption></figure>
       <h3 id="libero">Transfer to LIBERO</h3>

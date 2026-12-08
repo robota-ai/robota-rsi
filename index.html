@@ -1117,7 +1117,7 @@ footer .cite{max-width:900px;margin-inline:auto}
     <div class="stats">
       <div class="stat rv"><div class="sv"><span class="cnt">49.4</span>%</div><div class="sl">Opus 5.5 + Robota-Harness<small>RoboDojo success, up from 9.1% without harness</small></div></div>
       <div class="stat rv" style="--d:.08s"><div class="sv"><span class="cnt">65.3</span>%</div><div class="sl">GPT-6.2 Astra + Robota-Harness<small>Direct transfer from Opus 5.5, up from 40.0%</small></div></div>
-      <div class="stat rv" style="--d:.16s"><div class="sv"><span class="cnt">24.4</span>%</div><div class="sl">PEAR + Robota-Harness<small>Up from 2.1% without harness</small></div></div>
+      <div class="stat rv" style="--d:.16s"><div class="sv"><span class="cnt">24.4</span>%</div><div class="sl">PEAR + Robota-Harness<small>Direct transfer from Opus 5.5, up from 2.1%</small></div></div>
       <div class="stat rv" style="--d:.24s"><div class="sv"><span class="cnt">1.49</span>×</div><div class="sl">Faster after consolidation<small>Opus 5.5, on 101 jointly successful layouts</small></div></div>
     </div>
   </div>
@@ -1194,7 +1194,7 @@ footer .cite{max-width:900px;margin-inline:auto}
 <section class="band" id="results">
   <div class="wrap">
     <div class="s-head center rv"><h2>Results on RoboDojo.</h2><p class="lede">340 episodes per setting. One shared strategy and library across 34 RoboDojo configurations.</p></div>
-    <div class="rprose rv"><p>The pretrained harness transfers directly from Opus 5.5 to PEAR and GPT-6.2 Astra. Astra also uses the Opus-consolidated Robota-Harness unchanged. PEAR uses its own feedback during consolidation.</p></div>
+    <div class="rprose rv"><p>The pretrained harness and consolidated Robota-Harness both transfer unchanged from Opus 5.5 to PEAR and GPT-6.2 Astra.</p></div>
     <div class="tw rv" tabindex="0" role="region" aria-label="RoboDojo results"><table id="rtab"><thead><tr><th>Model</th><th>Harness setting</th><th class="r">Success</th><th class="r">Task score</th></tr></thead><tbody>
       <tr><td>Opus 5.5</td><td>Without harness</td><td class="r">9.1%</td><td class="r">0.117</td></tr>
       <tr><td>Opus 5.5</td><td>Harness Pre-training</td><td class="r">38.5%</td><td class="r">0.485</td></tr>
