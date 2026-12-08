@@ -131,6 +131,9 @@ sup.n a{text-decoration:none;color:var(--muted)}
 .htitle{position:absolute;left:clamp(16px,2.2vw,30px);right:14px;bottom:clamp(14px,2.2vw,28px);z-index:5;pointer-events:none}
 .hero .htitle h1{font-size:clamp(36px,4.6vw,72px);margin:0;line-height:.92}
 .hero .htitle .tag{margin-top:8px;font-size:clamp(18px,2vw,30px)}
+.hwm{position:absolute;top:clamp(9px,1.3vw,14px);right:clamp(10px,1.4vw,16px);z-index:5;pointer-events:none;padding:3px 7px;border-radius:6px;background:rgba(0,0,0,.28);font:500 10.5px/1.2 var(--mono);letter-spacing:.03em;color:rgba(255,255,255,.78)}
+.hface .hwm{transition:opacity .6s var(--ease)}
+.hface.side .hwm{opacity:0}
 .hside{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:14px;min-width:0}
 .hboard{position:relative;border-radius:26px;overflow:hidden;min-height:200px;background:radial-gradient(85% 75% at 50% 58%,#142409 0%,#080808 72%);box-shadow:0 0 0 1px #1d1d1d}
 .hboard canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -842,7 +845,7 @@ footer .authnote{margin-top:6px}
       <div class="hdeck">
         <div class="hface front" data-i="0">
           <div class="hgrid">
-            <div class="hmain" role="img" aria-label="Two robot arms tile the NVIDIA logo"><canvas class="cvM"></canvas>
+            <div class="hmain" role="img" aria-label="Two robot arms tile the NVIDIA logo"><canvas class="cvM"></canvas><span class="hwm" aria-hidden="true">96× speed</span>
               <span class="hlogo" aria-hidden="true"><img src="assets/nvidia-logo-vert.svg" alt="" onerror="this.parentNode.remove()"></span>
               <div class="htitle"><h1>Robota-RSI</h1><p class="tag">Towards a unified, efficient harness.</p></div></div>
             <div class="hside">
@@ -854,7 +857,7 @@ footer .authnote{margin-top:6px}
         </div>
         <div class="hface side" data-i="1">
           <div class="hgrid">
-            <div class="hmain" role="img" aria-label="Two robot arms play mahjong: a kong of Easts, then the winning Red Dragon"><canvas class="cvM"></canvas>
+            <div class="hmain" role="img" aria-label="Two robot arms play mahjong: a kong of Easts, then the winning Red Dragon"><canvas class="cvM"></canvas><span class="hwm" aria-hidden="true">5× speed</span>
               <div class="htitle" aria-hidden="true"><p class="h1x">Robota-RSI</p><p class="tag">Towards a unified, efficient harness.</p></div></div>
             <div class="hside">
               <div class="hboard" aria-hidden="true"><canvas class="cvB"></canvas><div class="bar"><i></i></div></div>
