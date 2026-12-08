@@ -383,10 +383,18 @@ function plateMesh(parent,w,h,d,fill,edge){var g=new T.Group(),m=new T.Mesh(new 
 (function(){
   var cL=document.getElementById("cmpL"),cR=document.getElementById("cmpR");if(!cL||!cR)return;
   var MODES={
-    pre:{capL:"Harness Pre-training",subL:"programs over shared tools",subR:"Robota-Harness native skill calls",nL:6,thinkL:.62,
+    direct:{capL:"Opus 5.5",subL:"without a harness",subR:"Robota-Harness native skill calls",nL:43,nR:15,thinkL:.12,
+      rows:[["minutes",12.65,5.19,2],["model cost ($)",1.372,.519,3]],dur:[12.65,5.19],
+      say:"<b>Without a harness: 12.65 minutes per episode.</b> Robota-Harness: 5.19 minutes, and $0.519 instead of $1.372 in model cost.",
+      note:"Opus 5.5, per-episode means over the 28 layouts solved both with and without the harness; motion is schematic."},
+    pre:{capL:"Harness Pre-training",subL:"programs over shared tools",subR:"Robota-Harness native skill calls",nL:6,nR:18,thinkL:.62,
       rows:[["output tokens",18046,5846,0],["minutes",10.12,6.81,2],["decisions",6.35,17.99,2]],dur:[10.12,6.81],
       say:"<b>Shorter outputs, lower execution cost.</b> Consolidation reduces mean output from 18,046 to 5,846 tokens and completion time from 10.12 to 6.81 minutes.",
-      note:"Schematic motion with per-episode means over 101 layouts solved by both Opus 5.5 harnesses."}
+      note:"Schematic motion with per-episode means over 101 layouts solved by both Opus 5.5 harnesses."},
+    pear:{capL:"PEAR",subL:"Opus-pretrained harness, transferred",subR:"PEAR, Robota-Harness transferred",nL:10,nR:15,thinkL:.4,
+      rows:[["total tokens (M)",1.440,.476,3],["control steps",422.1,293.0,1]],dur:[422.1,293.0],
+      say:"<b>PEAR: 66.9% fewer tokens</b> (1.44M → 0.48M) and 30.6% fewer native control steps after consolidation.",
+      note:"PEAR, per-episode means over the 32 layouts solved by both transferred harnesses; run length follows control steps, motion is schematic."}
   };
   var BASE=new T.Vector3(-.36,0,-.16),A0=P(-.24,.3,-.02),PATH=[A0,P(-.12,.2,.08),P(-.12,.025,.08),P(-.12,.2,.08),P(.14,.2,.08),P(.14,.065,.08),P(.14,.2,.08),A0];
   var GRIP=[{s:2,w:.05,attach:true},{s:5,w:.09,attach:false}];
@@ -405,14 +413,14 @@ function plateMesh(parent,w,h,d,fill,edge){var g=new T.Group(),m=new T.Mesh(new 
     s.hist=[];s.size=function(){sizeTo(R,s.cam,cv,4/3);};s.size();return s;}
   var SL=side(cL,document.getElementById("hudL"),document.getElementById("stL"),false),SR=side(cR,document.getElementById("hudR"),document.getElementById("stR"),true);
   if(!SL||!SR)return;
-  var mode="pre",time=0,playing=true,TOTL=14.0;
+  var mode="direct",time=0,playing=true,TOTL=14.0;
   function resetSide(s){s.objG.attach(s.A);s.A.position.set(-.12,.025,.08);s.A.rotation.set(0,yawTo(BASE,-.12,.08),0);s.held=false;s.hist=[];}
   function plan(s,nDec,think,dur){s.n=nDec;s.think=think;s.dur=dur;}
   function setMode(m){mode=m;var M=MODES[m];time=0;
     document.getElementById("capL").textContent=M.capL;document.getElementById("subL").textContent=M.subL;document.getElementById("subR").textContent=M.subR;
     document.getElementById("cmp-say").innerHTML=M.say;document.getElementById("cmp-note").textContent=M.note;
     [SL,SR].forEach(function(s,i){s.hud.innerHTML=M.rows.map(function(r){return '<div><b>0</b>'+r[0]+'</div>';}).join("");resetSide(s);});
-    var ratio=M.dur[1]/M.dur[0];plan(SL,M.nL,M.thinkL,TOTL);plan(SR,18,.25,TOTL*ratio);
+    var ratio=M.dur[1]/M.dur[0];plan(SL,M.nL,M.thinkL,TOTL);plan(SR,M.nR,.25,TOTL*ratio);
     document.querySelectorAll('[id^="cmp-"][data-k]').forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-k")===m?"true":"false");});}
   document.querySelectorAll('[id^="cmp-"][data-k]').forEach(function(b){b.addEventListener("click",function(){setMode(b.getAttribute("data-k"));});});
   var pb=document.getElementById("cmp-play");if(pb)pb.addEventListener("click",function(){playing=!playing;pb.textContent=playing?"❚❚":"▶";pb.setAttribute("aria-label",playing?"Pause the comparison":"Play the comparison");});
@@ -430,7 +438,7 @@ function plateMesh(parent,w,h,d,fill,edge){var g=new T.Group(),m=new T.Mesh(new 
     s.st.className="cmp-st"+(pr.done?" done":(pr.think?" think":""));
     s.st.textContent=pr.done?"✓ done":(pr.think?"model thinking…":"acting");}
   function render(s,t){var a=(REDUCE?0:Math.sin(time*.12)*.12),Rr=1.5;s.cam.position.set(.02+Rr*Math.sin(.35+a),.95,Rr*Math.cos(.35+a));s.cam.lookAt(-.02,.14,-.02);s.R.render(s.scene,s.cam);}
-  setMode("pre");
+  setMode("direct");
   function step(dt){if(playing)time+=dt;var hold=TOTL+3.0;if(time>hold){setMode(mode);}
     apply(SL,Math.min(time,SL.dur),0);apply(SR,Math.min(time,SR.dur),1);render(SL);render(SR);}
   if(REDUCE){time=TOTL;step(0);}else step(0);

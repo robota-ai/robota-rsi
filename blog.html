@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Robota-RSI: Evolving a Shared Harness · Research Blog</title>
+<title>Robota-RSI: A Unified, Efficient Robot Harness · Research Blog</title>
 <link rel="canonical" href="https://robota-ai.github.io/robota-rsi/blog.html">
 <link rel="icon" type="image/png" href="assets/robota-ai-icon.png">
 <link rel="apple-touch-icon" href="assets/robota-ai-icon.png">
@@ -455,7 +455,7 @@ figcaption{font-size:13px;line-height:1.55;margin-top:10px}
 }
 @media (max-width:360px){.shell,.hero,.layout{padding-left:16px;padding-right:16px}h1{font-size:31px}.tldr{padding:18px}.tldr h2{font-size:20px}.fig{padding:13px}.fig.tw{padding:7px}.pat-tabs button{font-size:11.5px;padding:8px}.ovb{padding:14px}.ovs{grid-template-columns:1fr auto;gap:8px}.ovs .k{font-size:11.5px}.ovs .v{font-size:20px}}
 </style>
-<meta property="og:title" content="Robota-RSI: Evolving a Shared Harness">
+<meta property="og:title" content="Robota-RSI: A Unified, Efficient Robot Harness">
 <meta property="og:description" content="How shared pre-training, consolidation and task-specific post-training turn tools into reusable robot skills.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://robota-ai.github.io/robota-rsi/blog.html">
@@ -465,7 +465,7 @@ figcaption{font-size:13px;line-height:1.55;margin-top:10px}
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Robota-RSI shared pre-training, consolidation and task-specific post-training, with a robot demonstration">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Robota-RSI: Evolving a Shared Harness">
+<meta name="twitter:title" content="Robota-RSI: A Unified, Efficient Robot Harness">
 <meta name="twitter:description" content="How shared pre-training, consolidation and task-specific post-training turn tools into reusable robot skills.">
 <meta name="twitter:image" content="https://robota-ai.github.io/robota-rsi/assets/social-blog.png">
 <meta name="twitter:image:alt" content="Robota-RSI shared harness lifecycle and robot demonstration">
@@ -479,23 +479,31 @@ figcaption{font-size:13px;line-height:1.55;margin-top:10px}
     <a class="back" href="index.html">← Project page</a>
     <a class="back" href="assets/robota-rsi-report.pdf">Tech Report ↗</a>
     <div class="tag">Harness learning</div>
-    <h1>Robota-RSI: Evolving a Shared Harness for Robot-Use Agents</h1>
-    <p class="sub">Learning reusable robot skills from execution feedback, then adapting them to new tasks.</p>
+    <h1>Robota-RSI: Training a Unified, Efficient Robot Harness the Way Models Are Trained</h1>
+    <p class="sub">One unified harness for robot-use agents, shared across tasks, benchmarks and model backbones and learned from execution feedback while the model's weights stay fixed. New tasks adapt their own copy.</p>
     <div class="meta"><span><b>Team</b>NVIDIA</span><span><b>Date</b>December 8, 2026</span></div>
   </div>
 </header>
 <div class="layout">
   <nav class="toc" aria-label="Contents">
     <div class="k">Contents</div>
-    <a href="#tldr">Overview</a>
-    <a href="#intro">1. Why a shared harness?</a>
+    <a href="#tldr">TL;DR</a>
+    <a href="#intro">1. Why one unified harness?</a>
     <a href="#pre">2. Harness Pre-training</a>
     <a class="s2" href="#p-loop">The shared update loop</a>
     <a href="#con">3. Harness Consolidation</a>
-    <a class="s2" href="#c-pack">Composition patterns</a>
+    <a class="s2" href="#c-pack">Tool packaging</a>
+    <a class="s2" href="#c-iface">Interface</a>
+    <a class="s2" href="#c-perc">Perception</a>
     <a class="s2" href="#c-res">Performance and cost</a>
     <a class="s2" href="#c-examples">Skills in action</a>
-    <a href="#arch-sec">4. Robota-Harness architecture</a>
+    <a href="#arch-sec">4. The harness, layer by layer</a>
+    <a class="s2" href="#robots">One interface, many robots</a>
+    <a class="s2" href="#l-adapt">Adapters &amp; settings</a>
+    <a class="s2" href="#l-motion">Motion layer</a>
+    <a class="s2" href="#l-perc">Perception layer</a>
+    <a class="s2" href="#l-accel">Low-level acceleration</a>
+    <a class="s2" href="#l-skill">Native tools</a>
     <a href="#post">5. Harness Post-training</a>
     <a class="s2" href="#p-inherit">Following an inherited skill</a>
     <a class="s2" href="#p-real">Robot deployment</a>
@@ -504,18 +512,26 @@ figcaption{font-size:13px;line-height:1.55;margin-top:10px}
     <a class="s2" href="#libero">Transfer to LIBERO</a>
     <a href="#related">7. Relation to prior work</a>
     <a href="#end">8. Conclusion</a>
-    <a href="#cite">Citation</a>
+    <a href="#cite">Citation &amp; references</a>
   </nav>
   <details class="mobile-contents"><summary>Contents</summary><nav aria-label="Article sections">
-    <a href="#tldr">Overview</a>
-    <a href="#intro">1. Why a shared harness?</a>
+    <a href="#tldr">TL;DR</a>
+    <a href="#intro">1. Why one unified harness?</a>
     <a href="#pre">2. Harness Pre-training</a>
     <a class="s2" href="#p-loop">The shared update loop</a>
     <a href="#con">3. Harness Consolidation</a>
-    <a class="s2" href="#c-pack">Composition patterns</a>
+    <a class="s2" href="#c-pack">Tool packaging</a>
+    <a class="s2" href="#c-iface">Interface</a>
+    <a class="s2" href="#c-perc">Perception</a>
     <a class="s2" href="#c-res">Performance and cost</a>
     <a class="s2" href="#c-examples">Skills in action</a>
-    <a href="#arch-sec">4. Robota-Harness architecture</a>
+    <a href="#arch-sec">4. The harness, layer by layer</a>
+    <a class="s2" href="#robots">One interface, many robots</a>
+    <a class="s2" href="#l-adapt">Adapters &amp; settings</a>
+    <a class="s2" href="#l-motion">Motion layer</a>
+    <a class="s2" href="#l-perc">Perception layer</a>
+    <a class="s2" href="#l-accel">Low-level acceleration</a>
+    <a class="s2" href="#l-skill">Native tools</a>
     <a href="#post">5. Harness Post-training</a>
     <a class="s2" href="#p-inherit">Following an inherited skill</a>
     <a class="s2" href="#p-real">Robot deployment</a>
@@ -524,12 +540,12 @@ figcaption{font-size:13px;line-height:1.55;margin-top:10px}
     <a class="s2" href="#libero">Transfer to LIBERO</a>
     <a href="#related">7. Relation to prior work</a>
     <a href="#end">8. Conclusion</a>
-    <a href="#cite">Citation</a>
+    <a href="#cite">Citation &amp; references</a>
   </nav></details>
   <article>
     <section class="sec tldr rv" id="tldr">
-      <h2>From shared learning to task adaptation</h2>
-      <p><b>Robota-RSI</b> evolves a shared robot harness through execution feedback. <b>Pre-training</b> learns instructions and code across RoboDojo tasks. <b>Consolidation</b> packages recurring procedures into checked skills, producing <b>Robota-Harness</b>. <b>Post-training</b> adapts a separate copy to each new task.</p>
+      <h2>TL;DR</h2>
+      <p>Robota-RSI learns <b>one unified harness</b> for robot-use agents from execution feedback, keeping the model's weights fixed. It is <b>fully unified</b>: every RoboDojo source task runs the same strategy, tools and settings, with no task names and no per-task prompts, programs, constants or notes; the controller sees only the task text, RGB images, depth estimated from them and the robot's state. <b>Pre-training</b> learns instructions and code across RoboDojo tasks. <b>Consolidation</b> packages recurring procedures into checked skills, producing <b>Robota-Harness</b>, which transfers unchanged to other backbones and, through a platform adapter, to LIBERO. <b>Post-training</b> adapts a separate copy to each new task.</p>
       <p>With Opus 5.5, this raises RoboDojo success from <b>9.1% to 49.4%</b>. On layouts solved before and after consolidation, runs become <b>1.49× faster</b> at <b>45.5% lower estimated model cost</b>. The learned harness also transfers across backbones and improves final RoboWild performance after task-specific post-training.</p>
     </section>
     <figure class="rv"><div class="fig">
@@ -545,9 +561,9 @@ figcaption{font-size:13px;line-height:1.55;margin-top:10px}
       <figcaption><b>The harness lifecycle.</b> Shared learning across source tasks precedes adaptation to individual target tasks.</figcaption>
     </figure>
     <section class="sec" id="intro">
-      <h2>1. Why a shared harness?</h2>
+      <h2>1. Why one unified harness?</h2>
       <p>Robot tasks repeatedly require object localization, reachability checks, manipulation and recovery. A harness connects model decisions to these operations through instructions and executable tools.</p>
-      <p>Robota-RSI uses a coding agent to revise one shared strategy and tool library from execution feedback while model weights stay fixed. The strategy guides subgoal selection, and the library executes the operations. Every source task uses the same harness with its own instructions and observations. Episode memory resets between runs, while learned instructions and code persist.</p>
+      <p>Robota-RSI uses a coding agent to revise one shared strategy and tool library from execution feedback while model weights stay fixed. The strategy guides subgoal selection, and the library executes the operations. Every source task uses the same harness with its own instructions and observations. Nothing in the harness names a task: there are no per-task prompts, programs, constants or notes. Episode memory resets between runs, while learned instructions and code persist.</p>
     </section>
     <section class="sec" id="pre">
       <h2>2. Harness Pre-training</h2>
@@ -581,7 +597,8 @@ figcaption{font-size:13px;line-height:1.55;margin-top:10px}
         <div class="contract-result"><b>Return to the controller</b><span>Status, key measurements, failed stage and reason</span></div>
       </div><figcaption><b>A native skill call.</b> The controller selects a subgoal. The skill handles intermediate motion, checks and recovery.</figcaption></figure>
       <p>Simulator microbenchmarks locate failing stages, and full task rollouts measure success and execution cost. The coding agent uses both to revise primitives, checks and recovery, retaining changes that lower cost while maintaining or improving success.</p>
-      <h3 id="c-pack">Five tool families, four composition patterns</h3>
+      <p>Consolidation works on three things: <b>tool packaging</b>, a compact <b>interface</b> and better <b>perception</b>. All three change the one shared harness, so every task inherits them.</p>
+      <h3 id="c-pack">Tool packaging</h3>
       <p>Skills combine five tool families: <b>perception and geometry</b>, <b>planning</b>, <b>manipulation</b>, <b>verification</b> and <b>local recovery</b>. The four patterns below describe how these operations work together.</p>
       <figure class="rv">
         <div class="fig anim" id="patterns">
@@ -604,6 +621,41 @@ figcaption{font-size:13px;line-height:1.55;margin-top:10px}
         <figcaption><b>Composition patterns.</b> A skill can combine several patterns, such as selecting an arm and correcting placement within one carry operation.</figcaption>
       </figure>
 
+      <figure class="rv">
+        <div class="fig">
+<pre class="algo"><span class="kw">tool</span> carry(object, target, arm = auto):                 <span class="cm"># illustrative</span>
+    o, g ← locate(object), locate(target)                  <span class="cm"># perception layer</span>
+    arms ← [a <span class="kw">for</span> a <span class="kw">in</span> ARMS <span class="kw">if</span> dry_run(a, grasp(o)) <span class="kw">and</span> dry_run(a, place_at(g))]
+    <span class="kw">if</span> arms = ∅: <span class="kw">return</span> refused("no arm reaches object and target")   <span class="cm"># before any motion</span>
+    <span class="kw">repeat</span> up to 2 times:                                  <span class="cm"># bounded local recovery</span>
+        pick(arms[0], o);  place(arms[0], g)
+        e ← check_placement(object, g)                     <span class="cm"># verification</span>
+        <span class="kw">if</span> e.ok: <span class="kw">return</span> ok(error_cm = e.dist)
+        o ← locate(object)                                 <span class="cm"># re-pick a near miss</span>
+    <span class="kw">return</span> failed(error_cm = e.dist)</pre>
+        </div>
+        <figcaption><b>A native-tool contract: perceive, check feasibility, act, verify, recover locally, and return one compact result.</b> Simplified for reading.</figcaption>
+      </figure>
+
+      <h3 id="c-iface">Interface</h3>
+      <p>Before consolidation the model writes and re-writes programs; after it, the model names a sub-goal and reads a one-line receipt. Decisions become more frequent but much shorter, and nearly all generated text disappears.</p>
+      <figure class="rv">
+        <div class="fig vs">
+          <div class="col"><span class="lab">Pre-training · the model writes</span><div class="lines" aria-hidden="true"><i style="width:94%"></i><i style="width:66%"></i><i style="width:82%"></i><i style="width:58%"></i><i style="width:88%"></i><i style="width:72%"></i><i style="width:61%"></i></div>
+            <div class="big">18,046</div><div class="small">output tokens per episode, 101 jointly solved layouts</div></div>
+          <div class="col us"><span class="lab">Robota-Harness · the model calls</span><div><span class="callchip">carry(…) → ok</span></div>
+            <div class="big">5,846</div><div class="small">output tokens per episode, 101 jointly solved layouts</div></div>
+        </div>
+        <figcaption><b>The interaction contract.</b> Over the 101 layouts both versions solve, decisions per episode rise from 6.35 to 17.99 while output tokens fall by 67.6%.</figcaption>
+      </figure>
+      <figure class="rv">
+        <div class="term" id="term" aria-live="off"></div>
+        <figcaption><b>Three calls and their receipts, typed out.</b> Schematic examples of the format, not a recording.</figcaption>
+      </figure>
+
+      <h3 id="c-perc">Perception</h3>
+      <p>Consolidation strengthened the perception layer (Section 4) end to end: depth estimated from RGB inside <code>locate</code>, multi-camera fusion with each camera's points gated by its own mask, splitting of touching bodies, top-surface centres, rejection of implausible reads, a second look near the requested point, and the wrist cameras when the head camera misses. Native tools that place, stack or insert inherit every one of these for free.</p>
+
       <h3 id="c-res">Performance and execution cost</h3>
       <p>Consolidation raises Opus 5.5 success from <b>38.5% to 49.4%</b> and task score from <b>0.485 to 0.549</b>. It also reduces completion time and estimated model cost on the 101 layouts solved by both learned harnesses.</p>
       <figure class="rv"><div class="fig tw"><table class="tbl compact-table">
@@ -619,6 +671,13 @@ figcaption{font-size:13px;line-height:1.55;margin-top:10px}
       </table></div><figcaption><b>Opus 5.5 resources.</b> Per-episode means on layouts solved by both learned harnesses.</figcaption></figure>
       <p>The controller shifts from writing programs to calling native tools. Output per decision falls from about 2,840 to 325 tokens, reducing output generation even as the number of decisions and total input grow.</p>
       <h3 id="c-examples">What changes in a task?</h3>
+      <figure class="rv">
+        <div class="fig">
+          <div class="steps"><div class="who">Pre-training<small>stand_flat</small></div><div class="st"><b>Table staging</b>Release the upright tile onto the table.</div><div class="st"><b>Regrasp</b>Approach from above; grip across the thickness.</div><div class="st"><b>Placement</b>Carry the upright tile to the target.</div></div>
+          <div class="steps rh"><div class="who">Robota-Harness<small>stand_up</small></div><div class="st"><b>Plan hand-over</b>Keep the first grip; check receiving reach.</div><div class="st"><b>Check orientation</b>Inspect the wrist view; keep or flip.</div><div class="st"><b>Confirm, then place</b>Verify the receiving grip before releasing.</div></div>
+        </div>
+        <figcaption><b>Tile-reorientation routines before and after consolidation.</b></figcaption>
+      </figure>
       <div class="skill-examples">
         <figure><video data-src="assets/kong_r5_L13.mp4" poster="assets/kong_r5_L13_poster.png" controls muted playsinline loop preload="none" data-auto aria-label="Opus 5.5 uses Robota-Harness for Make Kong on RoboDojo"></video><figcaption><span class="case-label">Make Kong · RoboDojo</span><b>0/10 → 10/10</b><p>A checked two-arm handoff replaces single-arm table staging and regrasping. The model supplies the orientation decision.</p></figcaption></figure>
         <figure><video data-src="assets/ttt_L12.mp4" poster="assets/ttt_L12_poster.png" controls muted playsinline loop preload="none" data-auto aria-label="Opus 5.5 uses shared manipulation tools to play Tic Tac Toe on RoboDojo"></video><figcaption><span class="case-label">Play Tic Tac Toe · RoboDojo</span><b>3/10 → 10/10</b><p>Shared tools localize, pick and place pieces for the controller's chosen moves.</p></figcaption></figure>
@@ -627,8 +686,8 @@ figcaption{font-size:13px;line-height:1.55;margin-top:10px}
       <p class="detail-link"><a href="tools.html">Explore the tool families and composition patterns ↗</a></p>
     </section>
     <section class="sec" id="arch-sec">
-      <h2>4. Robota-Harness architecture</h2>
-      <p>Robota-Harness connects shared tools to each platform through an adapter and robot profile. The adapter implements capture, state, move, grip and plan operations. The profile supplies robot geometry and camera calibration.</p>
+      <h2>4. The harness, layer by layer</h2>
+      <p>Robota-Harness is one code base with a strict layering: the model talks only to the interface, native tools talk only to shared services, and only adapters know which robot and simulator they drive. The adapter implements capture, state, move, grip and plan operations; the robot profile supplies robot geometry and camera calibration. The figure traces one call, <code>carry(red block, blue plate)</code>, through every layer and back. Press <i>Pause</i> to read a step.</p>
       <figure class="rv">
         <div class="fig">
           <div class="arch" id="arch">
@@ -666,6 +725,8 @@ figcaption{font-size:13px;line-height:1.55;margin-top:10px}
                 <div class="abox" id="a-lib"><small>New adapter and profile</small><b>LIBERO</b><span>Single-arm Panda<br>Shared strategy and native tools</span></div>
                 <div class="abox" id="a-rw"><small>Task-specific strategy</small><b>RoboWild</b><span>Mobile ALOHA<br>Inherited tools remain fixed</span></div>
               </div></div>
+            <div class="arow"><div class="alab"><span>··</span>Settings</div>
+              <div class="cfgbar"><span>harness defaults</span><i>→</i><span>bench settings file</span><i>→</i><span>environment</span><i>later wins</i></div></div>
           </div>
           <div class="trace" id="trace" aria-live="polite">
             <span class="no" id="tno">1 / 6</span><div class="tx" id="ttx"></div>
@@ -677,8 +738,178 @@ figcaption{font-size:13px;line-height:1.55;margin-top:10px}
       </figure>
 
 
-      <p><b>Perception</b> combines text-prompted segmentation with depth estimated from RGB. Depth Anything 3 supplies a learned prior, while RoMa correspondences and known camera poses provide triangulated geometry. Fused object points yield position, extent and top height.</p>
-      <p><b>Motion</b> checks reachability at both the object and destination with inverse kinematics and collision-checked planning. A tool refuses before motion if no arm is feasible. Execution uses straight Cartesian segments near objects and detects contact from the gap between commanded and measured motion.</p>
+      <h3 id="robots">One interface, many robots</h3>
+      <p>Because native tools only see shared operations, the same tool calls, arguments and receipts work on a desk-mounted dual-arm robot, a single Panda arm, a mobile manipulator and a dual-arm YAM robot. The model never learns a robot's API; it learns one tool vocabulary.</p>
+      <figure class="rv">
+        <div class="fig">
+          <div class="emb" id="emb">
+            <svg class="wires" id="embw" aria-hidden="true"></svg>
+            <div class="e-top" id="e-agent">
+              <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="6" r="3"/><circle cx="6" cy="16" r="3"/><circle cx="26" cy="16" r="3"/><circle cx="16" cy="26" r="3"/><circle cx="16" cy="16" r="3.5"/><path d="M16 9v3.5M16 19.5V23M9 16h3.5M19.5 16H23M8.2 8.2l5.3 5.3M18.5 18.5l5.3 5.3M23.8 8.2l-5.3 5.3M13.5 18.5l-5.3 5.3"/></svg>
+              <div><b>Frozen model</b><span>Reasons over pictures and receipts · weights never change</span></div></div>
+            <div class="e-if" id="e-if"><span class="k">Robota-Harness tool interface</span>
+              <div class="e-five">
+                <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Perception</span>
+                <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21h10M8 21v-5l5-6 5 2"/><circle cx="8" cy="16" r="1.6"/><circle cx="13" cy="10" r="1.6"/><path d="M18 12v4M16.5 16h3"/></svg>Motion</span>
+                <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg>Native tools</span>
+                <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.5"/></svg>Verification</span>
+                <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 4h11l-2.5 4L17 12H6"/></svg>Episode</span>
+              </div>
+              <span class="k">Same arguments, units and receipts on every robot</span></div>
+            <div class="e-lab">Environments &amp; embodiments</div>
+            <div class="e-robots">
+              <div class="rb" id="e-r1" style="--rc:var(--c1)"><b>RoboDojo</b>
+                <svg class="rob" viewBox="12 30 136 62" aria-hidden="true"><line class="gl" x1="8" y1="88" x2="152" y2="88"/><rect class="ob" x="72" y="78" width="16" height="10" rx="2"/>
+                  <rect class="bs" x="20" y="80" width="20" height="8" rx="2"/><g class="sw" style="transform-origin:30px 78px"><path class="lk" d="M30 78 L36 48 L62 40 L66 56"/><circle class="jt" cx="36" cy="48" r="3.6"/><circle class="jt" cx="62" cy="40" r="3.4"/><path class="lk" d="M61 58 v8 M71 58 v8"/></g><circle class="jt" cx="30" cy="78" r="4"/>
+                  <g transform="translate(160,0) scale(-1,1)"><rect class="bs" x="20" y="80" width="20" height="8" rx="2"/><g class="sw d2" style="transform-origin:30px 78px"><path class="lk" d="M30 78 L36 48 L62 40 L66 56"/><circle class="jt" cx="36" cy="48" r="3.6"/><circle class="jt" cx="62" cy="40" r="3.4"/><path class="lk" d="M61 58 v8 M71 58 v8"/></g><circle class="jt" cx="30" cy="78" r="4"/></g></svg>
+                <em>ARX X5 · dual arm</em><div class="ft"><span>Adapter</span><span>Isaac Sim</span></div></div>
+              <div class="rb" id="e-r2" style="--rc:var(--c2)"><b>LIBERO</b>
+                <svg class="rob" viewBox="22 24 116 68" aria-hidden="true"><line class="gl" x1="8" y1="88" x2="152" y2="88"/><rect class="ob" x="104" y="80" width="18" height="8" rx="3"/>
+                  <rect class="bs" x="40" y="80" width="28" height="8" rx="2"/><path class="lk" d="M54 80 V56"/><g class="sw" style="transform-origin:54px 54px"><path class="lk" d="M54 54 L92 34 L112 46 L112 60"/><circle class="jt" cx="92" cy="34" r="4"/><circle class="jt" cx="112" cy="46" r="3.4"/><path class="lk" d="M107 62 v8 M117 62 v8"/></g><circle class="jt" cx="54" cy="54" r="4.4"/></svg>
+                <em>Panda · single arm</em><div class="ft"><span>Adapter</span><span>robosuite</span></div></div>
+              <div class="rb" id="e-r3" style="--rc:var(--c3)"><b>RoboWild</b>
+                <svg class="rob" viewBox="8 12 144 86" aria-hidden="true"><line class="gl" x1="8" y1="94" x2="152" y2="94"/>
+                  <rect class="bs" x="48" y="58" width="64" height="26" rx="4"/><circle class="jt" cx="58" cy="88" r="5"/><circle class="jt" cx="102" cy="88" r="5"/><path class="lk" d="M80 58 V24"/><rect class="bs" x="73" y="16" width="14" height="8" rx="2"/>
+                  <g class="sw" style="transform-origin:54px 58px"><path class="lk" d="M54 58 L42 38 L22 44 L20 56"/><circle class="jt" cx="42" cy="38" r="3.4"/><path class="lk" d="M15 58 v7 M25 58 v7"/></g>
+                  <g class="sw d2" style="transform-origin:106px 58px"><path class="lk" d="M106 58 L118 38 L138 44 L140 56"/><circle class="jt" cx="118" cy="38" r="3.4"/><path class="lk" d="M135 58 v7 M145 58 v7"/></g></svg>
+                <em>Mobile ALOHA · mobile dual arm</em><div class="ft"><span>Adapter</span><span>Simulation</span></div></div>
+              <div class="rb" id="e-r4" style="--rc:var(--c4)"><b>Robot</b>
+                <svg class="rob" viewBox="10 34 140 58" aria-hidden="true"><line class="gl" x1="8" y1="88" x2="152" y2="88"/>
+                  <rect class="ob" x="60" y="80" width="7" height="8" rx="1"/><rect class="ob" x="69" y="80" width="7" height="8" rx="1"/><rect class="ob" x="78" y="80" width="7" height="8" rx="1"/><rect class="ob" x="87" y="80" width="7" height="8" rx="1"/>
+                  <rect class="bs" x="16" y="78" width="22" height="10" rx="3"/><g class="sw" style="transform-origin:27px 76px"><path class="lk thick" d="M27 76 L34 46 L58 50"/><circle class="jt" cx="34" cy="46" r="4"/><path class="lk" d="M58 50 L60 62 M55 64 v6 M64 64 v6"/></g><circle class="jt" cx="27" cy="76" r="4.4"/>
+                  <g transform="translate(160,0) scale(-1,1)"><rect class="bs" x="16" y="78" width="22" height="10" rx="3"/><g class="sw d2" style="transform-origin:27px 76px"><path class="lk thick" d="M27 76 L34 46 L58 50"/><circle class="jt" cx="34" cy="46" r="4"/><path class="lk" d="M58 50 L60 62 M55 64 v6 M64 64 v6"/></g><circle class="jt" cx="27" cy="76" r="4.4"/></g></svg>
+                <em>YAM · dual arm</em><div class="ft"><span>Adapter</span><span>Hardware</span></div></div>
+            </div>
+            <div class="e-tasks" id="e-tasks"><div class="th"><b>Task trajectories</b><span>Different goals · same tools</span></div>
+              <div class="tg">
+                <div class="tt" style="--rc:var(--c1)"><span>● RoboDojo</span><b>Make Kong</b>Stand the tiles up and line them into a kong.<ol><li>Locate the tiles</li><li>Hand over mid-air</li><li>Check the face, place</li></ol></div>
+                <div class="tt" style="--rc:var(--c2)"><span>● LIBERO</span><b>Bowl into drawer</b>Put the black bowl in the bottom drawer and close it.<ol><li>Locate bowl and drawer</li><li>Carry it inside</li><li>Push the drawer shut</li></ol></div>
+                <div class="tt" style="--rc:var(--c3)"><span>● RoboWild</span><b>Insert diffuser reeds</b>Insert all four reeds into the bottle.<ol><li>Check the grasp</li><li>Seat each reed</li><li>Release at bottom contact</li></ol></div>
+                <div class="tt" style="--rc:var(--c4)"><span>● Robot</span><b>Mahjong Kong</b>Form a kong and draw a replacement tile.<ol><li>Reorient the tiles</li><li>Form the kong</li><li>Draw a replacement</li></ol></div>
+              </div></div>
+            <div class="e-rsi" id="e-rsi">
+              <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 10a11 11 0 0 1 19-2M26 22a11 11 0 0 1-19 2"/><path d="M25 3v5h-5M7 29v-5h5"/><path d="M12 16.5l3 3 6-6"/></svg>
+              <div><b>Harness RSI</b><span>Pre-training · consolidation · post-training revise <i>P</i> and <i>L</i>; the model is never fine-tuned</span></div></div>
+          </div>
+        </div>
+        <figcaption><b>One tool interface across environments and embodiments.</b> Task trajectories from every robot feed one improvement loop, and the improved harness goes back to every robot. RoboDojo, LIBERO and RoboWild results run in simulation; mahjong is deployed on a robot.</figcaption>
+      </figure>
+
+      <h3 id="l-adapt">Adapters, bench profiles and settings</h3>
+      <p>The core (tools, conversation loop, perception, depth client) is the <b>same files</b> on every benchmark. What differs is split into three thin pieces:</p>
+      <ul class="dots">
+        <li><b>Bench profile</b>: the facts a tool may depend on. Table height, how many arms and where their bases are, jaw width, picture size and camera calibration.</li>
+        <li><b>Adapter</b>: about 25 shared operations implemented for one simulator and robot: capture every camera, read joints and gripper, move the end effector or the joints, command the gripper, plan in that benchmark's planning world, and count native control steps against the episode budget. Pixel conversions, the action format and the model-facing arm and camera names stay here. The LIBERO adapter, for example, presents one Panda arm behind the shared two-arm names, so no tool changes.</li>
+        <li><b>Settings</b>, in three layers where the later wins: harness defaults, then the benchmark's settings file, then environment variables. A behavior added for one benchmark ships behind its own switch, so the core behaves the same everywhere unless a settings file says otherwise.</li>
+      </ul>
+      <div class="tw rv">
+        <table class="tbl">
+          <thead><tr><th>Bench profile</th><th><a href="https://robodojo-benchmark.com/leaderboard" target="_blank" rel="noopener">RoboDojo</a></th><th><a href="https://libero-project.github.io" target="_blank" rel="noopener">LIBERO</a></th><th><a href="https://robowild.xlang.ai" target="_blank" rel="noopener">RoboWild</a></th></tr></thead>
+          <tbody>
+            <tr><td>Robot</td><td>two ARX X5 arms</td><td>one Panda arm (shown as the shared arm names)</td><td>Mobile ALOHA, two arms</td></tr>
+            <tr><td>Simulator</td><td>Isaac Sim</td><td>robosuite</td><td>RoboWild scenes</td></tr>
+            <tr><td>Cameras</td><td>head + two wrists, 640 × 480 RGB</td><td>bench cameras with calibration</td><td>RGB only</td></tr>
+            <tr><td>Executor</td><td>native control, cuRobo plans</td><td>OSC controller, cuRobo plans</td><td>native control</td></tr>
+            <tr><td>Settings file</td><td>harness defaults</td><td>its own file (about 50 entries)</td><td>its own file</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small" style="margin-top:8px"><b>Bench profiles.</b> What a bench profile and adapter hold for each simulator. Everything above the adapter is shared.</p>
+
+      <h3 id="l-motion">Motion layer</h3>
+      <p>Motion is where a harness quietly loses most of its time and many of its objects. The motion layer gives every native tool the same contract: <b>nothing moves until the whole motion is known to be reachable</b>, motions are short and predictable near objects, and every stop comes back with a reason.</p>
+      <figure class="rv">
+        <div class="fig mo">
+          <svg id="mo" viewBox="0 0 640 330" role="img" aria-label="A planar arm runs one pick-and-place: first a dry run traces the whole path without moving, then the arm executes with short steps near the ends, long steps in the middle, slower steps while holding, and millimetre steps on the final approach. A bar chart below shows the length of each control step."></svg>
+          <div class="molg"><span><i style="background:var(--pre)"></i>free motion</span><span><i style="background:var(--warn)"></i>approach: short steps, stops at first touch</span><span><i style="background:var(--g)"></i>holding: slower, straight</span><span><i style="background:transparent;border:1.5px dashed var(--g)"></i>dry run (nothing moves)</span></div>
+        </div>
+        <figcaption><b>Anatomy of one pick-and-place in the motion layer.</b> Each dot is one native control step; the bars below are the step lengths. Step lengths are drawn to scale from the speed profile (2 cm per control at the ends of a motion, 4 cm in the middle, × 0.75 while holding); geometry is schematic.</figcaption>
+      </figure>
+      <div class="rules">
+        <div class="rule"><b>Dry run before motion</b><span>Every macro checks its motions with cuRobo (inverse kinematics and collision-checked plans) before it moves. A tool can compare arms, approach angles or grasp yaws without moving anything, and refuse before the first motion.</span></div>
+        <div class="rule"><b>Arm chosen by dry runs</b><span><code>carry</code> picks the arm whose dry runs reach both the object and the destination. If a place fails at one yaw, the other yaws are tried every 45°.</span></div>
+        <div class="rule"><b>Straight lines first</b><span>Straight Cartesian segments where the line is free; planned paths where it is not. Planned paths can include obstacle boxes measured from depth.</span></div>
+        <div class="rule"><b>Careful carry</b><span>A body held away from its grasp point (a bowl pinched at its rim) is carried up, across in small straight steps and down, keeping the hand's orientation, so it does not swing round the pinch.</span></div>
+        <div class="rule"><b>Contact by tracking lag</b><span><code>advance</code> moves in short steps and stops at the first touch, detected from the gap between commanded and measured motion, then backs off. Side grasps approach in 6 mm steps the same way.</span></div>
+        <div class="rule"><b>Fallbacks, not failures</b><span>A transit lift falls back from 20 to 16 to 13 cm where the higher one is out of reach; an elbow at the end of its travel is turned back alone before the next motion.</span></div>
+        <div class="rule"><b>One speed profile</b><em class="sw">switch</em><span>Short steps near the ends of a motion, long steps in the middle, slower while holding. One profile for every motion, so step budgets are predictable.</span></div>
+        <div class="rule"><b>Reach search</b><em class="sw">switch</em><span>If a pose is out of reach, find the nearest reachable hand orientation within a tolerance; if only another arm configuration reaches, go up, turn at height, come down.</span></div>
+      </div>
+      <p class="small">Switch = behind a feature switch in the released settings, turned on per benchmark.</p>
+
+      <h3 id="l-perc">Perception layer</h3>
+      <p>The perception layer turns three RGB views into answers a tool can act on: where an object is, how large it is and where its top surface sits. It needs <b>no depth sensor</b>. Images, calibration and robot state are captured together in one snapshot, so every 3-D reading uses the camera pose that produced its picture. A pixel <i>(u, v)</i> with estimated depth <i>d</i> is lifted into the world as:</p>
+      <div class="math rv"><i>X</i><sub>world</sub> = <i>R</i> · ( <i>d</i> · <i>K</i><sup>−1</sup> [<i>u</i>, <i>v</i>, 1]<sup>T</sup> ) + <i>t</i></div>
+      <figure class="rv">
+        <div class="fig">
+          <div class="pp" id="pp">
+            <div class="ppst"><span class="n">01</span><div class="ppvis cam"><i></i><i></i><i></i></div><b>Three cameras</b><span>head and both wrists, one snapshot</span></div>
+            <div class="ppst"><span class="n">02</span><div class="ppvis msk"></div><b>Masks</b><span>the object by its words, in every view</span></div>
+            <div class="ppst"><span class="n">03</span><div class="ppvis dep"></div><b>Estimated depth</b><span>metric, from the RGB views</span></div>
+            <div class="ppst"><span class="n">04</span><div class="ppvis fus"></div><b>Fused 3-D body</b><span>points from all views, robot pixels removed</span></div>
+            <div class="ppst"><span class="n">05</span><div class="ppvis chk">✓✓</div><b>Sanity checks</b><span>own-mask gate, top face, crumbs, a second look</span></div>
+            <div class="ppst"><span class="n">06</span><div class="ppvis ans">x y z · size<br>top</div><b>One answer</b><span>position, size and top height</span></div>
+          </div>
+        </div>
+        <figcaption><b>The pipeline behind <code>locate</code>.</b></figcaption>
+      </figure>
+      <h4 class="k">Depth from colour</h4>
+      <p>A depth service holds the models on a GPU and estimates metric depth for the three cameras from their pictures, intrinsics and extrinsics only: <a href="https://arxiv.org/abs/2511.10647" target="_blank" rel="noopener">Depth Anything 3</a> given the known camera poses, <a href="https://arxiv.org/abs/2305.15404" target="_blank" rel="noopener">RoMa</a> triangulation against the other cameras and the wrist cameras' earlier frames, and the table plane for scale. It never reads simulator depth.</p>
+      <h4 class="k">From mask to measurement</h4>
+      <ul class="dots">
+        <li><b>Masks by words.</b> <a href="https://arxiv.org/abs/2511.16719" target="_blank" rel="noopener">SAM 3</a> segments the object from its description in every view. Look words ("white rectangular box") find objects that names miss.</li>
+        <li><b>Footprints on a 2 mm grid.</b> One point per occupied cell, so an oblique camera's view of an object's sides does not outweigh its top. Long footprints are measured along their principal axes; near-square ones take the smallest surrounding rectangle; a few stray cells at a mask's edge are trimmed.</li>
+        <li><b>Shape from masks when depth is thin.</b> Every pixel is a known ray, and objects stand on a known table, so one mask bounds an object's shadow and a second camera settles its height (an upright prism, or a body that hangs from its rim like a bowl).</li>
+        <li><b>Robot pixels out.</b> Wrist cameras always see their own fingers and sometimes the other arm; those pixels are removed, and depth tells an object behind the gripper apart from the gripper itself.</li>
+      </ul>
+      <h4 class="k">Rules that make it robust</h4>
+      <div class="fixes">
+        <span>Touching bodies split apart</span><span>Each camera's points kept only on its own mask</span><span>Top-slab centre, not the front face</span>
+        <span>Crumb reads rejected</span><span>Re-look near the given point: more matches, then both wrists</span><span>Never re-pick what was just placed elsewhere</span>
+        <span>Wrist camera when the head misses</span><span>Hands parked before looking</span><span>Low-score masks used only as a best guess</span>
+      </div>
+
+      <h3 id="l-accel">Low-level acceleration</h3>
+      <p>We profiled before optimizing. In model-driven episodes, model calls take <b>46–86%</b> of wall-clock time; the rest is tools. Inside the tools, a scripted timing run (no model) splits like this:</p>
+      <figure class="rv">
+        <div class="fig">
+          <div class="stk" id="stk" role="img" aria-label="Tool time split: depth waits 55 percent, half of it queueing; cuRobo inverse kinematics 9.8 percent; planning-world rebuilds 6.3 percent; CPU helpers 3.7 percent; simulation, rendering and the rest 25.2 percent."></div>
+          <div class="stklg" id="stklg"></div>
+          <p class="small" style="margin:12px 0 0">Our own Python geometry is 0.4% of wall-clock, so rewriting it in C++/CUDA could save at most that. A GPU port of these helpers was bit-exact but no faster on a shared GPU; the levers are depth, planning and decisions.</p>
+        </div>
+        <figcaption><b>Where tool time goes on a scripted timing run of the build-tower task (stage timers inside the depth service and the harness).</b></figcaption>
+      </figure>
+      <p>The depth estimate (about 3 s per frame on one service) dominated, and half of that was <b>queueing</b>: one service answered episodes one at a time. Two changes remove almost all of it from the critical path:</p>
+      <figure class="rv">
+        <div class="fig" id="tl">
+          <div class="seg2" role="group" aria-label="Choose a pipeline"><button type="button" aria-pressed="true" data-v="a">Estimate when asked</button><button type="button" aria-pressed="false" data-v="b">Prefetch + replicas</button></div>
+          <div class="lanes">
+            <div class="lane"><span>Model</span><div class="trk" data-l="m"></div></div>
+            <div class="lane"><span>Tools</span><div class="trk" data-l="t"></div></div>
+            <div class="lane"><span>Depth</span><div class="trk" data-l="d"></div></div>
+            <div class="tlax"><span></span><div><span>0 s</span><span>10</span><span>20</span><span>30</span><span>40</span></div></div>
+          </div>
+        </div>
+        <figcaption><b>Two model turns, schematic timing.</b> <i>Estimate when asked</i>: a locate waits for its estimate, behind another episode's. <i>Prefetch + replicas</i>: the estimate for the pose a tool ends at starts at once and runs while the model thinks (one estimate in flight per episode; a newer pose replaces an older waiting one), and four service replicas share the GPU, so the next locate finds its depth ready.</figcaption>
+      </figure>
+      <div class="levers">
+        <div class="lever"><span class="v">−21%</span><b>Depth service, identical answers</b><span>Four replicas on one GPU, uncompressed transfer, threaded frame composition (−43% of its time) and triangulation on the GPU. Wall-clock −21% on the tower run and −18% across eight task runs, answers bit-identical. On by default; the replica count drops to one when more than five simulators share the GPU, to stay inside memory.</span></div>
+        <div class="lever"><span class="v">−21%</span><b>Speed profile</b><span>On 546 recorded motion calls, the profile needs 21% fewer native control actions with no call newly failing; grasp-point error stays at about 2 mm.</span></div>
+        <div class="lever"><span class="v">−67.6%</span><b>Fewer, shorter decisions</b><span>Consolidation's one call per sub-goal cuts output tokens per episode from 18,046 to 5,846 and model cost by 45.5% on jointly solved layouts (Section 3).</span></div>
+        <div class="lever"><span class="v">−10–35%</span><b>No idle holds</b><span>An extra hold of each motion's goal had added 10–35% control steps; the released harness removes it, and approach, descent and retreat take their earlier step counts again.</span></div>
+      </div>
+      <p style="margin-top:16px">All of these are harness-side and work with closed model APIs. Where we serve the model ourselves (PEAR on vLLM), serving-side options such as multi-token prediction are available too, but nothing above depends on them.</p>
+
+      <h3 id="l-skill">Native tools</h3>
+      <p>The library exposes <b>38 callable tools</b>, 30 of them checked macros. Filter by group:</p>
+      <figure class="rv" style="margin-top:10px">
+        <div class="fig">
+          <div class="filt" id="filt" role="group" aria-label="Filter tools"></div>
+          <div class="tools" id="tools"></div>
+        </div>
+        <figcaption><b>The callable tool library, from the harness code.</b> Tags: <code>looks only</code> never moves the robot; <code>both arms</code> coordinates two arms; <code>switch</code> is offered behind a feature switch; <code>base</code> comes from the underlying action interface.</figcaption>
+      </figure>
+      <p class="byline">Written by Haonan Ge</p>
     </section>
     <section class="sec" id="post">
       <h2>5. Harness Post-training</h2>
@@ -754,6 +985,34 @@ figcaption{font-size:13px;line-height:1.55;margin-top:10px}
   month = dec,
   url = {https://robota-ai.github.io/robota-rsi/}
 }</pre>
+      <h3 id="refs">References</h3>
+      <ol class="refs">
+        <li id="r1">J. Tang et al. Training reasoning models in simulation to natively use real robots (PEAR). 2026. <a href="https://arxiv.org/abs/2611.18562" target="_blank" rel="noopener">arXiv:2611.18562</a></li>
+        <li id="r2">RoboDojo simulation leaderboard. 2026. <a href="https://robodojo-benchmark.com/leaderboard" target="_blank" rel="noopener">robodojo-benchmark.com/leaderboard</a></li>
+        <li id="r3">GPT-6 Astra evaluation on RoboDojo. 2026. <a href="https://robodojo-benchmark.com/report/gpt-6-astra-eval" target="_blank" rel="noopener">robodojo-benchmark.com/report/gpt-6-astra-eval</a></li>
+        <li id="r4">Y. Lai et al. Toward agentic robotics: a large-scale study of harness design for robot-use agents. 2026. <a href="https://arxiv.org/abs/2611.34778" target="_blank" rel="noopener">arXiv:2611.34778</a></li>
+        <li id="r5">M. Ahn et al. Do as I can, not as I say: grounding language in robotic affordances. 2022. <a href="https://arxiv.org/abs/2204.01691" target="_blank" rel="noopener">arXiv:2204.01691</a></li>
+        <li id="r6">J. Liang et al. Code as policies: language model programs for embodied control. 2022. <a href="https://arxiv.org/abs/2209.07753" target="_blank" rel="noopener">arXiv:2209.07753</a></li>
+        <li id="r7">G. Wang et al. Voyager: an open-ended embodied agent with large language models. 2023. <a href="https://arxiv.org/abs/2305.16291" target="_blank" rel="noopener">arXiv:2305.16291</a></li>
+        <li id="r8">R. Lu et al. ASPIRE: agentic skills discovery for robotics. 2026. <a href="https://arxiv.org/abs/2607.00272" target="_blank" rel="noopener">arXiv:2607.00272</a></li>
+        <li id="r9">Y.-J. Wang et al. Reconstruct, practice, go real: guided self-improvement for embodied agents. 2026. <a href="https://arxiv.org/abs/2610.02204" target="_blank" rel="noopener">arXiv:2610.02204</a></li>
+        <li id="r10">S. Hu, C. Lu, J. Clune. Automated design of agentic systems. 2024. <a href="https://arxiv.org/abs/2408.08435" target="_blank" rel="noopener">arXiv:2408.08435</a></li>
+        <li id="r11">L. A. Agrawal et al. GEPA: reflective prompt evolution can outperform reinforcement learning. 2025. <a href="https://arxiv.org/abs/2507.19457" target="_blank" rel="noopener">arXiv:2507.19457</a></li>
+        <li id="r12">J. Zhang et al. Darwin Gödel Machine: open-ended evolution of self-improving agents. 2025. <a href="https://arxiv.org/abs/2505.22954" target="_blank" rel="noopener">arXiv:2505.22954</a></li>
+        <li id="r13">Y. J. Ma et al. Eureka: human-level reward design via coding large language models. 2023. <a href="https://arxiv.org/abs/2310.12931" target="_blank" rel="noopener">arXiv:2310.12931</a></li>
+        <li id="r14">W. Li et al. EmbodiedEvo: self-evolving coding agent for physical intelligence. 2026. <a href="https://arxiv.org/abs/2610.18867" target="_blank" rel="noopener">arXiv:2610.18867</a></li>
+        <li id="r15">P. Song et al. EmbodiedRSI: active continual robot learning through hypothesis-guided co-evolution. 2026. <a href="https://arxiv.org/abs/2610.10498" target="_blank" rel="noopener">arXiv:2610.10498</a></li>
+      </ol>
+      <h3>Benchmarks and components</h3>
+      <ol class="refs" start="16">
+        <li id="r16">RoboWild: can frontier models generalize to robot use in the wild? 2026. <a href="https://robowild.xlang.ai" target="_blank" rel="noopener">robowild.xlang.ai</a></li>
+        <li id="r17">B. Liu et al. LIBERO: benchmarking knowledge transfer for lifelong robot learning. 2023. <a href="https://arxiv.org/abs/2306.03310" target="_blank" rel="noopener">arXiv:2306.03310</a> · <a href="https://libero-project.github.io" target="_blank" rel="noopener">project</a></li>
+        <li id="r18">N. Carion et al. SAM 3: segment anything with concepts. 2025. <a href="https://arxiv.org/abs/2511.16719" target="_blank" rel="noopener">arXiv:2511.16719</a></li>
+        <li id="r19">Depth Anything 3: recovering the visual space from any views. 2025. <a href="https://arxiv.org/abs/2511.10647" target="_blank" rel="noopener">arXiv:2511.10647</a></li>
+        <li id="r20">J. Edstedt et al. RoMa: robust dense feature matching. 2024. <a href="https://arxiv.org/abs/2305.15404" target="_blank" rel="noopener">arXiv:2305.15404</a></li>
+        <li id="r21">cuRobo: GPU-accelerated robot motion generation. <a href="https://curobo.org" target="_blank" rel="noopener">curobo.org</a></li>
+        <li id="r22">PyRUA-Lean: colour-only RoboDojo perception we build on (Apache-2.0). <a href="https://github.com/DAGroup-PKU/PyRUA-Lean" target="_blank" rel="noopener">github.com/DAGroup-PKU/PyRUA-Lean</a></li>
+      </ol>
     </section>
   </article>
 </div>
@@ -859,6 +1118,121 @@ function mkPath(svg,d,cls,id,stroke){var p=document.createElementNS(NS,"path");p
     dots.forEach(function(d){d.style.transition="opacity .5s 1.6s";d.style.opacity=1;});},.3);
   }
   drawChart();if("ResizeObserver" in window)new ResizeObserver(drawChart).observe(el);else window.addEventListener("resize",drawChart);})();
+
+(function(){var root=document.getElementById("emb"),svg=document.getElementById("embw");if(!root)return;
+  function draw(){while(svg.firstChild)svg.removeChild(svg.firstChild);if(getComputedStyle(svg).display==="none")return;
+    var W=root.clientWidth,H=root.clientHeight;svg.setAttribute("viewBox","0 0 "+W+" "+H);
+    function B(id){return relBox(document.getElementById(id),root);}
+    var A=B("e-agent"),I=B("e-if"),T=B("e-tasks"),R=B("e-rsi");
+    mkPath(svg,"M"+A.cx+","+A.b+" V"+I.t,"ewire flow").style.stroke="var(--wire)";
+    var cols=["var(--c1)","var(--c2)","var(--c3)","var(--c4)"];
+    ["e-r1","e-r2","e-r3","e-r4"].forEach(function(id,k){var Rb=B(id),x1=I.cx,y1=I.b,x2=Rb.cx,y2=Rb.t,dy=(y2-y1)*.6;
+      mkPath(svg,"M"+x1+","+y1+" C"+x1+","+(y1+dy)+" "+x2+","+(y2-dy)+" "+x2+","+y2,"ewire flow",null,cols[k]);
+      mkPath(svg,"M"+x2+","+Rb.b+" V"+T.t,"ewire flow",null,cols[k]);});
+    mkPath(svg,"M"+T.cx+","+T.b+" V"+R.t,"ewire flow").style.stroke="var(--wire)";
+    var x0=8,loop=mkPath(svg,"M"+R.l+","+R.cy+" H"+x0+" V"+I.cy+" H"+(I.l-6),"ewire flow",null,"var(--g)");loop.style.strokeWidth="2";
+    var ah=document.createElementNS(NS,"path");ah.setAttribute("d","M"+(I.l-12)+","+(I.cy-5)+" L"+(I.l-3)+","+I.cy+" L"+(I.l-12)+","+(I.cy+5)+"z");ah.setAttribute("fill","var(--g)");svg.appendChild(ah);
+    var tx=document.createElementNS(NS,"text"),ym=(R.cy+I.cy)/2;tx.setAttribute("x","0");tx.setAttribute("y","0");tx.setAttribute("transform","translate("+(x0-3)+","+ym+") rotate(-90)");tx.setAttribute("text-anchor","middle");tx.setAttribute("font-size","11");tx.setAttribute("fill","var(--g-text)");tx.setAttribute("style","paint-order:stroke;stroke:var(--card);stroke-width:5px");tx.textContent="improved harness, back to every robot";svg.appendChild(tx);}
+  draw();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+  if("ResizeObserver" in window)new ResizeObserver(function(){draw();}).observe(root);else window.addEventListener("resize",draw);})();
+
+
+(function(){var svg=document.getElementById("mo");if(!svg)return;
+  var SH=[320,150],L1=125,L2=115,TIP=26,TABLE=212;
+  function el(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);(parent||svg).appendChild(e);return e;}
+  function ik(x,y){var wx=x,wy=y-TIP,dx=wx-SH[0],dy=wy-SH[1],d=Math.min(Math.hypot(dx,dy),L1+L2-1),c=(d*d-L1*L1-L2*L2)/(2*L1*L2);c=Math.max(-1,Math.min(1,c));
+    var best=null;[1,-1].forEach(function(s){var q2=s*Math.acos(c),q1=Math.atan2(dy,dx)-Math.atan2(L2*Math.sin(q2),L1+L2*Math.cos(q2)),ex=SH[0]+L1*Math.cos(q1),ey=SH[1]+L1*Math.sin(q1);if(!best||ey<best.ey)best={ex:ex,ey:ey};});
+    return {ex:best.ex,ey:best.ey,wx:wx,wy:wy};}
+  var WP=[[300,96],[190,128],[190,194],[190,118],[455,118],[455,186],[455,118]];
+  var PH=[{a:0,b:1,k:"free",l:"Move: long steps mid-way, short at the ends"},{a:1,b:2,k:"touch",l:"Approach: 6 mm steps, stop at first touch"},{grip:1,l:"Grip, then a test lift"},
+          {a:2,b:3,k:"hold",l:"Carry: holding, × 0.75, straight"},{a:3,b:4,k:"hold",l:"Carry: holding, × 0.75, straight"},{a:4,b:5,k:"hold",l:"Set down on the plate"},{rel:1,l:"Release, then check the placement"},{a:5,b:6,k:"free",l:"Rise and report: ok"}];
+  var CTRL=[];PH.forEach(function(p){if(p.grip||p.rel){for(var g=0;g<4;g++)CTRL.push({x:WP[p.grip?2:5][0],y:WP[p.grip?2:5][1],k:p.grip?"grip":"rel",len:0,l:p.l});return;}
+    var A=WP[p.a],Bp=WP[p.b],D=Math.hypot(Bp[0]-A[0],Bp[1]-A[1]),u=0;
+    while(u<D-0.01){var r=D-u,base=p.k==="touch"?3:((Math.min(u,r)<26)?6:12)*(p.k==="hold"?0.75:1),st=Math.min(base,r);u+=st;CTRL.push({x:A[0]+(Bp[0]-A[0])*u/D,y:A[1]+(Bp[1]-A[1])*u/D,k:p.k,len:st,l:p.l});}});
+  var COL={free:"var(--pre)",touch:"var(--warn)",hold:"var(--g)",grip:"var(--ink-2)",rel:"var(--ink-2)"};
+  el("line",{x1:40,x2:600,y1:TABLE,y2:TABLE,"class":"tbl-line"});
+  el("rect",{x:300,y:150,width:40,height:TABLE-150,rx:4,"class":"ped"});
+  var plate=el("rect",{x:425,y:204,width:60,height:6,rx:2,"class":"plate"});
+  var ghost=el("path",{d:"M"+WP[0][0]+","+WP[0][1]+CTRL.map(function(c){return " L"+c.x.toFixed(1)+","+c.y.toFixed(1);}).join(""),"class":"ghost"});
+  var trail=el("g",{});
+  var blk=el("rect",{width:26,height:26,rx:3,"class":"blk"});
+  var l1=el("line",{"class":"arm"}),l2=el("line",{"class":"arm2"}),hand=el("line",{"class":"fing"}),f1=el("line",{"class":"fing"}),f2=el("line",{"class":"fing"});
+  el("circle",{cx:SH[0],cy:SH[1],r:7,"class":"jnt"});var je=el("circle",{r:6,"class":"jnt"}),jw=el("circle",{r:5,"class":"jnt"});
+  var lab=el("text",{x:40,y:28,"class":"lab"}),lab2=el("text",{x:40,y:46,"class":"lab2"});
+  var CY=318,CH=58,CX0=40,CW=560,n=CTRL.length,bw=CW/n;
+  el("line",{x1:CX0,x2:CX0+CW,y1:CY,y2:CY,stroke:"var(--line)"});
+  el("text",{x:CX0,y:CY-CH-8,"class":"lab2"}).textContent="step length per native control";
+  var bars=CTRL.map(function(c,i){var h=c.len?c.len*4.2:2;return el("rect",{x:(CX0+i*bw).toFixed(2),y:(CY-h).toFixed(2),width:Math.max(1,bw-1).toFixed(2),height:h.toFixed(2),fill:COL[c.k],"class":"bar",opacity:.25});});
+  var block={x:190,y:TABLE-13},held=false,off=[0,0];
+  function pose(tip,open){var s=ik(tip[0],tip[1]);l1.setAttribute("x1",SH[0]);l1.setAttribute("y1",SH[1]);l1.setAttribute("x2",s.ex);l1.setAttribute("y2",s.ey);
+    l2.setAttribute("x1",s.ex);l2.setAttribute("y1",s.ey);l2.setAttribute("x2",s.wx);l2.setAttribute("y2",s.wy);
+    je.setAttribute("cx",s.ex);je.setAttribute("cy",s.ey);jw.setAttribute("cx",s.wx);jw.setAttribute("cy",s.wy);
+    hand.setAttribute("x1",s.wx);hand.setAttribute("y1",s.wy);hand.setAttribute("x2",s.wx);hand.setAttribute("y2",s.wy+10);
+    var w=open?17:14;f1.setAttribute("x1",s.wx-w);f1.setAttribute("x2",s.wx-w);f2.setAttribute("x1",s.wx+w);f2.setAttribute("x2",s.wx+w);
+    [f1,f2].forEach(function(f){f.setAttribute("y1",s.wy+10);f.setAttribute("y2",s.wy+TIP+4);});}
+  function drawBlock(){blk.setAttribute("x",(block.x-13).toFixed(1));blk.setAttribute("y",(block.y-13).toFixed(1));}
+  function reset(){while(trail.firstChild)trail.removeChild(trail.firstChild);block={x:190,y:TABLE-13};held=false;drawBlock();pose(WP[0],true);bars.forEach(function(b){b.setAttribute("opacity",.25);});
+    var L=ghost.getTotalLength();ghost.style.strokeDasharray=L+" "+L;ghost.style.strokeDashoffset=L;ghost.style.transition="none";}
+  var i=0,timer=null,running=false,visible=false;
+  function stepTo(k){var c=CTRL[k];if(c.k==="grip"&&!held){held=true;off=[block.x-c.x,block.y-c.y];}
+    if(c.k==="rel"&&held){held=false;}
+    var open=!held&&c.k!=="grip";if(c.k==="grip")open=false;if(c.k==="rel")open=true;
+    if(held){block.x=c.x+off[0];block.y=c.y+off[1];}drawBlock();pose([c.x,c.y],open);
+    if(c.len)el("circle",{cx:c.x.toFixed(1),cy:c.y.toFixed(1),r:2.3,fill:COL[c.k]},trail);
+    bars.forEach(function(b,j){b.setAttribute("opacity",j<k?.8:(j===k?1:.25));});
+    lab.textContent=c.l;lab2.textContent="control "+(k+1)+" of "+n;}
+  function run(){if(running)return;running=true;reset();lab.textContent="Inverse kinematics + dry run of the whole path";lab2.textContent="checked with cuRobo first; nothing moves yet";
+    requestAnimationFrame(function(){ghost.style.transition="stroke-dashoffset 1.5s ease-in-out";ghost.style.strokeDashoffset=0;});
+    i=0;timer=setTimeout(function next(){if(!visible){running=false;return;}stepTo(i);i++;if(i<n)timer=setTimeout(next,52);else timer=setTimeout(function(){running=false;if(visible)run();},2200);},1900);}
+  if(REDUCE){reset();ghost.style.strokeDashoffset=0;for(var k=0;k<n;k++)stepTo(k);lab.textContent="One pick-and-place, all controls shown";return;}
+  reset();stepTo(0);
+  visWatch(svg,function(on){visible=on;if(on)run();});})();
+
+
+(function(){var st=[].slice.call(document.querySelectorAll("#pp .ppst"));if(!st.length)return;var k=0;
+  function step(){st.forEach(function(s,j){s.classList.toggle("on",j===k);});k=(k+1)%st.length;}
+  if(REDUCE){st.forEach(function(s){s.classList.add("on");});return;}inView(document.getElementById("pp"),function(){step();setInterval(step,1300);});})();
+
+
+(function(){var S=[["Depth: queue",27.5,"var(--c2)"],["Depth: estimate",27.5,"color-mix(in srgb,var(--c2) 60%,var(--card))"],["cuRobo IK",9.8,"var(--c4)"],["Planning world",6.3,"color-mix(in srgb,var(--c4) 55%,var(--card))"],["CPU helpers",3.7,"var(--g)"],["Simulation, rendering, rest",25.2,"var(--none)"]];
+  var bar=document.getElementById("stk"),lg=document.getElementById("stklg");if(!bar)return;
+  bar.innerHTML=S.map(function(s){return '<i style="background:'+s[2]+'" data-w="'+s[1]+'" title="'+s[0]+' '+s[1]+'%"></i>';}).join("");
+  lg.innerHTML=S.map(function(s){return '<span><i style="background:'+s[2]+'"></i>'+s[0]+' · '+s[1]+'%</span>';}).join("");
+  inView(bar,function(){[].slice.call(bar.children).forEach(function(i,k){setTimeout(function(){i.style.width=i.getAttribute("data-w")+"%";},REDUCE?0:k*140);});},.4);})();
+
+
+(function(){var root=document.getElementById("tl");if(!root)return;var T=40;
+  var V={a:{m:[[0,8,"think"],[20,28,"think"]],t:[[8,14,"locate waits","w"],[14,20,"carry: motion"],[28,31,"locate waits","w"],[31,37,"carry: motion"]],d:[[8,11,"queue","q"],[11,14,"est."],[28,31,"est."]]},
+         b:{m:[[0,8,"think"],[14.3,22.3,"think"]],t:[[8,8.3,""],[8.3,14.3,"carry: motion"],[22.3,22.6,""],[22.6,28.6,"carry: motion"]],d:[[0,3,"est."],[14.3,17.3,"est."]]}};
+  var trks={};[].slice.call(root.querySelectorAll(".trk")).forEach(function(t){trks[t.getAttribute("data-l")]=t;});
+  function show(v){Object.keys(trks).forEach(function(l){var t=trks[l];t.innerHTML="";(V[v][l]||[]).forEach(function(s){var i=document.createElement("i");i.className=(s[3]||(l==="m"?"m":l==="d"?"d":"t"));i.style.left=(s[0]/T*100)+"%";i.textContent=s[2];i.title=s[2]?s[2]+": "+s[0]+"–"+s[1]+" s":"locate: depth already there";t.appendChild(i);
+      var w=Math.max(.6,(s[1]-s[0])/T*100);if(REDUCE)i.style.width=w+"%";else{i.style.transitionDelay=(s[0]/T*1.6)+"s";requestAnimationFrame(function(){requestAnimationFrame(function(){i.style.width=w+"%";});});}});});}
+  var btns=[].slice.call(root.querySelectorAll(".seg2 button"));btns.forEach(function(b){b.addEventListener("click",function(){btns.forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});show(b.getAttribute("data-v"));});});
+  inView(root,function(){var on=root.querySelector('.seg2 button[aria-pressed="true"]');show(on?on.getAttribute("data-v"):"a");},.3);})();
+
+
+(function(){var T=[["See","locate","Find an object by its words and measure it in 3-D.",["looks only","base"]],["See","locate_all","Every match of one kind, numbered and measured.",["looks only"]],["See","observe","Fresh pictures from the head and both wrists.",["looks only","base"]],["See","back_project","A pixel in a picture, as a point on the table.",["looks only","base"]],["See","heights","Surface height at up to six table points.",["looks only"]],["See","grid_cells","Cell centres of a board, tray or rack.",["looks only"]],["See","row_end","Where the next piece stands flush at a row's end.",["looks only"]],["See","row_views","Both wrist cameras brought before a row to read it.",["both arms"]],["Watch & wait","watch_order","Watch a demonstrator and record the order, by place.",["both arms"]],["Watch & wait","wait_for_change","Wait until the picture changes and settles.",["no calls spent"]],["Watch & wait","await_turn","Give the turn to the other side and wait for its move.",["both arms"]],["Grasp & carry","pick","Take one object from above, with a test lift.",[]],["Grasp & carry","place","Set the held object down on a point or on another object.",["checked"]],["Grasp & carry","grasp","A grasp for the shape: side, wall, upright, end or level.",[]],["Grasp & carry","carry","A whole pick-and-place in one call; the arm is chosen by dry runs.",["checked"]],["Grasp & carry","carry_both","A long board carried level by both hands.",["both arms","switch"]],["Grasp & carry","drop_in","Let the held object go into a box, basket or bin.",[]],["Grasp & carry","insert","Seat a held part in a hole, slot or socket.",[]],["Grasp & carry","pour","Pour from a held cup, tilting in checked stages.",[]],["Grasp & carry","stand_up","Stand a flat piece on its end.",[]],["Grasp & carry","tip_over","Topple a standing piece flat, away from the hand.",[]],["Grasp & carry","catch","Take an object riding a conveyor as it passes.",["switch"]],["Push & press","push","Slide things along a straight line.",[]],["Push & press","push_to","Push an item too wide for the jaw to its place.",[]],["Push & press","push_bar","Both hands push a bar to line objects up.",["both arms"]],["Push & press","press","Press a button or key with a straight stroke.",[]],["Push & press","nudge","A short straight correction of one hand.",[]],["Push & press","advance","Move straight until the first contact.",[]],["Coordinate","parallel","Two single-arm tools at once, one per arm.",["both arms","switch"]],["Coordinate","park","Hands out of the camera's view before looking.",[]],["Coordinate","wrap_up","End pose: grippers open, arms home.",["both arms"]],["Move","move_ee","Move the hand to a pose.",["base"]],["Move","plan_to","A planned, collision-checked motion.",["base"]],["Move","act","Low-level arm and gripper actions.",["base"]],["Move","home","Send an arm back home.",["base"]],["Move","reach","Find a hand pose that reaches a point.",["looks only"]],["Move","done","End the episode.",["base"]],["Self-calibrate","measure_hand","The robot measures its own gripper by touch.",["switch"]]];
+  var G=["All"];T.forEach(function(t){if(G.indexOf(t[0])<0)G.push(t[0]);});
+  var f=document.getElementById("filt"),box=document.getElementById("tools");if(!f)return;
+  box.innerHTML=T.map(function(t){return '<div class="tool" data-g="'+t[0]+'"><b>'+t[1]+'</b><span>'+t[2]+'</span>'+(t[3].length?'<em>'+t[3].join(" · ")+'</em>':'')+'</div>';}).join("");
+  f.innerHTML=G.map(function(g,i){return '<button type="button" aria-pressed="'+(i?"false":"true")+'" data-g="'+g+'">'+g+(i?"":" · "+T.length)+'</button>';}).join("");
+  [].slice.call(f.querySelectorAll("button")).forEach(function(b){b.addEventListener("click",function(){var g=b.getAttribute("data-g");[].slice.call(f.querySelectorAll("button")).forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});
+    [].slice.call(box.querySelectorAll(".tool")).forEach(function(t){t.classList.toggle("hide",g!=="All"&&t.getAttribute("data-g")!==g);});});});})();
+
+
+(function(){var el=document.getElementById("term");if(!el)return;
+  var EX=[['carry(object="red block", target="blue plate")','ok · left arm · placed 0.6 cm from target · 41 steps'],
+          ['press(target="button 3", times=2)','ok · 2 presses confirmed · arm home'],
+          ['stand_up(object="tile", arm="right")','paused · wrist view attached · keep or flip?']];
+  var k=0,html="";
+  function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+  function render(cur){el.innerHTML=html+cur+'<span class="caret"></span>';}
+  function typeLine(prefix,txt,cls,done){var i=0;(function t(){render(prefix+'<span class="'+cls+'">'+esc(txt.slice(0,i))+'</span>');if(i<txt.length){i++;setTimeout(t,18);}else{html+=prefix+'<span class="'+cls+'">'+esc(txt)+'</span><br>';done();}})();}
+  function next(){if(k===EX.length){setTimeout(function(){html="";k=0;next();},2600);return;}var e=EX[k++];
+    typeLine('<span class="who">model › </span>',e[0],"",function(){setTimeout(function(){typeLine('<span class="who">tool  ‹ </span>',e[1],"rc",function(){html+='<span class="dim">·</span><br>';setTimeout(next,700);});},400);});}
+  if(REDUCE){EX.forEach(function(e){html+='<span class="who">model › </span>'+esc(e[0])+'<br><span class="who">tool  ‹ </span><span class="rc">'+esc(e[1])+'</span><br>';});el.innerHTML=html;return;}
+  inView(el,next);})();
+
 
 })();
 </script>
