@@ -293,7 +293,7 @@ function box(parent,w,h,d,c,at,yaw){var m=new T.Mesh(new T.BoxGeometry(w,h,d),Ar
   cv.addEventListener("pointerleave",function(){hoverOn=false;tip.style.opacity=0;tAz=0;});
   function draw(){
     az+=(tAz-az)*.05;var sway=REDUCE?0:Math.sin(time*.16)*.12;
-    var cx=4.5,cz=-depth/2+1;cam.position.set(cx+Math.sin(.5+sway+az)*27,17,cz+Math.cos(.5+sway+az)*27);cam.lookAt(cx,-1,cz-2);
+    var cx=4.5,cz=-depth/2+1; cam.position.set(cx+Math.sin(.8+sway+az)*44,28,cz+Math.cos(.8+sway+az)*44);cam.lookAt(cx,0,cz+3);
     scene.updateMatrixWorld(true);
     gStart.forEach(function(gs,i){var p=proj(new T.Vector3(-.9,0,gs.z-.2),cam,W,H);labs[i].style.transform="translate("+p[0].toFixed(1)+"px,"+p[1].toFixed(1)+"px) translate(-100%,-50%)";});
     if(hoverOn){ray.setFromCamera(mv,cam);var hit=ray.intersectObjects(meshes,false)[0];
@@ -322,7 +322,9 @@ function cardView(cv,aspect,build){
   build(v);
   v.size=function(){var s=sizeTo(R,v.cam,cv,aspect);v.W=s.w;v.H=s.h;};v.size();
   v.lab=function(cls,html){var d=document.createElement("div");d.className="lal "+(cls||"");d.innerHTML=html;v.ov.appendChild(d);return d;};
-  v.place=function(d,p,dx,dy){var q=proj(p,v.cam,v.W,v.H);d.style.transform="translate("+(q[0]+(dx||0)).toFixed(1)+"px,"+(q[1]+(dy||0)).toFixed(1)+"px) translate(-50%,-100%)";};
+  v.pos=function(d,p,dx,dy){var q=proj(p,v.cam,v.W,v.H),x=q[0]+(dx||0)+cv.offsetLeft,y=q[1]+(dy||0)+cv.offsetTop,lw=d.offsetWidth,lh=d.offsetHeight,ow=v.ov.clientWidth||v.W;if(lh){y=Math.max(y,lh+4);x=Math.min(Math.max(x,lw/2+4),ow-lw/2-4);}return [x,y];};
+  v.put=function(d,xy){d.style.transform="translate("+xy[0].toFixed(1)+"px,"+xy[1].toFixed(1)+"px) translate(-50%,-100%)";};
+  v.place=function(d,p,dx,dy){var xy=v.pos(d,p,dx,dy);v.put(d,xy);return xy;};
   var rt;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){v.size();v.frame(0);},120);});
   visLoop(cv,function(dt){v.time+=dt;v.frame(dt);});
   return v;
@@ -341,7 +343,7 @@ function plateMesh(parent,w,h,d,fill,edge){var g=new T.Group(),m=new T.Mesh(new 
   var lL=v.lab("","<span>18,046</span><small>before consolidation</small>"),lR=v.lab("g","<span>5,846</span><small>Robota-Harness</small>");
   var PER=8.6;
   v.frame=function(){var t=REDUCE?6:(v.time%PER),sw=REDUCE?0:Math.sin(v.time*.35)*.25;
-    v.cam.position.set(5.6*Math.sin(.42+sw),3.0,5.6*Math.cos(.42+sw));v.cam.lookAt(0,1.15,0);
+     v.cam.position.set(7.4*Math.sin(.42+sw),3.5,7.4*Math.cos(.42+sw));v.cam.lookAt(0,1.35,0);
     var landedL=0,landedR=0,out=t>PER-.7?easeOut((t-(PER-.7))/.7):0;
     v.L.forEach(function(p,i){var t0=.25+i*.12,k=(t-t0)/.35,y=i*(PH+GAP)+PH/2;if(k<0){p.visible=false;return;}p.visible=true;if(k>=1)landedL++;p.position.y=y+(1-easeOut(Math.min(1,k)))*1.4;});
     v.Rp.forEach(function(p,j){var t0=.25+NB*.12+.45+j*.2,k=(t-t0)/.35,y=j*(PH+GAP)+PH/2;if(k<0){p.visible=false;return;}p.visible=true;if(k>=1)landedR++;p.position.y=y+(1-easeOut(Math.min(1,k)))*1.4;});
@@ -374,7 +376,9 @@ function plateMesh(parent,w,h,d,fill,edge){var g=new T.Group(),m=new T.Mesh(new 
     v.rg.position.x=fg*LEN-.0;v.rg.position.y=.15+(fg<1?Math.abs(Math.sin(m*5))*.08:0);v.rg.rotation.z=fg<1?-m*2.2:0;
     v.rb.position.x=fb*LEN-.0;v.rb.position.y=.15+(fb<1?Math.abs(Math.sin(m*5))*.08:0);v.rb.rotation.z=fb<1?-m*1.5:0;
     lG.firstChild.textContent=(fg<1?m:TG).toFixed(2)+" min"+(fg>=1?" ✓":"");lB.firstChild.textContent=(fb<1?m:TB).toFixed(2)+" min"+(fb>=1?" ✓":"");
-    v.place(lG,v.rg.position.clone().add(new T.Vector3(0,.35,0)));v.place(lB,v.rb.position.clone().add(new T.Vector3(0,.35,0)));
+    var pG=v.pos(lG,v.rg.position.clone().add(new T.Vector3(0,.35,0))),pB=v.pos(lB,v.rb.position.clone().add(new T.Vector3(0,.35,0)));
+    var hG=lG.offsetHeight,hB=lB.offsetHeight;if(hG&&Math.abs(pB[0]-pG[0])<(lB.offsetWidth+lG.offsetWidth)/2+6&&pB[1]>pG[1]-hG-2&&pB[1]-hB<pG[1]+2){var up=pG[1]-hG-2;if(up>=hB+4)pB[1]=up;else{pB[1]=hB+4;pG[1]=Math.max(pG[1],pB[1]+hG+2);}}
+    v.put(lG,pG);v.put(lB,pB);
     v.R.render(v.scene,v.cam);};
   v.frame(0);
 })();
