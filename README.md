@@ -1,11 +1,14 @@
 # Robota-RSI project page
 
-Static project page for *Robota-RSI: Toward Unified Harness Pre-Training, Consolidation, and Post-Training for Robot-Use Agents*.
+Project website for *Robota-RSI: Toward Unified Harness Pre-Training, Consolidation, and Post-Training for Robot-Use Agents*.
 
-- `index.html`: project page
-- `blog.html`: research blog
-- `tools.html`: tool overview
-- `r3d.js`: 3-D target boards in the hero demos
-- `assets/`: demo videos, posters and the NVIDIA logos
+The website follows the report dated December 8, 2026. Its methods, results and terminology are aligned with that report.
 
-No build step: open `index.html` in a browser, or serve the folder with any static file server (for example `python3 -m http.server`). `.nojekyll` keeps GitHub Pages from processing the files.
+- `index.html`: project overview and reported results
+- `blog.html`: research narrative
+- `tools.html`: tool families and composition patterns
+- `r3d.js`: interactive method and result illustrations
+- `assets/robota-rsi-report.pdf`: published report
+- `assets/`: demonstration videos, posters and visual assets
+
+The site is static and needs no build step. Serve the directory with a static file server. GitHub Pages publishes the default branch, with `.nojekyll` disabling Jekyll processing.

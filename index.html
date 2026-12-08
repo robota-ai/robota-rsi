@@ -1,7 +1,30 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="icon" type="image/png" href="assets/robota-ai-icon.png"><link rel="apple-touch-icon" href="assets/robota-ai-icon.png"></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="icon" type="image/png" href="assets/robota-ai-icon.png"><link rel="apple-touch-icon" href="assets/robota-ai-icon.png">
 <title>Robota-RSI</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Robota-RSI: towards a unified, efficient harness for robot-use agents.">
+<link rel="canonical" href="https://robota-ai.github.io/robota-rsi/">
+<meta name="citation_title" content="Robota-RSI: Toward Unified Harness Pre-Training, Consolidation, and Post-Training for Robot-Use Agents">
+<meta name="citation_author" content="Yunze Liu">
+<meta name="citation_author" content="Jing Wang">
+<meta name="citation_author" content="Jin Cao">
+<meta name="citation_author" content="Haonan Ge">
+<meta name="citation_author" content="Wenkun He">
+<meta name="citation_author" content="Zhuoyang Zhang">
+<meta name="citation_author" content="Dantong Niu">
+<meta name="citation_author" content="Yunong Liu">
+<meta name="citation_author" content="Boyi Li">
+<meta name="citation_author" content="Zhen Dong">
+<meta name="citation_author" content="Yuke Zhu">
+<meta name="citation_author" content="Linxi Jim Fan">
+<meta name="citation_author" content="Song Han">
+<meta name="citation_author" content="Han Cai">
+<meta name="citation_publication_date" content="2026/12/08">
+<meta name="citation_institution" content="NVIDIA">
+<meta name="citation_pdf_url" content="https://robota-ai.github.io/robota-rsi/assets/robota-rsi-report.pdf">
+<meta property="og:title" content="Robota-RSI: Toward Unified Harness Pre-Training, Consolidation, and Post-Training for Robot-Use Agents">
+<meta property="og:description" content="Robota-RSI evolves a shared harness through pre-training, consolidation and task-specific post-training.">
+<meta property="og:url" content="https://robota-ai.github.io/robota-rsi/">
+<meta property="og:type" content="website">
+
+<meta name="description" content="Robota-RSI evolves shared robot-use harnesses through pre-training, consolidation and task-specific post-training.">
 <link rel="icon" type="image/png" href="assets/robota-ai-icon.png">
 <link rel="apple-touch-icon" href="assets/robota-ai-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -815,12 +838,12 @@ footer .authnote{margin-top:6px}
 }
 </style>
 
+</head><body>
 <div class="nav-wrap nav">
   <div class="bar">
     <div class="brandrow"><img class="org-logo" src="assets/nvidia-combine-color.svg" alt="NVIDIA" onerror="this.parentNode.classList.add('nologo');this.remove()"><a class="logo" href="#top">Robota-RSI</a></div>
     <div class="pills">
-      <span class="codewrap"><button type="button" class="pill soon" aria-describedby="tip-paper">Tech Report</button><span class="codetip" id="tip-paper" role="status" hidden>Tech Report coming soon</span></span>
-      <span class="codewrap"><button type="button" class="pill soon" aria-describedby="tip-code">Code (coming)</button><span class="codetip" id="tip-code" role="status" hidden>Code coming soon</span></span>
+      <a class="pill" href="assets/robota-rsi-report.pdf" target="_blank" rel="noopener">Report PDF</a>
       <a class="pill" href="tools.html">Tools</a>
       <a class="pill" href="blog.html">Blog</a>
     </div>
@@ -834,18 +857,18 @@ footer .authnote{margin-top:6px}
         <div class="hface front" data-i="0">
           <div class="hmain"><video class="hv" src="assets/hero_logo2.mp4" muted playsinline preload="auto" aria-label="Two robot arms tile the NVIDIA logo"></video>
             <div class="htitle"><h1>Robota-RSI</h1><p class="tag">Towards a unified, efficient harness.</p></div></div>
-          <div class="hpeek" aria-hidden="true"><span>Tile the NVIDIA logo</span></div>
+          <div class="hpeek" aria-hidden="true"><span>Logo Assembly</span></div>
         </div>
         <div class="hface side" data-i="1">
-          <div class="hmain"><video class="hv" src="assets/hero_kong2.mp4" muted playsinline preload="metadata" aria-label="Two robot arms play mahjong: a kong of Easts, then the winning Red Dragon"></video>
+          <div class="hmain"><video class="hv" src="assets/hero_kong2.mp4" muted playsinline preload="metadata" aria-label="Two robot arms form a kong and draw a replacement tile"></video>
             <div class="htitle" aria-hidden="true"><p class="h1x">Robota-RSI</p><p class="tag">Towards a unified, efficient harness.</p></div></div>
-          <div class="hpeek" aria-hidden="true"><span>Win after a Kong</span></div>
+          <div class="hpeek" aria-hidden="true"><span>Mahjong Kong</span></div>
         </div>
       </div>
     </div>
     <div class="hnav" role="tablist" aria-label="Demos">
-      <button class="hd" type="button" role="tab" aria-selected="true"><span class="pf"></span><span class="t">Tile the NVIDIA logo</span></button>
-      <button class="hd" type="button" role="tab" aria-selected="false" tabindex="-1"><span class="pf"></span><span class="t">Win after a Kong</span></button>
+      <button class="hd" type="button" role="tab" aria-selected="true"><span class="pf"></span><span class="t">Logo Assembly</span></button>
+      <button class="hd" type="button" role="tab" aria-selected="false" tabindex="-1"><span class="pf"></span><span class="t">Mahjong Kong</span></button>
       <button class="hpz" type="button" aria-label="Pause demos"></button>
     </div>
     <div class="hauth">
@@ -856,7 +879,7 @@ footer .authnote{margin-top:6px}
     </div>
     <div class="hlow">
       <div>
-        <p class="lede"><b>One harness. Every task.</b></p>
+        <p class="lede"><b>One shared harness, evolved by Robota-RSI.</b></p>
       </div>
       <div class="cta"><a class="pill fill" href="#results">See results</a><a class="pill ghost" href="#how">How it works</a><a class="pill ghost" href="#demos">Watch runs</a></div>
     </div>
@@ -865,21 +888,21 @@ footer .authnote{margin-top:6px}
 
 <section class="tldr" id="tldr">
   <div class="wrap">
-    <div class="tl-head rv"><span class="tl-k">TL;DR</span><p><b>One fully unified, efficient harness.</b> Robota-RSI trains a robot harness the way models are trained, with the model's weights fixed. <b>Pre-training</b> learns one shared strategy and tool library across RoboDojo tasks; <b>consolidation</b> packages it into native tools, a compact interface and stronger perception, which makes it <b>efficient</b>: fewer, shorter model calls, so a success costs <b>about 45.5% less</b> and comes <b>1.49× faster</b> than before consolidation. The result is <b>Robota-Harness</b>: the same harness runs every RoboDojo task, other benchmarks and a robot, and different model backbones, with no task names, no per-task prompts, programs, constants or notes, and no model-specific training. <b>Post-training</b> starts a copy from Robota-Harness to adapt to one new task.</p></div>
+    <div class="tl-head rv"><span class="tl-k">Overview</span><p><b>Robota-RSI improves the harness around a fixed model.</b> A coding agent learns one shared strategy and tool library across RoboDojo tasks. Consolidation packages recurring tool sequences into checked skills, producing <b>Robota-Harness</b>. The shared harness supports transfer to other model backbones and platforms. Post-training adapts a separate copy to each new task while retaining its skills.</p></div>
     <div class="uni tl-uni rv">
       <div class="uni-fig"><svg id="unisvg" viewBox="0 0 640 420" role="img" aria-label="RoboDojo task configurations in six groups, every one connected to the same single harness"></svg></div>
       <div class="uni-big uvis">
-        <div class="ub urow"><span class="uk">Every task</span><span class="uv">The same strategy, tools and settings on every RoboDojo task; in the figure, every task connects to one harness.</span></div>
-        <div class="ub urow" style="--d:.15s"><span class="uk">Every benchmark</span><div class="icons"><span class="ic" style="--rc:#6A9F1C"><svg class="rob" viewBox="12 30 136 62" aria-hidden="true"><line class="gl" x1="8" y1="88" x2="152" y2="88"/><rect class="ob" x="72" y="78" width="16" height="10" rx="2"/><rect class="bs" x="20" y="80" width="20" height="8" rx="2"/><g class="sw" style="transform-origin:30px 78px"><path class="lk" d="M30 78 L36 48 L62 40 L66 56"/><circle class="jt" cx="36" cy="48" r="3.6"/><path class="lk" d="M61 58 v8 M71 58 v8"/></g><circle class="jt" cx="30" cy="78" r="4"/><g transform="translate(160,0) scale(-1,1)"><rect class="bs" x="20" y="80" width="20" height="8" rx="2"/><g class="sw d2" style="transform-origin:30px 78px"><path class="lk" d="M30 78 L36 48 L62 40 L66 56"/><circle class="jt" cx="36" cy="48" r="3.6"/><path class="lk" d="M61 58 v8 M71 58 v8"/></g><circle class="jt" cx="30" cy="78" r="4"/></g></svg>RoboDojo</span><span class="ic" style="--rc:#5B7FA6"><svg class="rob" viewBox="22 24 116 68" aria-hidden="true"><line class="gl" x1="8" y1="88" x2="152" y2="88"/><rect class="ob" x="104" y="80" width="18" height="8" rx="3"/><rect class="bs" x="40" y="80" width="28" height="8" rx="2"/><path class="lk" d="M54 80 V56"/><g class="sw" style="transform-origin:54px 54px"><path class="lk" d="M54 54 L92 34 L112 46 L112 60"/><circle class="jt" cx="92" cy="34" r="4"/><path class="lk" d="M107 62 v8 M117 62 v8"/></g><circle class="jt" cx="54" cy="54" r="4.4"/></svg>LIBERO</span><span class="ic" style="--rc:#2F9384"><svg class="rob" viewBox="8 12 144 86" aria-hidden="true"><line class="gl" x1="8" y1="94" x2="152" y2="94"/><rect class="bs" x="48" y="58" width="64" height="26" rx="4"/><circle class="jt" cx="58" cy="88" r="5"/><circle class="jt" cx="102" cy="88" r="5"/><path class="lk" d="M80 58 V24"/><rect class="bs" x="73" y="16" width="14" height="8" rx="2"/><g class="sw" style="transform-origin:54px 58px"><path class="lk" d="M54 58 L42 38 L22 44 L20 56"/><path class="lk" d="M15 58 v7 M25 58 v7"/></g><g class="sw d2" style="transform-origin:106px 58px"><path class="lk" d="M106 58 L118 38 L138 44 L140 56"/><path class="lk" d="M135 58 v7 M145 58 v7"/></g></svg>RoboWild</span><span class="ic" style="--rc:#B8742F"><svg class="rob" viewBox="10 34 140 58" aria-hidden="true"><line class="gl" x1="8" y1="88" x2="152" y2="88"/><rect class="ob" x="60" y="80" width="7" height="8" rx="1"/><rect class="ob" x="69" y="80" width="7" height="8" rx="1"/><rect class="ob" x="78" y="80" width="7" height="8" rx="1"/><rect class="ob" x="87" y="80" width="7" height="8" rx="1"/><rect class="bs" x="16" y="78" width="22" height="10" rx="3"/><g class="sw" style="transform-origin:27px 76px"><path class="lk thick" d="M27 76 L34 46 L58 50"/><path class="lk" d="M58 50 L60 62 M55 64 v6 M64 64 v6"/></g><circle class="jt" cx="27" cy="76" r="4.4"/><g transform="translate(160,0) scale(-1,1)"><rect class="bs" x="16" y="78" width="22" height="10" rx="3"/><g class="sw d2" style="transform-origin:27px 76px"><path class="lk thick" d="M27 76 L34 46 L58 50"/><path class="lk" d="M58 50 L60 62 M55 64 v6 M64 64 v6"/></g><circle class="jt" cx="27" cy="76" r="4.4"/></g></svg>Robot</span></div></div>
-        <div class="ub urow" style="--d:.3s"><span class="uk">Every backbone</span><div class="icons" style="grid-template-columns:repeat(5,minmax(0,1fr))"><span class="ic"><svg class="chipi" viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="11" width="26" height="26" rx="5"/><path d="M18 5v6M24 5v6M30 5v6M18 37v6M24 37v6M30 37v6M5 18h6M5 24h6M5 30h6M37 18h6M37 24h6M37 30h6"/><text x="24" y="29" text-anchor="middle">O</text></svg>Opus 5.5</span><span class="ic"><svg class="chipi" viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="11" width="26" height="26" rx="5"/><path d="M18 5v6M24 5v6M30 5v6M18 37v6M24 37v6M30 37v6M5 18h6M5 24h6M5 30h6M37 18h6M37 24h6M37 30h6"/><text x="24" y="29" text-anchor="middle">A</text></svg>Astra 6.2</span><span class="ic"><svg class="chipi" viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="11" width="26" height="26" rx="5"/><path d="M18 5v6M24 5v6M30 5v6M18 37v6M24 37v6M30 37v6M5 18h6M5 24h6M5 30h6M37 18h6M37 24h6M37 30h6"/><text x="24" y="29" text-anchor="middle">K</text></svg>Kimi K3.1 Pro</span><span class="ic"><svg class="chipi" viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="11" width="26" height="26" rx="5"/><path d="M18 5v6M24 5v6M30 5v6M18 37v6M24 37v6M30 37v6M5 18h6M5 24h6M5 30h6M37 18h6M37 24h6M37 30h6"/><text x="24" y="29" text-anchor="middle">P</text></svg>PEAR</span><span class="ic"><svg class="chipi" viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="11" width="26" height="26" rx="5"/><path d="M18 5v6M24 5v6M30 5v6M18 37v6M24 37v6M30 37v6M5 18h6M5 24h6M5 30h6M37 18h6M37 24h6M37 30h6"/><text x="24" y="29" text-anchor="middle">Q</text></svg>Qwen3.8-27B</span></div></div>
-        <div class="ub urow" style="--d:.45s"><span class="uk">Nothing per task</span><div class="icons"><span class="ic"><svg class="doci" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 6h14l8 8v28H14z"/><path d="M28 6v8h8M19 22h12M19 28h12M19 34h8"/><path class="x" d="M8 40L40 8"/></svg>task prompts</span><span class="ic"><svg class="doci" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 6h14l8 8v28H14z"/><path d="M28 6v8h8M19 22h12M19 28h12M19 34h8"/><path class="x" d="M8 40L40 8"/></svg>task programs</span><span class="ic"><svg class="doci" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 6h14l8 8v28H14z"/><path d="M28 6v8h8M19 22h12M19 28h12M19 34h8"/><path class="x" d="M8 40L40 8"/></svg>task constants</span><span class="ic"><svg class="doci" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 6h14l8 8v28H14z"/><path d="M28 6v8h8M19 22h12M19 28h12M19 34h8"/><path class="x" d="M8 40L40 8"/></svg>task notes</span></div></div>
+        <div class="ub urow"><span class="uk">Shared on RoboDojo</span><span class="uv">Each harness setting uses one strategy and executable library across all 34 configurations.</span></div>
+        <div class="ub urow" style="--d:.15s"><span class="uk">Tested platforms</span><div class="icons"><span class="ic" style="--rc:#6A9F1C"><svg class="rob" viewBox="12 30 136 62" aria-hidden="true"><line class="gl" x1="8" y1="88" x2="152" y2="88"/><rect class="ob" x="72" y="78" width="16" height="10" rx="2"/><rect class="bs" x="20" y="80" width="20" height="8" rx="2"/><g class="sw" style="transform-origin:30px 78px"><path class="lk" d="M30 78 L36 48 L62 40 L66 56"/><circle class="jt" cx="36" cy="48" r="3.6"/><path class="lk" d="M61 58 v8 M71 58 v8"/></g><circle class="jt" cx="30" cy="78" r="4"/><g transform="translate(160,0) scale(-1,1)"><rect class="bs" x="20" y="80" width="20" height="8" rx="2"/><g class="sw d2" style="transform-origin:30px 78px"><path class="lk" d="M30 78 L36 48 L62 40 L66 56"/><circle class="jt" cx="36" cy="48" r="3.6"/><path class="lk" d="M61 58 v8 M71 58 v8"/></g><circle class="jt" cx="30" cy="78" r="4"/></g></svg>RoboDojo</span><span class="ic" style="--rc:#5B7FA6"><svg class="rob" viewBox="22 24 116 68" aria-hidden="true"><line class="gl" x1="8" y1="88" x2="152" y2="88"/><rect class="ob" x="104" y="80" width="18" height="8" rx="3"/><rect class="bs" x="40" y="80" width="28" height="8" rx="2"/><path class="lk" d="M54 80 V56"/><g class="sw" style="transform-origin:54px 54px"><path class="lk" d="M54 54 L92 34 L112 46 L112 60"/><circle class="jt" cx="92" cy="34" r="4"/><path class="lk" d="M107 62 v8 M117 62 v8"/></g><circle class="jt" cx="54" cy="54" r="4.4"/></svg>LIBERO</span><span class="ic" style="--rc:#2F9384"><svg class="rob" viewBox="8 12 144 86" aria-hidden="true"><line class="gl" x1="8" y1="94" x2="152" y2="94"/><rect class="bs" x="48" y="58" width="64" height="26" rx="4"/><circle class="jt" cx="58" cy="88" r="5"/><circle class="jt" cx="102" cy="88" r="5"/><path class="lk" d="M80 58 V24"/><rect class="bs" x="73" y="16" width="14" height="8" rx="2"/><g class="sw" style="transform-origin:54px 58px"><path class="lk" d="M54 58 L42 38 L22 44 L20 56"/><path class="lk" d="M15 58 v7 M25 58 v7"/></g><g class="sw d2" style="transform-origin:106px 58px"><path class="lk" d="M106 58 L118 38 L138 44 L140 56"/><path class="lk" d="M135 58 v7 M145 58 v7"/></g></svg>RoboWild</span><span class="ic" style="--rc:#B8742F"><svg class="rob" viewBox="10 34 140 58" aria-hidden="true"><line class="gl" x1="8" y1="88" x2="152" y2="88"/><rect class="ob" x="60" y="80" width="7" height="8" rx="1"/><rect class="ob" x="69" y="80" width="7" height="8" rx="1"/><rect class="ob" x="78" y="80" width="7" height="8" rx="1"/><rect class="ob" x="87" y="80" width="7" height="8" rx="1"/><rect class="bs" x="16" y="78" width="22" height="10" rx="3"/><g class="sw" style="transform-origin:27px 76px"><path class="lk thick" d="M27 76 L34 46 L58 50"/><path class="lk" d="M58 50 L60 62 M55 64 v6 M64 64 v6"/></g><circle class="jt" cx="27" cy="76" r="4.4"/><g transform="translate(160,0) scale(-1,1)"><rect class="bs" x="16" y="78" width="22" height="10" rx="3"/><g class="sw d2" style="transform-origin:27px 76px"><path class="lk thick" d="M27 76 L34 46 L58 50"/><path class="lk" d="M58 50 L60 62 M55 64 v6 M64 64 v6"/></g><circle class="jt" cx="27" cy="76" r="4.4"/></g></svg>Robot</span></div></div>
+        <div class="ub urow" style="--d:.3s"><span class="uk">Tested models</span><div class="icons" style="grid-template-columns:repeat(5,minmax(0,1fr))"><span class="ic"><svg class="chipi" viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="11" width="26" height="26" rx="5"/><path d="M18 5v6M24 5v6M30 5v6M18 37v6M24 37v6M30 37v6M5 18h6M5 24h6M5 30h6M37 18h6M37 24h6M37 30h6"/><text x="24" y="29" text-anchor="middle">O</text></svg>Opus 5.5</span><span class="ic"><svg class="chipi" viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="11" width="26" height="26" rx="5"/><path d="M18 5v6M24 5v6M30 5v6M18 37v6M24 37v6M30 37v6M5 18h6M5 24h6M5 30h6M37 18h6M37 24h6M37 30h6"/><text x="24" y="29" text-anchor="middle">A</text></svg>GPT-6.2 Astra</span><span class="ic"><svg class="chipi" viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="11" width="26" height="26" rx="5"/><path d="M18 5v6M24 5v6M30 5v6M18 37v6M24 37v6M30 37v6M5 18h6M5 24h6M5 30h6M37 18h6M37 24h6M37 30h6"/><text x="24" y="29" text-anchor="middle">K</text></svg>Kimi K3.1 Pro</span><span class="ic"><svg class="chipi" viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="11" width="26" height="26" rx="5"/><path d="M18 5v6M24 5v6M30 5v6M18 37v6M24 37v6M30 37v6M5 18h6M5 24h6M5 30h6M37 18h6M37 24h6M37 30h6"/><text x="24" y="29" text-anchor="middle">P</text></svg>PEAR</span><span class="ic"><svg class="chipi" viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="11" width="26" height="26" rx="5"/><path d="M18 5v6M24 5v6M30 5v6M18 37v6M24 37v6M30 37v6M5 18h6M5 24h6M5 30h6M37 18h6M37 24h6M37 30h6"/><text x="24" y="29" text-anchor="middle">Q</text></svg>Qwen3.8-27B</span></div></div>
+        <div class="ub urow" style="--d:.45s"><span class="uk">Adapt to a new task</span><span class="uv">Post-training updates an independent strategy over the inherited tool library.</span></div>
       </div>
     </div>
     <div class="stats">
-      <div class="stat rv"><div class="sv"><span class="cnt">65.3</span>%</div><div class="sl">RoboDojo success, Robota-Harness with Astra 6.2<small>40.0% for the same model without a harness</small></div></div>
-      <div class="stat rv" style="--d:.08s"><div class="sv"><span class="cnt">2.2</span>×</div><div class="sl">faster per success than without a harness<small>19 vs 41 min; 12.2 vs 16.4 min per episode</small></div></div>
-      <div class="stat rv" style="--d:.16s"><div class="sv"><span class="cnt">69.4</span>%</div><div class="sl">lower cost per success<small>$25.04 vs $81.71; 50.0% lower per episode ($16.35 vs $32.68)</small></div></div>
-      <div class="stat rv" style="--d:.24s"><div class="sv"><span class="cnt">24.4</span>%</div><div class="sl">success for the open PEAR model<small>2.1% without a harness</small></div></div>
+      <div class="stat rv"><div class="sv"><span class="cnt">49.4</span>%</div><div class="sl">Opus 5.5 + Robota-Harness<small>RoboDojo success, up from 9.1% without harness</small></div></div>
+      <div class="stat rv" style="--d:.08s"><div class="sv"><span class="cnt">65.3</span>%</div><div class="sl">GPT-6.2 Astra + Robota-Harness<small>Direct transfer from Opus 5.5, up from 40.0%</small></div></div>
+      <div class="stat rv" style="--d:.16s"><div class="sv"><span class="cnt">24.4</span>%</div><div class="sl">PEAR + Robota-Harness<small>Up from 2.1% without harness</small></div></div>
+      <div class="stat rv" style="--d:.24s"><div class="sv"><span class="cnt">1.49</span>×</div><div class="sl">Faster after consolidation<small>Opus 5.5, on 101 jointly successful layouts</small></div></div>
     </div>
   </div>
 </section>
@@ -887,30 +910,30 @@ footer .authnote{margin-top:6px}
 <section class="wallband" id="wall">
   <div id="filmwall" class="paused" aria-hidden="true"></div>
   <div class="filmshade" aria-hidden="true"></div>
-  <div class="wrap"><h2>Successful runs.<br>One harness.</h2></div>
+  <div class="wrap"><h2>Shared skills.<br>Across tasks.</h2></div>
 </section>
 
 <section class="band" id="highlights">
   <div class="wrap">
     <div class="rail-head rv">
-      <h2>Get the highlights.</h2>
+      <h2>What Robota-Harness changes.</h2>
       <div class="rail-ctl"><button type="button" id="rail-prev" aria-label="Previous highlight">‹</button><button type="button" id="rail-next" aria-label="Next highlight">›</button></div>
     </div>
     <div class="rail" id="rail">
       <article class="hl rv">
-        <h3>5.4× the successes of<br>the same model alone.</h3>
+        <h3>Opus 5.5 success:<br>9.1% → 49.4%.</h3>
         <div class="vis"><div class="vs"><div><span class="bign g cnt">168</span><small>with Robota-Harness</small></div><div><span class="bign dim cnt">31</span><small>Opus 5.5, no harness</small></div></div></div>
         <p class="foot">Successful episodes out of 340, same 34 configurations.</p>
       </article>
       <article class="hl rv" style="--d:.08s">
-        <h3>67.6% fewer output tokens<br>per success.</h3>
+        <h3>Shorter outputs.<br>18,046 → 5,846 tokens.</h3>
         <div class="vis lav"><canvas class="la" data-la="plates" data-fb="18,046 → 5,846" role="img" aria-label="Animation: a stack of 18 plates for 18,046 output tokens before consolidation, then a stack of 6 green plates for 5,846 with Robota-Harness."></canvas><div class="lao"></div></div>
-        <p class="foot">Each plate ≈ 1,000 output tokens. Means over the 101 layouts both versions solve.</p>
+        <p class="foot">Mean output tokens on the 101 layouts both learned harnesses solve.</p>
       </article>
       <article class="hl rv" style="--d:.12s">
-        <h3>1.49× faster.<br>About 45.5% cheaper.</h3>
+        <h3>1.49× faster.<br>45.5% lower model cost.</h3>
         <div class="vis lav"><canvas class="la" data-la="race" data-fb="6.81 vs 10.12 min" role="img" aria-label="Animation: two runners on parallel tracks; the green one, Robota-Harness, finishes in 6.81 minutes, the grey one, before consolidation, in 10.12."></canvas><div class="lao"></div></div>
-        <p class="foot">Minutes per success, end to end; model cost $0.690 vs $1.264–1.269. Same 101 layouts.</p>
+        <p class="foot">On 101 jointly successful layouts, time falls from 10.12 to 6.81 minutes and model cost from $1.266 to $0.690.</p>
       </article>
       <article class="hl rv" style="--d:.16s">
         <h3>Tic-Tac-Toe: 3/10 → 10/10.<br>Make Kong: 0/10 → 10/10.</h3>
@@ -920,7 +943,7 @@ footer .authnote{margin-top:6px}
       <article class="hl rv" style="--d:.24s">
         <h3>An open 27B model:<br>2.1% → 24.4%.</h3>
         <div class="vis"><video src="assets/pear_stack_L14.mp4" poster="assets/pear_stack_L14_poster.png" controls muted playsinline loop data-auto preload="none" aria-label="Replay: PEAR stacks blocks"></video></div>
-        <p class="foot">PEAR (Qwen3.8-27B) on all 34 configurations: 7 → 83 successes.</p>
+        <p class="foot">PEAR + Robota-Harness reaches 24.4% success across 34 configurations after consolidation with PEAR feedback.</p>
       </article>
       <article class="hl rv" style="--d:.32s">
         <h3>A better start<br>for new tasks.</h3>
@@ -928,9 +951,9 @@ footer .authnote{margin-top:6px}
         <p class="foot">Mean final progress on 10 RoboWild tasks after 30 post-training updates each.</p>
       </article>
       <article class="hl rv" style="--d:.4s">
-        <h3>Astra 6.2: 40.0% → 65.3%.<br>Half the cost per episode.</h3>
-        <div class="vis"><div class="vs long"><div><span class="bign g">$16.35</span><small>with Robota-Harness</small></div><div><span class="bign dim">$32.68</span><small>Astra 6.2, no harness</small></div></div></div>
-        <p class="foot">The Opus-trained harness, used as is. 340 episodes each.</p>
+        <h3>GPT-6.2 Astra:<br>40.0% → 65.3%.</h3>
+        <div class="vis"><div class="vs long"><div><span class="bign g">65.3%</span><small>with Robota-Harness</small></div><div><span class="bign dim">40.0%</span><small>GPT-6.2 Astra, no harness</small></div></div></div>
+        <p class="foot">The Opus-consolidated harness transfers directly. Each setting uses 340 episodes.</p>
       </article>
     </div>
     <div class="dots-nav" id="rail-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -941,18 +964,16 @@ footer .authnote{margin-top:6px}
   <div class="wrap">
     <div class="s-head center rv">
       <h2>A harness, trained like a model.</h2>
-      <p class="lede">Three stages, model weights fixed. A coding agent revises the harness; a revision stays only if evaluation accepts it.</p>
+      <p class="lede">A coding agent revises instructions and tools using execution feedback. Model weights stay fixed throughout all three stages.</p>
     </div>
     <div class="hparts rv">
-      <span class="hp-eq">H =</span>
-      <span class="hp"><b>P</b>strategy</span><span class="hp"><b>T</b>tools</span><span class="hp"><b>N</b>native tools</span><span class="hp"><b>W</b>workflows</span><span class="hp"><b>C</b>contracts</span>
-      <span class="hp-note">The model's weights are not part of it.</span>
+      <span class="hp-eq">H =</span><span class="hp"><b>P</b>strategy</span><span class="hp"><b>ℒ</b>executable library</span><span class="hp-note">Learned instructions and code persist across tasks.</span>
     </div>
     <div class="pipe" id="pipe">
       <article class="stagecard rv" data-i="0">
         <div class="sc-top"><span class="sc-n">01</span><span class="sc-an">Like model pre-training</span></div>
         <h3>Pre-training</h3>
-        <p>One harness learns from all 27 RoboDojo tasks at once.</p>
+        <p>One strategy and library learn across 27 RoboDojo tasks.</p>
         <svg class="rsi" viewBox="0 0 240 150" role="img" aria-label="The RSI step: propose an edit, evaluate the shared candidate, accept it or keep the parent">
           <circle cx="120" cy="75" r="52" class="ring"/>
           <g class="orb"><circle cx="120" cy="23" r="6" class="dot"/></g>
@@ -962,24 +983,24 @@ footer .authnote{margin-top:6px}
           <text x="54" y="122" text-anchor="middle">accept / keep</text>
           <text x="120" y="79" text-anchor="middle" class="mid">RSI step</text>
         </svg>
-        <div class="sc-res"><b>131</b>/340 with Opus 5.5<small>up from 31 without a harness</small></div>
+        <div class="sc-res"><b>131</b>/340 with Opus 5.5<small>up from 31 without harness</small></div>
       </article>
       <div class="pipe-arrow" aria-hidden="true"><svg viewBox="0 0 60 20"><path d="M2 10 H52" class="flow"/><path d="M46 4 L54 10 L46 16" class="head"/></svg></div>
       <article class="stagecard rv" data-i="1" style="--d:.1s">
         <div class="sc-top"><span class="sc-n">02</span><span class="sc-an">Faster and more successful</span></div>
         <h3>Consolidation</h3>
-        <p>Compact calls and checked routines: faster, and more successful.</p>
+        <p>Recurring tool sequences become skills with checks and bounded recovery.</p>
         <div class="shrink" aria-hidden="true">
           <div class="code"><i style="width:92%"></i><i style="width:70%"></i><i style="width:84%"></i><i style="width:58%"></i><i style="width:76%"></i><i style="width:64%"></i></div>
           <div class="callchip">carry(…) → ok</div>
         </div>
-        <div class="sc-res"><b>168</b>/340, up from 131 · 1.49× faster<small>success 38.5% → 49.4%; about 45.5% lower model cost on shared successes</small></div>
+        <div class="sc-res"><b>168</b>/340, up from 131 · 1.49× faster<small>38.5% → 49.4% success. Model cost falls 45.5% on jointly successful layouts.</small></div>
       </article>
       <div class="pipe-arrow" aria-hidden="true"><svg viewBox="0 0 60 20"><path d="M2 10 H52" class="flow"/><path d="M46 4 L54 10 L46 16" class="head"/></svg></div>
       <article class="stagecard rv" data-i="2" style="--d:.2s">
         <div class="sc-top"><span class="sc-n">03</span><span class="sc-an">Like post-training</span></div>
         <h3>Post-training</h3>
-        <p>One copy per new task; only its strategy text changes.</p>
+        <p>A separate copy adapts its strategy to each new RoboWild task.</p>
         <div class="tasks t3" role="img" aria-label="RoboWild final progress after 30 post-training updates: from scratch 0.293, from Harness Pre-training 0.392, from Robota-Harness 0.488">
           <div><span>from scratch</span><i><b class="grow-x" style="width:60%"></b></i></div>
           <div><span>from Pre-training</span><i><b class="grow-x" style="width:80.3%"></b></i></div>
@@ -989,8 +1010,8 @@ footer .authnote{margin-top:6px}
       </article>
     </div>
     <div class="pipe-foot rv">
-      <div><b>Also across models:</b> the same harness lifts Astra 6.2 from 40.0% to 65.3% and PEAR from 2.1% to 24.4%.</div>
-      <div><b>Each stage below.</b> <a href="#pretrain">01 Pre-training</a> · <a href="#how">02 Consolidation</a> · <a href="#robowild">03 Post-training</a></div>
+      <div><b>Across backbones:</b> the Opus-pretrained harness transfers unchanged to PEAR and GPT-6.2 Astra. Consolidation raises their success further to 24.4% and 65.3%.</div>
+      <div><b>Explore the stages.</b> <a href="#pretrain">01 Pre-training</a> · <a href="#how">02 Consolidation</a> · <a href="#robowild">03 Post-training</a></div>
     </div>
   </div>
 </section>
@@ -999,7 +1020,7 @@ footer .authnote{margin-top:6px}
   <div class="wrap">
     <div class="s-head center rv">
       <span class="stage-badge"><span class="sn">1</span>Harness Pre-training</span>
-      <h2>One harness learns<br>from every task.</h2>
+      <h2>Source tasks improve<br>one shared harness.</h2>
       <p class="lede">27 RoboDojo tasks, one shared strategy and routine library. The model's weights stay fixed.</p>
     </div>
     <div class="cflow c3 rv" role="list" aria-label="Pre-training in three steps">
@@ -1020,8 +1041,8 @@ footer .authnote{margin-top:6px}
   <div class="wrap">
     <div class="s-head center rv">
       <span class="stage-badge"><span class="sn">2</span>Harness Consolidation</span>
-      <h2>One call.<br>One checked sub-goal.</h2>
-      <p class="lede">The model names a sub-goal. The tool does it, checks it and answers in one line.</p>
+      <h2>Checked skills.<br>Compact calls.</h2>
+      <p class="lede">The controller selects a skill. The skill executes its tool sequence, checks progress and returns a compact result.</p>
     </div>
     <div class="toolstage zoomin">
       <div class="stagecol">
@@ -1045,8 +1066,8 @@ footer .authnote{margin-top:6px}
       </div>
     </div>
     <div class="two">
-      <div class="panel rv"><h3>Compact interaction contract</h3><p>Less repeated instruction, less generated text: 18,046 → 5,846 output tokens per success.</p></div>
-      <div class="panel rv" style="--d:.1s"><h3>Compound routines with checks</h3><p>One call per sub-goal, checks included.</p><a class="pill fill" href="tools.html" style="justify-self:start">See all 38 tools →</a><div class="chips"><span class="chip">carry</span><span class="chip">grasp</span><span class="chip">place</span><span class="chip">stand_up</span><span class="chip">press</span><span class="chip">push_bar</span><span class="chip">heights</span><span class="chip">locate</span><span class="chip">home</span></div></div>
+      <div class="panel rv"><h3>Compact tool calls</h3><p>Mean output tokens fall from 18,046 to 5,846 on the 101 jointly successful Opus 5.5 layouts.</p></div>
+      <div class="panel rv" style="--d:.1s"><h3>Compound routines with checks</h3><p>Skills handle checks and bounded recovery locally.</p><a class="pill fill" href="tools.html" style="justify-self:start">Explore the tool families →</a><div class="chips"><span class="chip">carry</span><span class="chip">grasp</span><span class="chip">place</span><span class="chip">stand_up</span><span class="chip">press</span><span class="chip">push_bar</span><span class="chip">heights</span><span class="chip">locate</span><span class="chip">home</span></div></div>
     </div>
     <div class="panel rv" style="margin-top:20px">
       <h3>Take a closer look: Make Kong, 0/10 → 10/10</h3>
@@ -1060,17 +1081,17 @@ footer .authnote{margin-top:6px}
 <section class="band" id="consolidate-how">
   <div class="wrap">
     <div class="s-head center rv">
-      <span class="stage-badge"><span class="sn">2.1</span>Tool packaging, interface and perception</span>
-      <h2>How we consolidated it.</h2>
-      <p class="lede">Tool packaging, a compact interface and better perception. End-to-end rollouts decide what stays.</p>
+      <span class="stage-badge"><span class="sn">2.1</span>From tool sequences to skills</span>
+      <h2>How consolidation works.</h2>
+      <p class="lede">A coding agent packages recurring sequences, exposes them as native tools, and refines them using simulator tests and rollout feedback.</p>
     </div>
 
     <div class="cflow c3 rv" role="list" aria-label="Consolidation: tool packaging, interface, perception">
       <div class="cf" role="listitem"><div class="cf-vis v-pk" aria-hidden="true"><span class="t">locate</span><span class="t">reach</span><span class="t">pick</span><span class="t">place</span><span class="t">check</span><span class="sk">carry</span></div><span class="cf-n">01</span><b>Tool packaging</b><small>routines → native tools</small></div>
       <span class="cf-ar" aria-hidden="true"></span>
-      <div class="cf" role="listitem"><div class="cf-vis v-sh" aria-hidden="true"><div class="code"><i style="width:92%"></i><i style="width:70%"></i><i style="width:84%"></i><i style="width:58%"></i></div><div class="callchip">carry(…) → ok</div></div><span class="cf-n">02</span><b>Interface</b><small>one call per sub-goal · −67.6% output tokens</small></div>
+      <div class="cf" role="listitem"><div class="cf-vis v-sh" aria-hidden="true"><div class="code"><i style="width:92%"></i><i style="width:70%"></i><i style="width:84%"></i><i style="width:58%"></i></div><div class="callchip">carry(…) → ok</div></div><span class="cf-n">02</span><b>Interface</b><small>short calls with structured arguments</small></div>
       <span class="cf-ar" aria-hidden="true"></span>
-      <div class="cf" role="listitem"><div class="cf-vis v-pc" aria-hidden="true"><span class="cams"><i>head</i><i>left</i><i>right</i></span><span class="dep"></span><span class="obj"></span></div><span class="cf-n">03</span><b>Perception</b><small>RGB + estimated depth, all cameras</small></div>
+      <div class="cf" role="listitem"><div class="cf-vis" aria-hidden="true"><svg viewBox="0 0 240 100" style="width:100%;height:100%"><rect x="20" y="22" width="80" height="54" rx="8" fill="var(--g-soft)" stroke="var(--g)"/><path d="M36 49l8 8 16-19M66 49l8 8 16-19" stroke="var(--g-text)" stroke-width="3" fill="none"/><path d="M111 49h24m-6-6 6 6-6 6" stroke="var(--muted)" stroke-width="2" fill="none"/><rect x="145" y="22" width="75" height="54" rx="8" fill="var(--card)" stroke="var(--line)"/><path d="M156 64l13-15 12 6 26-21" stroke="var(--g)" stroke-width="3" fill="none"/></svg></div><span class="cf-n">03</span><b>Refinement</b><small>microbenchmarks and end-to-end rollouts</small></div>
     </div>
     <div class="center rv" style="margin-top:22px"><a class="pill fill" href="blog.html">Read the blog →</a></div>
 
@@ -1110,7 +1131,7 @@ footer .authnote{margin-top:6px}
         <div class="pat" data-p="2" role="tabpanel" hidden>
           <div class="pat-sig">carry · measured placement controls the retry</div>
           <div class="flow"><span class="nd" style="--i:0">Place</span><span class="ar" style="--i:0"></span><span class="nd" style="--i:1">Check</span><span class="ar" style="--i:1"></span><span class="nd nd-warn" style="--i:2">near miss</span><span class="ar back" style="--i:2"></span><span class="nd" style="--i:3">Re-pick</span><span class="ar" style="--i:3"></span><span class="nd" style="--i:4">Place</span><span class="ar" style="--i:4"></span><span class="nd nd-ok" style="--i:5">done</span></div>
-          <p>A near miss triggers one bounded retry.</p>
+          <p>Placement feedback triggers bounded correction.</p>
         </div>
         <div class="pat" data-p="3" role="tabpanel" hidden>
           <div class="pat-sig">stand_up · a held tile, two arms</div>
@@ -1121,11 +1142,11 @@ footer .authnote{margin-top:6px}
     </div>
 
     <div class="gains">
-      <div class="gain rv"><div class="g-k">Opus 5.5</div><div class="g-v"><span class="dim">38.5%</span><span class="to">→</span><b>49.4%</b></div><p>1.49× faster, about 45.5% cheaper on shared successes</p></div>
-      <div class="gain rv" style="--d:.08s"><div class="g-k">Astra 6.2</div><div class="g-v"><span class="dim">48.5%</span><span class="to">→</span><b>65.3%</b></div><p>$55.13 → $16.35 per episode</p></div>
-      <div class="gain rv" style="--d:.16s"><div class="g-k">PEAR</div><div class="g-v"><span class="dim">16.8%</span><span class="to">→</span><b>24.4%</b></div><p>66.9% fewer tokens on shared successes</p></div>
+      <div class="gain rv"><div class="g-k">Opus 5.5</div><div class="g-v"><span class="dim">38.5%</span><span class="to">→</span><b>49.4%</b></div><p>1.49× faster and 45.5% lower model cost on 101 jointly successful layouts</p></div>
+      <div class="gain rv" style="--d:.08s"><div class="g-k">GPT-6.2 Astra</div><div class="g-v"><span class="dim">48.5%</span><span class="to">→</span><b>65.3%</b></div><p>Both harnesses transfer directly from Opus 5.5.</p></div>
+      <div class="gain rv" style="--d:.16s"><div class="g-k">PEAR</div><div class="g-v"><span class="dim">16.8%</span><span class="to">→</span><b>24.4%</b></div><p>Consolidation with PEAR feedback. 66.9% fewer tokens on 32 jointly successful layouts.</p></div>
     </div>
-    <p class="small center rv" style="margin-top:12px">Before → after consolidation, same model and the same 340 episodes.</p>
+    <p class="small center rv" style="margin-top:12px">Success before and after consolidation. Each setting uses 340 RoboDojo episodes.</p>
   </div>
 </section>
 
@@ -1133,13 +1154,13 @@ footer .authnote{margin-top:6px}
   <div class="wrap">
     <div class="s-head center rv">
       <span class="stage-badge"><span class="sn">2.2</span>Execution cost</span>
-      <h2>Faster. Cheaper.<br>And it succeeds more.</h2>
-      <p class="lede">Compact calls and checked routines. Success rises from <b>38.5% to 49.4%</b>, and each shared success costs less time, money and motion.</p>
+      <h2>Higher success.<br>Lower execution cost.</h2>
+      <p class="lede">On Opus 5.5, consolidation raises success from <b>38.5% to 49.4%</b>. On the 101 jointly successful layouts, mean completion time and model cost also fall.</p>
     </div>
     <div class="chartcard rv">
       <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline">
-        <h3>Success by task group</h3>
-        <div class="legend"><span><i style="background:var(--s-pre)"></i>Harness Pre-training</span><span><i style="background:var(--fb-g)"></i>Robota-Harness</span></div>
+        <h3>Change in success by task category</h3>
+        <div class="legend">Consolidation gain, percentage points</div>
       </div>
       <div class="gbars" id="gbars"></div>
       <p class="small" style="margin-top:16px">340 episodes per version.</p>
@@ -1147,11 +1168,11 @@ footer .authnote{margin-top:6px}
     <div class="ratio-head rv"><div>Common successes (101 layouts)</div><div class="us">Robota-Harness</div><div>Harness Pre-training</div></div>
     <div class="ratios">
       <div class="ratio rv"><div><div class="k cnt">1.49×</div><p>faster end to end</p></div><div class="v us"><span class="cnt">6.81</span> min</div><div class="v them">10.12 min</div></div>
-      <div class="ratio rv"><div><div class="k">≈<span class="cnt">45.5</span>%</div><p>lower model cost</p></div><div class="v us">$0.690</div><div class="v them">$1.264–1.269<small>range: cache-write accounting</small></div></div>
+      <div class="ratio rv"><div><div class="k"><span class="cnt">45.5</span>%</div><p>lower model cost</p></div><div class="v us">$0.690</div><div class="v them">$1.266</div></div>
       <div class="ratio rv"><div><div class="k cnt">67.6%</div><p>fewer output tokens</p></div><div class="v us cnt">5,846</div><div class="v them">18,046</div></div>
       <div class="ratio rv"><div><div class="k cnt">25.6%</div><p>fewer native control steps</p></div><div class="v us cnt">374.19</div><div class="v them">503.25</div></div>
     </div>
-    <p class="small" style="margin-top:18px">More, shorter decisions: 17.99 vs 6.35 per success. Total tokens 597K → 783K, mostly cache reads.</p>
+    <p class="small" style="margin-top:18px">Controller decisions increase from 6.35 to 17.99 per matched episode, while shorter outputs reduce model cost. Total tokens rise from 597K to 783K.</p>
   </div>
 </section>
 
@@ -1160,7 +1181,7 @@ footer .authnote{margin-top:6px}
     <div class="s-head center rv">
       <span class="stage-badge"><span class="sn">3</span>Harness Post-training</span>
       <h2>A better place to start.</h2>
-      <p class="lede">Ten new Mobile ALOHA tasks, 30 post-training updates each. Only the strategy text changes; the inherited native tools stay fixed.</p>
+      <p class="lede">Ten Mobile ALOHA tasks receive 30 post-training updates each. Each task adapts its own strategy over a fixed inherited library.</p>
     </div>
     <div class="wild">
       <div class="chartcard rv" data-hook="wild">
@@ -1169,7 +1190,7 @@ footer .authnote{margin-top:6px}
           <div class="legend"><span><i style="background:#6b6b6b"></i>From scratch</span><span><i style="background:var(--s-pre)"></i>Harness Pre-training</span><span><i style="background:var(--fb-g)"></i>Robota-Harness</span></div>
         </div>
         <div id="wildchart" style="margin-top:14px"></div>
-        <p class="small" style="margin-top:10px">Final test after 30 updates: <b style="color:var(--fb-ink)">0.488</b> vs 0.392 vs 0.293 mean progress; 6 vs 2 vs 1 of 40 episodes succeed.</p>
+        <p class="small" style="margin-top:10px">Final test after 30 updates: <b style="color:var(--fb-ink)">0.488</b> vs 0.392 vs 0.293 mean progress. Native success is 6/40 vs 2/40 vs 1/40.</p>
       </div>
       <div class="chartcard rv" style="display:grid;gap:14px;align-content:start;--d:.1s">
         <h3>Where it pays off</h3>
@@ -1188,7 +1209,7 @@ footer .authnote{margin-top:6px}
     </div>
     <div class="realseq rv">
       <div><h3>Deploy on a robot.</h3><p>Task-specific copies of Robota-Harness play mahjong and tile a logo with two arms.</p></div>
-      <ol class="rsteps" style="grid-template-columns:repeat(2,minmax(0,1fr))"><li><b>1</b>Win at mahjong after a kong</li><li><b>2</b>Tile the NVIDIA logo</li></ol>
+      <ol class="rsteps" style="grid-template-columns:repeat(2,minmax(0,1fr))"><li><b>1</b>Mahjong Kong</li><li><b>2</b>Logo Assembly</li></ol>
       <a class="pill ghost" href="#robot">How the two demos work</a>
     </div>
   </div>
@@ -1198,24 +1219,24 @@ footer .authnote{margin-top:6px}
   <div class="wrap">
     <div class="s-head center rv">
       <h2>Two demos on a robot.</h2>
-      <p class="lede">Task-specific copies of Robota-Harness, post-trained with Opus 5.5, drive two YAM arms through two long tile tasks.</p>
+      <p class="lede">We reconstruct the dual-arm YAM cell through real-to-sim and post-train a separate copy of Robota-Harness for each task in simulation using Opus 5.5. The adapted copies then transfer to the robot.</p>
     </div>
     <div class="demo rv" style="text-align:left">
       <video src="assets/hero_logo.mp4" controls muted playsinline loop data-auto preload="metadata" aria-label="Two robot arms turn tiles green side up and tile the NVIDIA logo"></video>
       <div class="meta">
-        <h3>Tile the NVIDIA logo</h3>
-        <div class="facts"><span>120 tiles</span><span>10 &times; 20 grid</span><span>35 tiles turned over</span><span>118 / 120 in tolerance</span></div>
-        <p>The tiles start in a supply row along the front of the board, some with their white face up. The arms pick them one at a time, turn every white tile over so its green back shows, and set each tile into its cell until the green tiles form the NVIDIA logo. A cell counts only when its tile sits within 5 mm and 10&deg; of the target, with the whole footprint inside the cell.</p>
+        <h3>Logo Assembly</h3>
+        <div class="facts"><span>Dual-arm YAM</span><span>Task-specific post-training</span></div>
+        <p>The robot repeatedly places tiles to assemble the target logo pattern.</p>
         <ol class="rd-steps"><li>Pick a tile</li><li>Turn it green side up</li><li>Place it in its cell</li><li>Move on to the next cell</li></ol>
       </div>
     </div>
     <div class="demo rv" style="text-align:left">
-      <video src="assets/hero_kong.mp4" controls muted playsinline loop data-auto preload="metadata" aria-label="Two robot arms form a kong of Easts and win on the Red Dragon"></video>
+      <video src="assets/hero_kong.mp4" controls muted playsinline loop data-auto preload="metadata" aria-label="Two robot arms form a kong and draw a replacement tile"></video>
       <div class="meta">
-        <h3>Win at mahjong after a kong</h3>
-        <div class="facts"><span>Kong of Easts</span><span>Replacement draw</span><span>Wins on the Red Dragon</span></div>
-        <p>The arms claim the opponent's East and lay it with three Easts from the hand as a kong, four of a kind. A kong earns a replacement tile from the wall; the drawn tile is the Red Dragon, which completes the hand: the kong of Easts, sets of 1 Character, 5 Dots and 9 Bamboo, and a pair of Red Dragons.</p>
-        <ol class="rd-steps"><li>Reorient a tile</li><li>Form the kong</li><li>Draw a replacement</li><li>Reveal the hand</li></ol>
+        <h3>Mahjong Kong</h3>
+        <div class="facts"><span>Dual-arm YAM</span><span>Task-specific post-training</span></div>
+        <p>The robot reorients tiles, forms a kong and draws a replacement tile.</p>
+        <ol class="rd-steps"><li>Reorient a tile</li><li>Form the kong</li><li>Draw a replacement</li><li>Complete the sequence</li></ol>
       </div>
     </div>
   </div>
@@ -1225,15 +1246,15 @@ footer .authnote{margin-top:6px}
   <div class="wrap">
     <div class="s-head center rv">
       <span class="stage-badge"><span class="sn">4</span>Transfer across models</span>
-      <h2>It transfers.</h2>
-      <p class="lede">Learned on RoboDojo with Opus 5.5. It carries over to other models and to a new robot.</p>
+      <h2>Shared skills transfer.</h2>
+      <p class="lede">The strategy and library learned with Opus 5.5 support other backbones. A platform adapter also connects them to LIBERO.</p>
     </div>
     <div class="xfer four">
       <article class="xcard rv">
-        <div class="xc-top"><span class="xc-k">Astra 6.2</span><span class="xc-w">Used as is</span></div>
+        <div class="xc-top"><span class="xc-k">GPT-6.2 Astra</span><span class="xc-w">Used as is</span></div>
         <div class="xc-big"><span class="g">65.3%</span><small>from 40.0%</small></div>
-        <p>Half the cost per episode: $16.35 vs $32.68. No Astra-specific training.</p>
-        <div class="xbars two" role="img" aria-label="Astra 6.2 success on RoboDojo, 340 episodes each: no harness 40.0%, Robota-Harness 65.3%">
+        <p>The Opus-pretrained harness reaches 48.5%. Direct transfer of the consolidated Robota-Harness reaches 65.3%.</p>
+        <div class="xbars two" role="img" aria-label="GPT-6.2 Astra success on RoboDojo, 340 episodes each: no harness 40.0%, Robota-Harness 65.3%">
           <div class="xb none"><b class="grow-y" style="height:61.3%"></b><span>40.0%</span><em>no harness</em></div>
           <div class="xb us"><b class="grow-y" style="height:100%;--d:.12s"></b><span>65.3%</span><em>Robota-Harness</em></div>
         </div>
@@ -1242,10 +1263,9 @@ footer .authnote{margin-top:6px}
       <article class="xcard rv" style="--d:.08s">
         <div class="xc-top"><span class="xc-k">PEAR</span><span class="xc-w">Open 27B model</span></div>
         <div class="xc-big"><span class="g">24.4%</span><small>from 2.1%</small></div>
-        <p>Transferred as is: 16.8%, above a PEAR-optimized harness. Consolidated with PEAR feedback: 24.4%.</p>
-        <div class="xbars" role="img" aria-label="PEAR success on 340 episodes: no harness 2.1%, PEAR-optimized 14.1%, transferred 16.8%, Robota-Harness 24.4%">
+        <p>Direct transfer of the Opus-pretrained harness reaches 16.8%. Consolidation with PEAR feedback raises success to 24.4%.</p>
+        <div class="xbars" role="img" aria-label="PEAR success on 340 episodes: without harness 2.1%, pretrained transfer 16.8%, Robota-Harness 24.4%">
           <div class="xb none"><b class="grow-y" style="height:8.6%"></b><span>2.1%</span><em>no harness</em></div>
-          <div class="xb"><b class="grow-y" style="height:57.8%;--d:.1s"></b><span>14.1%</span><em>PEAR-optimized</em></div>
           <div class="xb us"><b class="grow-y" style="height:68.9%;--d:.2s"></b><span>16.8%</span><em>transferred</em></div>
           <div class="xb us"><b class="grow-y" style="height:100%;--d:.3s"></b><span>24.4%</span><em>Robota-Harness</em></div>
         </div>
@@ -1254,7 +1274,7 @@ footer .authnote{margin-top:6px}
       <article class="xcard rv" style="--d:.16s">
         <div class="xc-top"><span class="xc-k">Kimi K3.1 Pro</span><span class="xc-w">Used as is</span></div>
         <div class="xc-big"><span class="g">25.3%</span><small>from 5.6%</small></div>
-        <p>About $21 instead of $57 per episode, at Astra's prices.</p>
+        <p>Direct deployment of the Opus-consolidated Robota-Harness raises success from 19/340 to 86/340.</p>
         <div class="xbars two" role="img" aria-label="Kimi K3.1 Pro success on RoboDojo, 340 episodes each: no harness 5.6%, Robota-Harness 25.3%">
           <div class="xb none"><b class="grow-y" style="height:22.1%"></b><span>5.6%</span><em>no harness</em></div>
           <div class="xb us"><b class="grow-y" style="height:100%;--d:.12s"></b><span>25.3%</span><em>Robota-Harness</em></div>
@@ -1264,7 +1284,7 @@ footer .authnote{margin-top:6px}
       <article class="xcard rv" style="--d:.24s">
         <div class="xc-top"><span class="xc-k">LIBERO</span><span class="xc-w">New robot</span></div>
         <div class="xc-big"><span class="g">40/50</span><small>vs 28/50 for Opus alone</small></div>
-        <p>Same tool code on a Panda arm. The base Qwen3.8-27B, with no robot training, goes from 1/48 to 18/48.</p>
+        <p>A new adapter, profile and tool settings connect the shared strategy and native tools to a Panda arm. Base Qwen3.8-27B also improves from 1/48 to 18/48.</p>
         <div class="xbars" role="img" aria-label="LIBERO success: Opus 5.5 alone 28 of 50, Opus with the harness 40 of 50; base Qwen3.8-27B alone 1 of 48, with the harness 18 of 48">
           <div class="xb none"><b class="grow-y" style="height:70%"></b><span>56%</span><em>Opus alone</em></div>
           <div class="xb us"><b class="grow-y" style="height:100%;--d:.1s"></b><span>80%</span><em>Opus + harness</em></div>
@@ -1279,54 +1299,24 @@ footer .authnote{margin-top:6px}
 
 <section id="after">
   <div class="wrap">
-    <div class="s-head center rv">
-      <h2>More models.<br>Another robot.</h2>
-      <p class="lede">The details behind the transfer results.</p>
-    </div>
-    <h3 class="rv" style="font-size:28px">RoboDojo: 65.3% with Astra 6.2.</h3>
-    <p class="small rv" style="margin-top:6px;max-width:80ch">The harness trained with Opus 5.5, used as is.</p>
-    <div class="chartcard light rv" style="margin-top:16px">
-      <div class="vbars" style="grid-template-columns:repeat(2,minmax(0,1fr));padding-inline:12%" role="img" aria-label="RoboDojo success with Astra 6.2: no harness 40.0%, Robota-Harness 65.3%">
-        <div class="vbar none"><div class="val">40.0%<small>$81.71 per success</small></div><div class="col"><span class="grow-y" style="height:61.3%"></span></div><div class="lab">No harness</div></div>
-        <div class="vbar rh"><div class="val"><span class="cnt">65.3</span>%<small>$25.04 per success</small></div><div class="col"><span class="grow-y" style="height:100%;--d:.15s"></span></div><div class="lab">Robota-Harness</div></div>
-      </div>
-    </div>
-    <div class="tw rv" style="margin-top:16px"><table>
-      <thead><tr><th>Astra 6.2, RoboDojo</th><th class="r">Robota-Harness</th><th class="r">No harness</th></tr></thead>
-      <tbody>
-          <tr><td>Success</td><td class="r us">65.3%</td><td class="r">40.0%</td></tr>
-          <tr><td>Minutes per episode</td><td class="r us">12.2</td><td class="r">16.4</td></tr>
-          <tr><td>Minutes per successful episode</td><td class="r us">7.4</td><td class="r">9.1</td></tr>
-          <tr><td>Minutes per success (all time ÷ successes)</td><td class="r us">19</td><td class="r">41</td></tr>
-          <tr><td>Model calls per episode</td><td class="r us">43.9</td><td class="r">63.6</td></tr>
-          <tr><td>Cost per episode</td><td class="r us">$16.35</td><td class="r">$32.68</td></tr>
-          <tr><td>Cost per success (all cost ÷ successes)</td><td class="r us">$25.04</td><td class="r">$81.71</td></tr>
-          <tr><td>Input tokens per episode</td><td class="r us">2.01 M</td><td class="r">4.03 M</td></tr>
-          <tr><td>Output tokens per episode (with reasoning)</td><td class="r us">8 k</td><td class="r">12 k</td></tr>
-          <tr><td>Input tokens per call</td><td class="r us">46 k</td><td class="r">63 k</td></tr>
-          <tr><td>Output tokens per call</td><td class="r us">172</td><td class="r">185</td></tr>
-          <tr><td>Cost split per episode: input + output</td><td class="r us">$16.05 + $0.30</td><td class="r">$32.21 + $0.47</td></tr>
-          <tr><td>Longest / most expensive episode</td><td class="r us">39 min / $58</td><td class="r">57 min / $176</td></tr>
-          <tr><td>Total cost</td><td class="r us">$5,558</td><td class="r">$11,112</td></tr>
-      </tbody>
-    </table></div>
-    <h3 class="rv" style="font-size:28px;margin-top:56px">LIBERO-Long: another robot, the same tool code.</h3>
-    <p class="small rv" style="margin-top:6px;max-width:80ch">Final test: Opus 5.5 with vs without the harness on 50 initial states (10–14) never used in development.</p>
+    <div class="s-head center rv"><h2>Transfer to LIBERO.</h2><p class="lede">The same strategy and native tools drive a single-arm Panda through a platform adapter.</p></div>
+    <h3 class="rv" style="font-size:28px">Opus 5.5 on LIBERO-Long</h3>
+    <p class="small rv" style="margin-top:6px;max-width:80ch">Ten tasks with five unseen initial states each, giving 50 paired episodes per setting.</p>
     <div class="tiles">
-      <div class="tile rv"><div class="bign g"><span class="cnt">40</span> <span style="color:var(--s-pre)">/ 28</span></div><p>successes of 50, with the harness / Opus alone. Paired: 17 only with the harness, 5 only alone.</p></div>
-      <div class="tile rv" style="--d:.08s"><div class="bign g">$0.36 <span style="color:var(--s-pre)">/ $2.13</span></div><p>model cost per success; $0.29 vs $1.19 per episode.</p></div>
-      <div class="tile rv" style="--d:.16s"><div class="bign g" id="libtime">≈1.2 <span style="color:var(--s-pre)">/ 4.8 min</span></div><p id="libtime-p">minutes per episode, estimated at 8 s per model call (5 vs 33 calls, median).</p></div>
+      <div class="tile rv"><div class="bign g"><span class="cnt">40</span> <span style="color:var(--s-pre)">/ 28</span></div><p>successful episodes out of 50 with Robota-Harness and without harness.</p></div>
+      <div class="tile rv" style="--d:.08s"><div class="bign g">$0.29 <span style="color:var(--s-pre)">/ $1.19</span></div><p>mean model cost per episode with Robota-Harness and without harness.</p></div>
+      <div class="tile rv" style="--d:.16s"><div class="bign g" id="libtime">5 <span style="color:var(--s-pre)">/ 33</span></div><p id="libtime-p">median model calls with Robota-Harness and without harness.</p></div>
     </div>
     <div class="pairbar" role="group" aria-label="Choose a LIBERO task">
-      <button type="button" class="pill" id="pb-t3" data-k="t3" aria-pressed="true">t3 · drawer</button>
-      <button type="button" class="pill" id="pb-t9" data-k="t9" aria-pressed="false">t9 · microwave</button>
+      <button type="button" class="pill" id="pb-t3" data-k="t3" aria-pressed="true">Drawer task</button>
+      <button type="button" class="pill" id="pb-t9" data-k="t9" aria-pressed="false">Microwave task</button>
     </div>
     <p id="pair-note" style="color:var(--ink-2);margin-bottom:12px;max-width:80ch"></p>
     <div class="pair rv">
       <figure><video id="pv-ours" controls muted playsinline loop data-auto preload="metadata"></video><figcaption>Opus 5.5 + harness <span id="pc-ours"></span></figcaption></figure>
       <figure><video id="pv-opus" controls muted playsinline loop data-auto preload="metadata"></video><figcaption>Opus 5.5 alone <span id="pc-opus"></span></figcaption></figure>
     </div>
-    <p class="small" style="margin-top:12px;max-width:90ch">Head camera left, wrist right. One final run of 50 per side, on initial states never used in development.</p>
+    <p class="small" style="margin-top:12px;max-width:90ch">LIBERO execution examples with head and wrist camera views.</p>
 
   </div>
 </section>
@@ -1334,21 +1324,20 @@ footer .authnote{margin-top:6px}
 <section id="pear">
   <div class="wrap">
     <div class="s-head center rv">
-      <h2>Open model.<br>Same native tools.</h2>
-      <p class="lede">Opus-pretrained tools on PEAR, no PEAR-specific search: better than a PEAR-optimized harness. Consolidated: <b>24.4%</b>.</p>
+      <h2>PEAR + Robota-Harness.<br>24.4% success.</h2>
+      <p class="lede">The Opus-pretrained strategy and library transfer directly to PEAR. Consolidation with PEAR feedback then produces the final <b>24.4%</b> result.</p>
     </div>
     <div class="chartcard light rv">
-      <div class="vbars" role="img" aria-label="PEAR success on 340 episodes: no harness 2.1%, PEAR-optimized 14.1%, Opus transfer 16.8%, Robota-Harness 24.4%">
-        <div class="vbar none"><div class="val">2.1%<small>7 / 340</small></div><div class="col"><span class="grow-y" style="height:8.6%"></span></div><div class="lab">Without a harness</div></div>
-        <div class="vbar"><div class="val">14.1%<small>48 / 340</small></div><div class="col"><span class="grow-y" style="height:57.8%;--d:.1s"></span></div><div class="lab">PEAR-optimized harness</div></div>
+      <div class="vbars" role="img" aria-label="PEAR success on 340 episodes: without harness 2.1%, Opus transfer 16.8%, Robota-Harness 24.4%">
+        <div class="vbar none"><div class="val">2.1%<small>7 / 340</small></div><div class="col"><span class="grow-y" style="height:8.6%"></span></div><div class="lab">Without harness</div></div>
         <div class="vbar"><div class="val">16.8%<small>57 / 340</small></div><div class="col"><span class="grow-y" style="height:68.9%;--d:.2s"></span></div><div class="lab">Opus harness, transferred</div></div>
         <div class="vbar rh"><div class="val"><span class="cnt">24.4</span>%<small>83 / 340</small></div><div class="col"><span class="grow-y" style="height:100%;--d:.3s"></span></div><div class="lab">Robota-Harness</div></div>
       </div>
     </div>
     <div class="tiles">
-      <div class="tile rv"><div class="bign g cnt">66.9%</div><p>fewer total tokens on the 32 layouts both solve: 1.44M → 0.48M.</p></div>
-      <div class="tile rv" style="--d:.08s"><div class="bign g cnt">30.6%</div><p>fewer native control steps on the same layouts: 422.1 → 293.0.</p></div>
-      <div class="tile rv" style="--d:.16s"><div class="bign g">3/10 → 9/10</div><p>Press by Number, transferred → Robota-Harness. Stack Blocks reaches 10/10.</p></div>
+      <div class="tile rv"><div class="bign g cnt">66.9%</div><p>fewer total tokens on 32 jointly successful layouts. Mean tokens fall from 1.440M to 0.476M.</p></div>
+      <div class="tile rv" style="--d:.08s"><div class="bign g cnt">30.6%</div><p>fewer native control steps on the same layouts, from 422.1 to 293.0.</p></div>
+      <div class="tile rv" style="--d:.16s"><div class="bign g">0.212 → 0.286</div><p>Mean task score before and after consolidation.</p></div>
     </div>
   </div>
 </section>
@@ -1357,30 +1346,23 @@ footer .authnote{margin-top:6px}
   <div class="wrap">
     <div class="s-head center rv">
       <h2>Side by side.</h2>
-      <p class="lede">The same carry, two ways. Counters run to the paper's means; arms are schematic.</p>
+      <p class="lede">Consolidation shifts execution from generated programs to native skills. The schematic compares the report’s mean resources on jointly successful layouts.</p>
     </div>
-    <div class="center rv" style="margin-bottom:18px"><div class="seg" role="group" aria-label="Choose a comparison">
-      <button type="button" id="cmp-direct" data-k="direct" aria-pressed="true">vs direct control</button>
-      <button type="button" id="cmp-pre" data-k="pre" aria-pressed="false">vs code-writing harness</button>
-      <button type="button" id="cmp-pear" data-k="pear" aria-pressed="false">PEAR: transfer vs ours</button>
-    </div></div>
     <div class="cmp rv" id="cmp">
       <figure class="cmp-side"><div class="cmp-stage"><canvas id="cmpL" role="img" aria-label="Schematic arm controlled the comparison way"></canvas><div class="cmp-hud" id="hudL"></div><span class="cmp-st" id="stL"></span></div>
-        <figcaption><b id="capL">Opus 5.5</b> <span id="subL">driving the arm directly</span></figcaption></figure>
+        <figcaption><b id="capL">Harness Pre-training</b> <span id="subL">Opus 5.5, generated programs</span></figcaption></figure>
       <figure class="cmp-side us"><div class="cmp-stage"><canvas id="cmpR" role="img" aria-label="Schematic arm controlled through Robota-Harness"></canvas><div class="cmp-hud" id="hudR"></div><span class="cmp-st" id="stR"></span></div>
         <figcaption><b>Robota-Harness</b> <span id="subR">Opus 5.5, checked sub-goals</span></figcaption></figure>
     </div>
     <div class="cmp-foot rv"><p id="cmp-say"></p><button type="button" class="roundbtn" id="cmp-play" aria-label="Pause the comparison">❚❚</button></div>
     <p class="small" id="cmp-note" style="margin-bottom:44px"></p>
     <div class="sbs rv">
-      <div class="cols"><div><h3>Opus 5.5</h3><small>without a harness</small></div><div><h3>Opus 5.5 + Robota-Harness</h3><small>one shared version</small></div></div>
-      <div class="r"><div class="lab">Success, 340 episodes</div><div class="vals"><div><span class="cnt">9.1</span>%<small>31 episodes</small></div><div class="us"><span class="cnt">49.4</span>%<small>168 episodes</small></div></div></div>
-      <div class="r"><div class="lab">Task score, 0 to 1</div><div class="vals"><div class="cnt">0.117</div><div class="us cnt">0.549</div></div></div>
-      <div class="sub">On the 28 layouts both solve</div>
-      <div class="r"><div class="lab">End-to-end time</div><div class="vals"><div>12.65 min</div><div class="us"><span class="cnt">5.19</span> min<small>2.44× faster</small></div></div></div>
+      <div class="cols"><div><h3>Opus 5.5</h3><small>Without harness</small></div><div><h3>Opus 5.5 + Robota-Harness</h3><small>Shared across RoboDojo</small></div></div>
+      <div class="r"><div class="lab">Success, 340 episodes</div><div class="vals"><div>9.1%<small>31 episodes</small></div><div class="us">49.4%<small>168 episodes</small></div></div></div>
+      <div class="r"><div class="lab">Task score</div><div class="vals"><div>0.117</div><div class="us">0.549</div></div></div>
+      <div class="sub">Mean resources on the 28 layouts both systems solve</div>
+      <div class="r"><div class="lab">End-to-end time</div><div class="vals"><div>12.65 min</div><div class="us">5.19 min</div></div></div>
       <div class="r"><div class="lab">Estimated model cost</div><div class="vals"><div>$1.372</div><div class="us">$0.519</div></div></div>
-      <div class="r"><div class="lab">Output tokens</div><div class="vals"><div>31,310</div><div class="us cnt">4,055</div></div></div>
-      <div class="r"><div class="lab">Controller decisions</div><div class="vals"><div>42.71</div><div class="us cnt">14.61</div></div></div>
     </div>
   </div>
 </section>
@@ -1402,13 +1384,13 @@ footer .authnote{margin-top:6px}
           <button type="button" id="gs-2" data-k="2" aria-pressed="true">Robota-Harness</button>
         </div>
       </div>
-      <div class="gc-stage"><canvas id="succgrid" role="img" aria-label="340 cubes, one per episode: 34 rows of configurations, 10 episodes each. Green cubes are successes: 31 without a harness, 131 before consolidation, 168 with Robota-Harness."></canvas><div class="lao" id="gc-ov"></div><div class="gc-tip" id="gc-tip"></div></div>
-      <p class="small">One row per configuration, one cube per episode. Green cubes count the successes of each row, filled from the left; which layouts succeeded is not shown. Hover a cube for its task.</p>
+      <div class="gc-stage"><canvas id="succgrid" role="img" aria-label="340 cubes show aggregate outcomes. Successes are 31 without harness, 131 before consolidation and 168 with Robota-Harness."></canvas><div class="lao" id="gc-ov"></div><div class="gc-tip" id="gc-tip"></div></div>
+      <p class="small">Aggregate successful episodes across 34 configurations. Each green cube represents one success.</p>
     </div>
     <div style="margin-top:56px" class="rv"><h3 style="font-size:32px">See a few runs.</h3></div>
     <div class="demo zoomin" style="text-align:left">
       <video id="demo-v" controls muted playsinline loop data-auto preload="metadata"></video>
-      <div class="meta"><h3 id="demo-t"></h3><div class="facts" id="demo-f"></div><p id="demo-d" style="color:var(--ink-2);font-size:16px"></p><div class="strip" id="demo-s"></div><p class="small">Our replays with the unified harness.</p></div>
+      <div class="meta"><h3 id="demo-t"></h3><div class="facts" id="demo-f"></div><p id="demo-d" style="color:var(--ink-2);font-size:16px"></p><div class="strip" id="demo-s"></div><p class="small">RoboDojo execution examples.</p></div>
     </div>
     <div class="thumbs rv" role="group" aria-label="Choose a demo" style="margin-top:18px">
       <button type="button" id="d-ttt" data-k="ttt" aria-pressed="true"><img src="assets/ttt_L12_poster.png" alt="">Tic-Tac-Toe</button>
@@ -1420,52 +1402,54 @@ footer .authnote{margin-top:6px}
 
 <section class="band" id="results">
   <div class="wrap">
-    <div class="s-head center rv">
-      <h2>Results on RoboDojo.</h2>
-      <p class="lede">One fixed harness per controller, scored by category.</p>
-    </div>
-    <div class="rprose rv">
-      <p><b>Benchmark and protocol.</b> <a href="https://robodojo-benchmark.com/leaderboard" target="_blank" rel="noopener">RoboDojo</a>: 27 tasks plus 7 randomized Generalization variants form 34 configurations in six categories, with 10 matched episodes each (340 per system). Success rate counts fully solved episodes; task score (0–1) credits partial progress. Category numbers weight their configurations equally; <i>All</i> weights all 34 equally.</p>
-      <p><b>Baselines.</b> <i>Without a harness</i>, the same model drives PEAR's per-arm end-effector actions with three RGB views and proprioception. <i>Harness Pre-training</i> is the shared harness before consolidation. <i>PEAR-optimized</i> is a harness searched separately for PEAR.</p>
-      <p><b>Results.</b> Robota-Harness raises Opus 5.5 from 9.1% to <b>49.4%</b>, Astra 6.2 from 40.0% to <b>65.3%</b> and PEAR from 2.1% to <b>24.4%</b>; Kimi K3.1 Pro rises from 5.6% to 25.3%. On LIBERO, the base Qwen3.8-27B rises from 1/48 to 18/48. The largest gains are in Precision and Long-Horizon, where the native tools matter most: Astra 28.0% → 78.0% and 34.0% → 80.0%, Opus 0% → 54.0% on Long-Horizon.</p>
-    </div>
-    <div class="tw rv"><table id="rtab"><thead></thead><tbody></tbody></table></div>
-    <p class="small" style="margin-top:12px">Each cell: success rate (%) above task score. Astra 6.2's category scores are not reported, so its cells show success only. Ours = Robota-Harness.</p>
+    <div class="s-head center rv"><h2>Results on RoboDojo.</h2><p class="lede">One shared strategy and library across 34 configurations for each harness setting.</p></div>
+    <div class="rprose rv"><p>The evaluation covers 27 tasks and seven randomized variants, with ten episodes per configuration. Success measures completed episodes. Task score also credits partial progress.</p><p>Without harness, each model uses PEAR’s prompt and end-effector action interface. The pretrained harness transfers directly from Opus 5.5 to PEAR and GPT-6.2 Astra. PEAR’s final Robota-Harness uses PEAR feedback during consolidation. GPT-6.2 Astra uses the Opus-consolidated harness directly.</p></div>
+    <div class="tw rv"><table id="rtab"><thead><tr><th>Model</th><th>Harness setting</th><th class="r">Success</th><th class="r">Task score</th></tr></thead><tbody>
+      <tr><td>Opus 5.5</td><td>Without harness</td><td class="r">9.1%</td><td class="r">0.117</td></tr>
+      <tr><td>Opus 5.5</td><td>Harness Pre-training</td><td class="r">38.5%</td><td class="r">0.485</td></tr>
+      <tr class="ours"><td>Opus 5.5</td><td>Robota-Harness</td><td class="r">49.4%</td><td class="r">0.549</td></tr>
+      <tr><td>GPT-6.2 Astra</td><td>Without harness</td><td class="r">40.0%</td><td class="r">0.474</td></tr>
+      <tr><td>GPT-6.2 Astra</td><td>Harness Pre-training</td><td class="r">48.5%</td><td class="r">0.563</td></tr>
+      <tr class="ours"><td>GPT-6.2 Astra</td><td>Robota-Harness</td><td class="r">65.3%</td><td class="r">0.717</td></tr>
+      <tr><td>PEAR</td><td>Without harness</td><td class="r">2.1%</td><td class="r">0.030</td></tr>
+      <tr><td>PEAR</td><td>Harness Pre-training</td><td class="r">16.8%</td><td class="r">0.212</td></tr>
+      <tr class="ours"><td>PEAR</td><td>Robota-Harness</td><td class="r">24.4%</td><td class="r">0.286</td></tr>
+    </tbody></table></div>
+    <p class="small" style="margin-top:16px"><a href="assets/robota-rsi-report.pdf#page=10">Report Tables 1 and 2</a> and <a href="assets/robota-rsi-report.pdf#page=15">Table 4</a>.</p>
   </div>
 </section>
 
-<section class="band" id="faq">
-  <div class="wrap">
-    <div class="faq">
-      <div class="faq-top rv"><h2>Questions? Answers.</h2><button type="button" class="pill" id="expand">Expand all</button></div>
-      <details><summary>What do pre-training and post-training mean for a harness?</summary><div class="a"><p>The same words as for models, applied to the harness instead of the weights. Pre-training revises one shared harness (strategy, base tools, native tools, workflows, contracts) from execution traces on all RoboDojo source tasks. Consolidation rewrites it into compact calls and checked routines, which makes it both faster and more successful (38.5% → 49.4%). Post-training copies the result into a new task and revises only that task's strategy text. The model's weights never change.</p></div></details>
-      <details><summary>Is anything task-specific?</summary><div class="a"><p>No. Every RoboDojo configuration uses the same strategy, routines and controller profile. Task instructions, observations and episode state are runtime inputs; evaluation never picks a different version per task.</p></div></details>
-      <details><summary>What does the model get to see?</summary><div class="a"><p>The official task instruction, RGB images, estimated depth and robot readings. The direct-control baselines get PEAR's per-arm end-effector action interface, three RGB views and proprioception.</p></div></details>
-      <details><summary>Why does it make more decisions but cost less?</summary><div class="a"><p>Each decision is short. On the 101 shared successes, decisions rise from 6.35 to 17.99 while output tokens fall from 18,046 to 5,846. Input tokens, mostly cache reads, rise. Model cost still drops by about 45.5%.</p></div></details>
-      <details><summary>Why 34 configurations and not all 42 tasks?</summary><div class="a"><p>A physics review of all 42 tasks kept 27. Nine were excluded because their settings distort the tested interaction (pushing, cloth, liquids), five for implausible object or contact settings, and one remained an audit candidate. The 27 tasks plus seven randomized variants give 34 configurations. Physics and scoring were not changed.</p></div></details>
-      <details><summary>Are these leaderboard results?</summary><div class="a"><p>No. They are our own evaluations on development layouts. Official Agent Track entries follow their own protocol and stay pending until a matching 340-episode panel exists.</p></div></details>
-      <details><summary>Which models did you try?</summary><div class="a"><p>Opus 5.5, where the harness is trained; then Astra 6.2, the open PEAR model (a robot-trained Qwen3.8-27B) and Kimi K3.1 Pro on RoboDojo, and the base Qwen3.8-27B on LIBERO, each using the same harness. All five succeed more with Robota-Harness.</p></div></details>
-      <details><summary>Is the arm animation a real run?</summary><div class="a"><p>No. It is a schematic drawing of how one tool call proceeds. The videos on this page are replays of real runs.</p></div></details>
-    </div>
-  </div>
-</section>
+<section class="band" id="faq"><div class="wrap"><div class="faq">
+  <div class="faq-top rv"><h2>About the method.</h2><button type="button" class="pill" id="expand">Expand all</button></div>
+  <details><summary>How are Robota-RSI and Robota-Harness related?</summary><div class="a"><p>Robota-RSI is the framework that evolves harness instructions and tools using execution feedback. Shared pre-training and consolidation produce Robota-Harness. Post-training adapts copies of that harness to downstream tasks.</p></div></details>
+  <details><summary>What is shared across tasks?</summary><div class="a"><p>For each RoboDojo harness setting, all 34 configurations use one strategy and executable library. Task instructions and observations guide execution. On RoboWild, each task receives its own post-trained strategy while retaining the inherited tools.</p></div></details>
+  <details><summary>What does the controller observe?</summary><div class="a"><p>Task text, RGB images, estimated depth and robot state. The without-harness baselines use PEAR’s original prompt and end-effector action interface with three RGB views and proprioception.</p></div></details>
+  <details><summary>How does consolidation reduce execution cost?</summary><div class="a"><p>Skills handle recurring tool sequences, checks and bounded recovery locally. On the 101 jointly successful Opus 5.5 layouts, mean output tokens fall from 18,046 to 5,846 even though controller decisions increase. Estimated model cost falls by 45.5%.</p></div></details>
+  <details><summary>How were the RoboDojo configurations selected?</summary><div class="a"><p>The report retains 27 of 42 tasks after reviewing their physical settings. Seven randomized variants bring the panel to 34 configurations. Evaluation uses the original assets, physics and scoring.</p></div></details>
+  <details><summary>How do the results relate to the official leaderboard?</summary><div class="a"><p>The system results come from our local evaluations. Report Table 1 also compares official Agent Track rates averaged over the same 34 configurations.</p></div></details>
+  <details><summary>Which backbones and platforms were evaluated?</summary><div class="a"><p>RoboDojo evaluations use Opus 5.5, GPT-6.2 Astra, PEAR and Kimi K3.1 Pro. LIBERO transfer uses Opus 5.5 and base Qwen3.8-27B. Opus 5.5 also performs task-specific post-training for RoboWild and the YAM robot demonstrations.</p></div></details>
+  <details><summary>What do the animations show?</summary><div class="a"><p>The animations illustrate tool execution and reported aggregate results. The videos show recorded executions.</p></div></details>
+</div></div></section>
 
 
 <footer class="center">
   <div class="wrap">
     <img class="org-logo" src="assets/nvidia-combine-color.svg" alt="NVIDIA" onerror="this.remove()" style="height:56px;border:0;padding:0;margin:0 auto 18px">
-    <div class="small">Tech Report</div>
+    <div class="small">December 8, 2026 · <a href="assets/robota-rsi-report.pdf">Read the report</a></div>
     <div class="title">Robota-RSI: Toward Unified Harness Pre-Training, Consolidation, and Post-Training for Robot-Use Agents</div>
     <div class="small" style="margin-top:10px">NVIDIA · 2026 · Robota AI Team · <a href="blog.html">Blog</a></div>
-    <div class="cite"><p class="cite-h">Cite</p><pre>@article{robota-rsi-2026,
+    <div class="cite"><p class="cite-h">Cite</p><pre>@techreport{liu2026robotarsi,
   title  = {Robota-RSI: Toward Unified Harness Pre-Training, Consolidation,
             and Post-Training for Robot-Use Agents},
-  author = {Liu*, Yunze and Wang*, Jing and Cao*, Jin and Ge*, Haonan and
+  author = {Liu, Yunze and Wang, Jing and Cao, Jin and Ge, Haonan and
             He, Wenkun and Zhang, Zhuoyang and Niu, Dantong and Liu, Yunong and
             Li, Boyi and Dong, Zhen and Zhu, Yuke and Fan, Linxi and Han, Song and
             Cai, Han},
-  year   = {2026}
-}</pre><p style="margin:8px 0 0;font-size:12.5px;color:#7c7c7c">* Equal contribution.</p></div>
+  institution = {NVIDIA},
+  year   = {2026},
+  month  = dec,
+  url    = {https://robota-ai.github.io/robota-rsi/assets/robota-rsi-report.pdf}
+}</pre></div>
   </div>
 </footer>
 
@@ -1542,23 +1526,21 @@ footer .authnote{margin-top:6px}
   document.getElementById("rail-next").addEventListener("click",function(){rail.scrollBy({left:cardW(),behavior:REDUCE?"auto":"smooth"});});
   rail.addEventListener("scroll",function(){var i=Math.round(rail.scrollLeft/cardW());dots.forEach(function(d,j){d.classList.toggle("on",j===Math.min(i,dots.length-1));});},{passive:true});
 
-  var G=[["Open",46.7,60.0],["Generalization",35.7,45.7],["Generalization (random)",37.1,35.7],["Precision",22.0,30.0],["Long-Horizon",24.0,54.0],["Memory",72.5,82.5],["Overall",38.5,49.4]];
+  var G=[["Open",13.3],["Generalization",10.0],["Generalization (random)",-1.4],["Precision",8.0],["Long-Horizon",30.0],["Memory",10.0]];
   document.getElementById("gbars").innerHTML=G.map(function(r,i){
-    var d="--d:"+(i*0.07).toFixed(2)+"s";
-    return '<div class="gbar'+(i===G.length-1?' tot':'')+'"><div class="lab">'+r[0]+'</div><div class="tr">'+
-      '<div class="row"><span class="b pre grow-x" style="width:'+(r[1]*0.85)+'%;'+d+'"></span>'+r[1].toFixed(1)+'%</div>'+
-      '<div class="row"><span class="b rh grow-x" style="width:'+(r[2]*0.85)+'%;'+d+'"></span>'+r[2].toFixed(1)+'%</div></div></div>';
+    var negative=r[1]<0, size=Math.abs(r[1])/30*80;
+    return '<div class="gbar"><div class="lab">'+r[0]+'</div><div class="tr"><div class="row"><span class="b rh grow-x" style="width:'+size+'%;background:'+(negative?'var(--down)':'var(--fb-g)')+';--d:'+(i*.07)+'s"></span><span>'+(negative?'−':'+')+Math.abs(r[1]).toFixed(1)+' pp</span></div></div></div>';
   }).join("");
 
   var D={
-    ttt:{t:"Tic-Tac-Toe, layout 12",v:"assets/ttt_L12.mp4",p:"assets/ttt_L12_poster.png",f:["Opus 5.5","19 calls","won"],
-      d:"One locate, then a pick and a place per move; place checks the cell.",
+    ttt:{t:"Play Tic Tac Toe",v:"assets/ttt_L12.mp4",p:"assets/ttt_L12_poster.png",f:["Opus 5.5","Robota-Harness"],
+      d:"Shared tools localize, pick and place the pieces.",
       s:["locate","pick","place","home","wait","pick","place","home","wait","pick","place","home","wait","pick","place","home","wait","pick","place"]},
-    kong:{t:"Make Kong, layout 13",v:"assets/kong_r5_L13.mp4",p:"assets/kong_r5_L13_poster.png",f:["Opus 5.5","14 calls","395 s","$0.43"],
+    kong:{t:"Make Kong",v:"assets/kong_r5_L13.mp4",p:"assets/kong_r5_L13_poster.png",f:["Opus 5.5","Robota-Harness"],
       d:"Wait for the discard, read the row, tip three tiles face up, then stand a fourth with stand_up: a mid-air hand-over between the arms, paused once for the model to check the print.",
       s:["wait","row_views","tip_over","tip_over","tip_over","home","pick","stand_up","stand_up"]},
-    pear:{t:"Stack Blocks with PEAR, layout 14",v:"assets/pear_stack_L14.mp4",p:"assets/pear_stack_L14_poster.png",f:["PEAR + MTP","13 calls","238 s"],
-      d:"The open 27B model stacks three blocks with the same checked routines; rejected plans are retried by the tools.",
+    pear:{t:"Stack Blocks with PEAR",v:"assets/pear_stack_L14.mp4",p:"assets/pear_stack_L14_poster.png",f:["PEAR","Robota-Harness"],
+      d:"PEAR uses shared manipulation tools to stack blocks.",
       s:["pick","place","pick","place","place","pick","pick","home","pick","place","home"]}
   };
   var dv=document.getElementById("demo-v");
@@ -1574,42 +1556,7 @@ footer .authnote{margin-top:6px}
   setDemo("ttt",true);
 
   var GR=["Open","Generalization","Generalization (random)","Precision","Long-Horizon","Memory"];
-  var OP=[
-    [0,"Align blocks",60,.60,80,.80,80,.80],[0,"Classify objects by language",0,.06,40,.61,80,.85],[0,"Pick from conveyor by image",10,.10,20,.20,0,0],
-    [0,"Solve equation",50,.50,70,.70,100,1],[0,"Stack blocks by language",20,.20,70,.76,100,1],[0,"Store tools in toolbox",0,0,0,.05,0,.03],
-    [1,"Arrange largest number",0,.03,70,.81,100,1],[1,"Hang mugs",0,0,0,.12,0,.06],[1,"Make toast",0,0,0,.10,0,.05],[1,"Pack objects into box",0,.03,0,.16,0,.08],
-    [1,"Sort nesting dolls by size",10,.10,50,.50,30,.30],[1,"Stack blocks",30,.36,90,.92,100,1],[1,"Stack bowls",20,.28,40,.49,90,.92],
-    [2,"Arrange largest number",0,.01,70,.75,60,.73],[2,"Hang mugs",0,0,0,.05,0,.05],[2,"Make toast",0,0,0,.05,0,.03],[2,"Pack objects into box",0,.02,0,.19,0,.04],
-    [2,"Sort nesting dolls by size",0,0,20,.20,10,.10],[2,"Stack blocks",0,.08,90,.92,100,1],[2,"Stack bowls",40,.45,80,.83,80,.83],
-    [3,"Build tower",0,.02,20,.42,0,.24],[3,"Fasten screws",0,.02,10,.46,10,.32],[3,"Insert tubes",0,0,10,.28,10,.20],[3,"Play xylophone",0,0,10,.10,60,.60],[3,"Pour balls into vase",0,0,60,.60,70,.70],
-    [4,"Classify objects",0,.05,60,.71,60,.74],[4,"Make kong",0,0,0,0,100,1],[4,"Organize table",0,.33,30,.83,10,.60],[4,"Play stacking toy",0,0,0,.14,0,.12],[4,"Play tic tac toe",0,.07,30,.83,100,1],
-    [5,"Imitate sorting sequence",0,0,90,.93,80,.81],[5,"Match and pick from conveyor",0,0,90,.90,80,.80],[5,"Press by number",0,0,50,.50,70,.70],[5,"Swap blocks",70,.70,60,.60,100,1]
-  ];
-  var PE=[
-    [0,"Align blocks",50,.50,40,.40,40,.40,80,.80],[0,"Classify objects by language",0,.02,10,.10,30,.43,30,.36],[0,"Pick from conveyor by image",0,0,0,0,0,0,0,0],
-    [0,"Solve equation",20,.20,10,.10,30,.30,20,.20],[0,"Stack blocks by language",0,.02,20,.22,80,.84,90,.92],[0,"Store tools in toolbox",0,0,0,0,0,0,0,.03],
-    [1,"Arrange largest number",0,.01,20,.26,0,.03,20,.31],[1,"Hang mugs",0,0,0,0,0,.03,0,.02],[1,"Make toast",0,.03,0,0,0,0,0,0],[1,"Pack objects into box",0,0,0,.08,0,.11,0,.05],
-    [1,"Sort nesting dolls by size",0,0,20,.20,0,0,10,.10],[1,"Stack blocks",0,0,90,.92,100,1,80,.83],[1,"Stack bowls",0,.03,10,.18,20,.29,70,.72],
-    [2,"Arrange largest number",0,0,0,.08,0,.03,0,.16],[2,"Hang mugs",0,0,0,0,0,0,0,0],[2,"Make toast",0,0,0,0,0,0,0,0],[2,"Pack objects into box",0,.02,0,.08,0,.05,0,.03],
-    [2,"Sort nesting dolls by size",0,0,0,0,0,0,0,0],[2,"Stack blocks",0,.03,60,.66,70,.75,90,.92],[2,"Stack bowls",0,.06,40,.45,60,.65,60,.60],
-    [3,"Build tower",0,0,0,.10,0,.05,0,.04],[3,"Fasten screws",0,0,0,.15,0,.13,0,.12],[3,"Insert tubes",0,0,0,0,0,0,0,.08],[3,"Play xylophone",0,0,0,0,0,0,0,0],[3,"Pour balls into vase",0,0,20,.20,20,.20,50,.50],
-    [4,"Classify objects",0,.02,20,.37,30,.43,40,.46],[4,"Make kong",0,0,0,0,0,0,0,0],[4,"Organize table",0,.05,0,.15,0,.20,0,.28],[4,"Play stacking toy",0,0,0,.01,0,0,0,0],[4,"Play tic tac toe",0,.04,30,.74,10,.51,60,.88],
-    [5,"Imitate sorting sequence",0,0,0,.15,20,.21,30,.35],[5,"Match and pick from conveyor",0,0,10,.10,0,0,10,.10],[5,"Press by number",0,0,30,.30,30,.30,90,.90],[5,"Swap blocks",0,0,50,.50,30,.30,0,0]
-  ];
-  (function(){var tb=document.querySelector("#rtab tbody"),th=document.querySelector("#rtab thead");if(!tb)return;
-    var ORDER=[0,1,2,3,4,5],HEAD=["Open","Gen.","Gen. (rand.)","Prec.","Long-hor.","Mem."];
-    function cat(rows,i){return ORDER.map(function(g){var rs=rows.filter(function(r){return r[0]===g;}),a=0,c=0;rs.forEach(function(r){a+=r[2+2*i];c+=r[3+2*i];});return [a/rs.length,c/rs.length];});}
-    function frac(xs,n){return xs.map(function(x,j){return [100*x/n[j],null];});}
-    var N=[60,70,70,50,50,40];
-    var M=[
-      {m:"Opus 5.5",rows:[["Without a harness",cat(OP,0),[9.1,.117]],["Harness Pre-training",cat(OP,1),[38.5,.485]],["Robota-Harness",cat(OP,2),[49.4,.549],1]]},
-      {m:"Astra 6.2",rows:[["Without a harness",frac([40,27,25,14,17,13],N),[40.0,.474]],["Robota-Harness",frac([39,42,39,39,40,23],N),[65.3,.717],1]]},
-      {m:"PEAR (27B)",rows:[["Without a harness",cat(PE,0),[2.1,.030]],["PEAR-optimized",cat(PE,1),[14.1,.190]],["Robota-Harness",cat(PE,3),[24.4,.286],1]]}];
-    th.innerHTML='<tr><th>Model</th><th>Harness</th>'+HEAD.map(function(h){return '<th class="c">'+h+'</th>';}).join("")+'<th class="c">All ↑</th></tr>';
-    function cellv(v){return '<td class="c"><b>'+v[0].toFixed(1)+'</b>'+(v[1]==null?'<span>–</span>':'<span>'+v[1].toFixed(2)+'</span>')+'</td>';}
-    var h="";M.forEach(function(g){g.rows.forEach(function(r,k){
-      h+='<tr'+(r[3]?' class="ours"':'')+'>'+(k===0?'<td class="mdl" rowspan="'+g.rows.length+'">'+g.m+'</td>':'')+'<td class="hn">'+r[0]+(r[3]?' <em>ours</em>':'')+'</td>'+r[1].map(cellv).join("")+cellv(r[2])+'</tr>';});});
-    tb.innerHTML=h;})();
+  var OP=[[0, "Align blocks"], [0, "Classify objects by language"], [0, "Pick from conveyor by image"], [0, "Solve equation"], [0, "Stack blocks by language"], [0, "Store tools in toolbox"], [1, "Arrange largest number"], [1, "Hang mugs"], [1, "Make toast"], [1, "Pack objects into box"], [1, "Sort nesting dolls by size"], [1, "Stack blocks"], [1, "Stack bowls"], [2, "Arrange largest number"], [2, "Hang mugs"], [2, "Make toast"], [2, "Pack objects into box"], [2, "Sort nesting dolls by size"], [2, "Stack blocks"], [2, "Stack bowls"], [3, "Build tower"], [3, "Fasten screws"], [3, "Insert tubes"], [3, "Play xylophone"], [3, "Pour balls into vase"], [4, "Classify objects"], [4, "Make kong"], [4, "Organize table"], [4, "Play stacking toy"], [4, "Play tic tac toe"], [5, "Imitate sorting sequence"], [5, "Match and pick from conveyor"], [5, "Press by number"], [5, "Swap blocks"]];
 
   (function(){var svg=document.getElementById("unisvg");if(!svg)return;
     var cx=320,cy=210,R=158,PT=[],slots=OP.length+GR.length,step=2*Math.PI/slots,out="",slot=0,gi=-1,labels=[];
@@ -1635,26 +1582,26 @@ footer .authnote{margin-top:6px}
 
 
   (function(){var el=document.getElementById("wildchart");if(!el)return;
-    var X=[4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48, 52, 56, 60, 64, 68, 72, 76, 80, 84, 88, 92, 96, 100, 104, 108, 112, 116, 120, 124];
-    var WL=[{n:"From scratch",c:"#6b6b6b",d:"6 5",v:[0.167, 0.176, 0.218, 0.233, 0.3, 0.311, 0.314, 0.334, 0.334, 0.335, 0.355, 0.363, 0.363, 0.363, 0.363, 0.366, 0.366, 0.391, 0.394, 0.394, 0.394, 0.402, 0.402, 0.404, 0.404, 0.412, 0.412, 0.412, 0.412, 0.412, 0.412]},
-            {n:"Harness Pre-training",c:"var(--s-pre)",d:"",v:[0.129, 0.195, 0.307, 0.328, 0.328, 0.337, 0.337, 0.347, 0.373, 0.377, 0.383, 0.403, 0.403, 0.416, 0.436, 0.441, 0.45, 0.458, 0.458, 0.458, 0.458, 0.458, 0.458, 0.46, 0.46, 0.46, 0.46, 0.46, 0.463, 0.463, 0.463]},
-            {n:"Robota-Harness",c:"var(--fb-g)",d:"",v:[0.166, 0.264, 0.414, 0.46, 0.489, 0.502, 0.519, 0.519, 0.519, 0.519, 0.521, 0.521, 0.55, 0.55, 0.567, 0.63, 0.63, 0.63, 0.633, 0.641, 0.641, 0.643, 0.643, 0.643, 0.665, 0.665, 0.665, 0.665, 0.682, 0.682, 0.682]}];
-    var W=640,H=320,L=44,Rm=70,T=14,B=40,sx=function(x){return L+(W-L-Rm)*(x-4)/120;},sy=function(y){return T+(H-T-B)*(1-y/0.75);};
+    var X=Array.from({length:31},function(_,i){return i;});
+    var WL=[{n:"From scratch",c:"#6b6b6b",d:"6 5",v:[0.166975, 0.17687, 0.218535, 0.2338125, 0.30048, 0.31159000000000003, 0.3143675, 0.3341575, 0.3341575, 0.33572, 0.355515, 0.3638475, 0.3638475, 0.3638475, 0.3638475, 0.36612, 0.36612, 0.39112, 0.394245, 0.394245, 0.394245, 0.4025775, 0.4025775, 0.40414, 0.40414, 0.4124725, 0.4124725, 0.4124725, 0.4124725, 0.4124725, 0.4124725]},
+            {n:"Harness Pre-training",c:"var(--s-pre)",d:"",v:[0.1293375, 0.1954825, 0.30798000000000003, 0.328815, 0.328815, 0.3371475, 0.3371475, 0.3477525, 0.3732725, 0.37796, 0.383515, 0.4038275, 0.4038275, 0.41664, 0.436535, 0.441535, 0.45039, 0.45872250000000003, 0.45872250000000003, 0.45872250000000003, 0.45872250000000003, 0.45872250000000003, 0.45872250000000003, 0.460995, 0.460995, 0.460995, 0.460995, 0.460995, 0.4632675, 0.4632675, 0.4632675]},
+            {n:"Robota-Harness",c:"var(--fb-g)",d:"",v:[0.1664875, 0.26406, 0.4145775, 0.46077, 0.48993749999999997, 0.50296, 0.5187575, 0.5187575, 0.5187575, 0.5187575, 0.52032, 0.52032, 0.5494875, 0.5494875, 0.566155, 0.6300475, 0.63005, 0.63005, 0.6323225, 0.640655, 0.640655, 0.6429275, 0.6429275, 0.6429275, 0.665145, 0.665145, 0.665145, 0.665145, 0.6818175, 0.6818175, 0.6818175]}];
+    var W=640,H=320,L=44,Rm=70,T=14,B=40,sx=function(x){return L+(W-L-Rm)*x/30;},sy=function(y){return T+(H-T-B)*(1-y/0.75);};
     function smooth(P){var n=P.length,d=[],m=[],i;for(i=0;i<n-1;i++)d[i]=(P[i+1][1]-P[i][1])/(P[i+1][0]-P[i][0]);
       m[0]=d[0];m[n-1]=d[n-2];for(i=1;i<n-1;i++)m[i]=d[i-1]*d[i]<=0?0:(d[i-1]+d[i])/2;
       for(i=0;i<n-1;i++){if(d[i]===0){m[i]=m[i+1]=0;continue;}var a=m[i]/d[i],b=m[i+1]/d[i],q=a*a+b*b;if(q>9){var t=3/Math.sqrt(q);m[i]=t*a*d[i];m[i+1]=t*b*d[i];}}
       var p="M"+P[0][0].toFixed(1)+","+P[0][1].toFixed(1);
       for(i=0;i<n-1;i++){var h=(P[i+1][0]-P[i][0])/3;p+=" C"+(P[i][0]+h).toFixed(1)+","+(P[i][1]+m[i]*h).toFixed(1)+" "+(P[i+1][0]-h).toFixed(1)+","+(P[i+1][1]-m[i+1]*h).toFixed(1)+" "+P[i+1][0].toFixed(1)+","+P[i+1][1].toFixed(1);}
       return p;}
-    var s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Mean best development progress against development evaluations per task: from scratch ends at 0.412, from Harness Pre-training at 0.463, from Robota-Harness at 0.682"><defs><clipPath id="wclip"><rect id="wclipr" x="0" y="0" width="'+W+'" height="'+H+'"/></clipPath></defs>';
+    var s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Mean best development progress against RSI steps: from scratch ends at 0.412, from Harness Pre-training at 0.463, from Robota-Harness at 0.682"><defs><clipPath id="wclip"><rect id="wclipr" x="0" y="0" width="'+W+'" height="'+H+'"/></clipPath></defs>';
     [0,.2,.4,.6].forEach(function(y){s+='<line x1="'+L+'" x2="'+(W-Rm)+'" y1="'+sy(y)+'" y2="'+sy(y)+'" stroke="var(--fb-line)" stroke-width="1"/><text x="'+(L-8)+'" y="'+(sy(y)+4)+'" text-anchor="end" font-size="11" fill="var(--fb-muted)">'+y.toFixed(1)+'</text>';});
-    [4,28,52,76,100,124].forEach(function(x){s+='<text x="'+sx(x)+'" y="'+(H-B+20)+'" text-anchor="middle" font-size="11" fill="var(--fb-muted)">'+x+'</text>';});
-    s+='<text x="'+((L+W-Rm)/2)+'" y="'+(H-4)+'" text-anchor="middle" font-size="11" fill="var(--fb-muted)">development evaluations per task</text><g clip-path="url(#wclip)">';
+    [0,5,10,15,20,25,30].forEach(function(x){s+='<text x="'+sx(x)+'" y="'+(H-B+20)+'" text-anchor="middle" font-size="11" fill="var(--fb-muted)">'+x+'</text>';});
+    s+='<text x="'+((L+W-Rm)/2)+'" y="'+(H-4)+'" text-anchor="middle" font-size="11" fill="var(--fb-muted)">RSI steps</text><g clip-path="url(#wclip)">';
     WL.forEach(function(w){
-      var p=smooth([0,1,2,3,4,6,9,12,15,18,21,24,27,30].map(function(i){return [sx(X[i]),sy(w.v[i])];}));
+      var p=X.map(function(x,i){return (i?"L":"M")+sx(x).toFixed(1)+","+sy(w.v[i]).toFixed(1);}).join(" ");
       s+='<path d="'+p+'" fill="none" stroke="'+w.c+'" stroke-width="'+(w.n==="Robota-Harness"?3:2)+'" stroke-dasharray="'+w.d+'" stroke-linejoin="round" stroke-linecap="round"/>';
-      [0,6,12,18,24,30].forEach(function(i){s+='<circle cx="'+sx(X[i])+'" cy="'+sy(w.v[i])+'" r="4" fill="'+w.c+'" stroke="var(--fb-card)" stroke-width="2"><title>'+w.n+', '+X[i]+' evaluations: '+w.v[i].toFixed(3)+'</title></circle>';});
-      s+='<text x="'+(sx(124)+10)+'" y="'+(sy(w.v[30])+4)+'" font-size="12" fill="var(--fb-ink-2)">'+w.v[30].toFixed(3)+'</text>';
+      [0,6,12,18,24,30].forEach(function(i){s+='<circle cx="'+sx(X[i])+'" cy="'+sy(w.v[i])+'" r="4" fill="'+w.c+'" stroke="var(--fb-card)" stroke-width="2"><title>'+w.n+', '+X[i]+' RSI steps: '+w.v[i].toFixed(3)+'</title></circle>';});
+      s+='<text x="'+(sx(30)+10)+'" y="'+(sy(w.v[30])+4)+'" font-size="12" fill="var(--fb-ink-2)">'+w.v[30].toFixed(3)+'</text>';
     });
     el.innerHTML=s+'</g></svg>';
     HOOKS.wild=function(){var r=document.getElementById("wclipr");if(!r)return;var t0=performance.now(),D=1600;
@@ -1663,8 +1610,8 @@ footer .authnote{margin-top:6px}
   })();
 
   var PAIRS={
-    t3:{note:"Opus alone 0/5, with the harness 4/5: carry into the drawer, then shut.",o:"assets/libero/final/ours_t3_r10.mp4",a:"assets/libero/final/opus_t3_r10.mp4",ok:[1,0]},
-    t9:{note:"Opus alone 0/5, with the harness 5/5: carry through the open front, then shut the door.",o:"assets/libero/final/ours_t9_r10.mp4",a:"assets/libero/final/opus_t9_r10.mp4",ok:[1,0]}
+    t3:{note:"Execution examples for placing an object in a drawer.",o:"assets/libero/final/ours_t3_r10.mp4",a:"assets/libero/final/opus_t3_r10.mp4",ok:[null,null]},
+    t9:{note:"Execution examples for placing an object in a microwave.",o:"assets/libero/final/ours_t9_r10.mp4",a:"assets/libero/final/opus_t9_r10.mp4",ok:[null,null]}
   };
   var vo=document.getElementById("pv-ours"),va=document.getElementById("pv-opus");
   function setPair(k){var p=PAIRS[k];vo.src=p.o;va.closest("figure").hidden=!p.a;if(p.a)va.src=p.a;else{va.removeAttribute("src");va.load();}document.getElementById("pair-note").textContent=p.note;
@@ -1701,7 +1648,7 @@ footer .authnote{margin-top:6px}
 
   (function(){var wall=document.getElementById("filmwall");if(!wall)return;
     var SRC=[["assets/kong_r5_L13.mp4","Make Kong · Opus 5.5"],["assets/ttt_L12.mp4","Tic-Tac-Toe · Opus 5.5"],["assets/libero/ours_t4_r0.mp4","LIBERO · two mugs"],
-      ["assets/pear_stack_L14.mp4","Stack Blocks · PEAR"],["assets/libero/ours_t9_r2.mp4","LIBERO · microwave"],["assets/pickup_L19.mp4","Pickup · Opus 5.5"],["assets/libero/ours_t3_r1.mp4","LIBERO · drawer"]];
+      ["assets/pear_stack_L14.mp4","Stack Blocks · PEAR"],["assets/libero/ours_t9_r2.mp4","LIBERO · microwave"],["assets/libero/ours_t3_r1.mp4","LIBERO · drawer"]];
     var hold=document.createElement("div");hold.style.cssText="position:absolute;left:0;top:0;width:2px;height:2px;overflow:hidden;opacity:0;pointer-events:none";wall.parentNode.appendChild(hold);
     var V=SRC.map(function(s){var v=document.createElement("video");v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("muted","");v.preload="auto";v.src=s[0];hold.appendChild(v);return {v:v,lb:s[1]};});
     var small=window.matchMedia&&matchMedia("(max-width:640px)").matches,NR=small?6:9,FPS=small?10:15,SC=.7,GAP=10,rows=[];
@@ -1795,7 +1742,7 @@ footer .authnote{margin-top:6px}
     var Q=PI/4,HALF=PI/2;
     var SC={
       carry:{call:'carry("dark block", onto="grey block")',res:"ok · on the grey block",
-        stages:[["locate","masks + depth → 3-D body"],["check","dry run: the path is reachable"],["grasp","closed; the test lift holds"],["place","set down on the support"],["verify","measured: on target"]],
+        stages:[["locate","masks + depth → 3-D body"],["check","dry run: the path is reachable"],["grasp","object held after the test lift"],["place","set down on the support"],["verify","measured: on target"]],
         objs:function(){return {B:{x:390,y:TB+18,w:64,h:36,th:0,f:"b"},A:{x:250,y:TB+20,w:40,h:40,th:0,f:"a"}};},
         steps:[
           {d:1.2,call:1},
@@ -1826,7 +1773,7 @@ footer .authnote{margin-top:6px}
           {d:1.0,stage:3,R:HOME.R,ov:[{t:"cnt"},{t:"ok",o:"btn",lb:"2 presses"}]},
           {d:1.8,res:1}]},
       stand:{call:'stand_up("tile")',res:"ok · upright in the slot",
-        stages:[["locate","tile and slot found"],["check","hand-over reachable for both arms"],["grasp","left hand holds the tile"],["hand-over","turned upright; right grip confirmed"],["place","set into the slot"],["verify","standing upright"]],
+        stages:[["locate","tile and slot found"],["check","hand-over reachable for both arms"],["grasp","left hand holds the tile"],["hand-over","receiver grip confirmed"],["place","set into the slot"],["verify","standing upright"]],
         objs:function(){return {S:{x:470,y:TB+25,w:14,h:50,th:0,f:"slot"},T:{x:250,y:TB+6,w:50,h:12,th:0,f:"a"}};},
         steps:[
           {d:1.0,call:1},

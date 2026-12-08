@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Robota-RSI Tools</title>
+<title>Robota-Harness Tools and Skills · Robota-RSI</title>
+<meta name="description" content="How Robota-RSI composes perception, planning, manipulation, verification, and recovery into shared Robota-Harness skills.">
 <link rel="icon" type="image/png" href="assets/robota-ai-icon.png">
 <link rel="apple-touch-icon" href="assets/robota-ai-icon.png">
-<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="canonical" href="https://robota-ai.github.io/robota-rsi/tools.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&display=swap">
@@ -186,18 +187,18 @@ footer{padding-block:50px 70px;text-align:center;color:var(--muted);font-size:13
 <div class="nav-wrap">
   <div class="bar">
     <a class="logo" href="index.html">Robota-RSI</a>
-    <div class="pills"><a class="pill opt" href="#library">Library</a><a class="pill opt" href="#perception">Perception</a><a class="pill fill" href="index.html">← Main page</a></div>
+    <div class="pills"><a class="pill opt" href="#library">Library</a><a class="pill opt" href="#patterns">Patterns</a><a class="pill opt" href="assets/robota-rsi-report.pdf">Report</a><a class="pill fill" href="index.html">← Main page</a></div>
   </div>
 </div>
 
 <header class="hero">
   <div class="wrap">
-    <h1>The tool library.<br><em>One call, one sub-goal.</em></h1>
-    <p class="lede">Every tool finds what it needs, dry-runs its motion, acts and checks the result before it answers.</p>
+    <h1>Shared tools.<br><em>Reusable skills.</em></h1>
+    <p class="lede">Robota-RSI consolidates recurring tool sequences into Robota-Harness skills with local checks and bounded recovery. One shared library supports the source tasks and initializes task-specific post-training.</p>
     <div class="hstats">
-      <div><b>38</b><small>tools the model can call</small></div>
-      <div><b>30</b><small>checked macros</small></div>
-      <div><b>7</b><small>families, from seeing to self-calibration</small></div>
+      <div><b>5</b><small>tool capability families</small></div>
+      <div><b>4</b><small>composition patterns</small></div>
+      <div><b>1</b><small>shared source harness</small></div>
     </div>
   </div>
   <div class="marquee" aria-hidden="true">
@@ -210,12 +211,12 @@ footer{padding-block:50px 70px;text-align:center;color:var(--muted);font-size:13
 <section id="library">
   <div class="wrap">
     <div class="center" style="margin-bottom:34px;display:grid;gap:14px">
-      <h2>Every tool, one card.</h2>
-      <p class="lede">Filter by family. Hover a card to look closer.</p>
+      <h2>Operations become skills.</h2>
+      <p class="lede">Examples from the report show the operations that shared skills compose. Filter by capability family.</p>
     </div>
     <div class="filters" role="group" aria-label="Filter tools by family" id="filters"></div>
     <div class="grid" id="grid"></div>
-    <p class="center" style="margin-top:22px;font-size:13px;color:var(--muted)">Dashed tag: offered behind a switch. Base actions come from the underlying h3 harness; the rest are Robota-Harness macros.</p>
+    <p class="center" style="margin-top:22px;font-size:13px;color:var(--muted)">Schematic illustrations of tool capabilities and shared skills.</p>
   </div>
 </section>
 
@@ -223,91 +224,72 @@ footer{padding-block:50px 70px;text-align:center;color:var(--muted);font-size:13
   <div class="wrap">
     <div class="center" style="margin-bottom:40px;display:grid;gap:14px">
       <h2>How the harness sees.</h2>
-      <p class="lede">RGB only. Depth is estimated from the camera views, and every reading is cross-checked before the model sees it.</p>
+      <p class="lede">Text-prompted masks and estimated depth connect camera images to object geometry.</p>
     </div>
     <div class="pp" id="pp">
       <div class="pflow" aria-hidden="true"></div>
-      <div class="pstep"><span class="n">01</span><h3>Three cameras</h3>
+      <div class="pstep"><span class="n">01</span><h3>RoboDojo views</h3>
         <svg viewBox="0 0 120 70" aria-hidden="true"><rect class="soft" x="40" y="6" width="40" height="24" rx="5"/><circle class="ln" cx="60" cy="18" r="7"/><circle class="gr a-blink" cx="74" cy="11" r="2.5"/><rect class="soft" x="12" y="40" width="30" height="20" rx="5"/><circle class="ln" cx="27" cy="50" r="5"/><rect class="soft" x="78" y="40" width="30" height="20" rx="5"/><circle class="ln" cx="93" cy="50" r="5"/></svg>
         <p>Head camera and both wrist cameras.</p></div>
       <div class="pstep"><span class="n">02</span><h3>SAM 3 masks</h3>
         <svg viewBox="0 0 120 70" aria-hidden="true"><rect class="ln" x="14" y="8" width="92" height="54" rx="6"/><path class="gr a-blink" d="M42 48 L50 26 L72 22 L82 44 Z" opacity=".85"/><path class="ln" d="M42 48 L50 26 L72 22 L82 44 Z"/></svg>
-        <p>The object by its words, in every view.</p></div>
+        <p>Text-prompted object masks from SAM 3.</p></div>
       <div class="pstep"><span class="n">03</span><h3>Estimated depth</h3>
         <svg viewBox="0 0 120 70" aria-hidden="true"><g class="a-grow"><rect class="blk2" x="16" y="34" width="10" height="28"/><rect class="blk2" x="30" y="24" width="10" height="38"/><rect class="gr" x="44" y="14" width="10" height="48"/><rect class="blk2" x="58" y="30" width="10" height="32"/><rect class="blk2" x="72" y="40" width="10" height="22"/><rect class="blk2" x="86" y="20" width="10" height="42"/></g></svg>
-        <p>From the RGB views; no depth sensor.</p></div>
+        <p>Depth Anything 3 priors and RoMa correspondences.</p></div>
       <div class="pstep"><span class="n">04</span><h3>Fused 3-D body</h3>
         <svg viewBox="0 0 120 70" aria-hidden="true"><g class="a-rot"><path class="grs" d="M40 30 L60 20 L80 30 L60 40 Z"/><path class="grs" d="M40 30 L40 50 L60 60 L60 40"/><path class="grs" d="M80 30 L80 50 L60 60"/></g></svg>
-        <p>Points from all views; robot pixels removed.</p></div>
-      <div class="pstep"><span class="n">05</span><h3>Sanity checks</h3>
+        <p>Camera geometry fuses points and excludes robot pixels.</p></div>
+      <div class="pstep"><span class="n">05</span><h3>Object geometry</h3>
         <svg viewBox="0 0 120 70" aria-hidden="true"><circle class="soft" cx="60" cy="35" r="22"/><path class="grs a-draw" d="M49 35 L57 43 L72 27"/></svg>
-        <p>Mask vs depth, top face, crumbs, a second look.</p></div>
+        <p>Estimate the object centre, extent, and top height.</p></div>
       <div class="pstep"><span class="n">06</span><h3>One answer</h3>
         <svg viewBox="0 0 120 70" aria-hidden="true"><rect class="soft" x="14" y="16" width="92" height="38" rx="8"/><text class="txtg" x="22" y="32">x y z</text><text class="txt" x="22" y="46">size · top</text><circle class="gr a-pop" cx="92" cy="35" r="6"/></svg>
-        <p>Position, size and top height for the tool.</p></div>
+        <p>Pass measured geometry to planning and manipulation.</p></div>
     </div>
     <div class="pchips">
-      <span><b>Split</b> bodies that touch</span><span><b>Top-slab</b> centre, not the front face</span><span><b>Crumb</b> reads rejected</span>
-      <span><b>Re-look</b> when the arm hides it</span><span><b>Side peek</b> with the free hand</span><span><b>Wrist</b> camera when the head misses</span>
+      <span><b>Perception</b> masks → depth → geometry</span>
+      <span><b>Motion</b> reachability → planning → contact checks</span>
+      <span><b>Adapter</b> camera and robot operations</span>
     </div>
   </div>
 </section>
 
-<section id="checks">
+<section id="patterns">
   <div class="wrap">
     <div class="center" style="margin-bottom:40px;display:grid;gap:14px">
-      <h2>Checks inside every call.</h2>
-      <p class="lede">The model does not have to ask. The tools check themselves.</p>
+      <h2>Four composition patterns.</h2>
+      <p class="lede">A shared skill can combine several patterns. The controller chooses a subgoal while the skill runs its operations, checks, and recovery.</p>
     </div>
     <div class="checks" id="checks"></div>
   </div>
 </section>
 
-<footer><div class="wrap">Robota-RSI · tool names and descriptions from the harness code · icons are schematic · <a href="index.html">back to the main page</a></div></footer>
+<footer><div class="wrap">Robota-Harness, evolved by Robota-RSI · <a href="assets/robota-rsi-report.pdf#page=5">Report: consolidation and architecture</a> · <a href="index.html">Main page</a></div></footer>
 
 <script>
 (function(){
   var REDUCE=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var FAM=[["see","See"],["watch","Watch & wait"],["carry","Grasp & carry"],["push","Push & press"],["coord","Coordinate"],["move","Move"],["self","Self-calibrate"]];
+  var FAM=[["see","Perception / geometry"],["plan","Planning"],["manip","Manipulation"],["verify","Verification"],["recover","Local recovery"]];
   var TOOLS=[
-    ["locate","see","Find an object by its words and measure it in 3-D.",["looks only","base"]],
-    ["locate_all","see","Every match of one kind, numbered and measured.",["looks only"]],
-    ["observe","see","Fresh pictures from the head and both wrists.",["looks only","base"]],
-    ["back_project","see","A pixel in a picture, as a point on the table.",["looks only","base"]],
-    ["heights","see","Surface height at up to six table points.",["looks only"]],
-    ["grid_cells","see","Cell centres of a board, tray or rack.",["looks only"]],
-    ["row_end","see","Where the next piece stands flush at a row's end.",["looks only"]],
-    ["row_views","see","Both wrist cameras brought before a row to read it.",["both arms"]],
-    ["watch_order","watch","Watch a demonstrator and record the order, by place.",["both arms"]],
-    ["wait_for_change","watch","Wait until the picture changes and settles.",["no calls spent"]],
-    ["await_turn","watch","Give the turn to the other side and wait for its move.",["both arms"]],
-    ["pick","carry","Take one object from above, with a test lift.",[]],
-    ["place","carry","Set the held object down on a point or on another object.",["checked"]],
-    ["grasp","carry","A grasp for the shape: side, wall, upright, end or level.",[]],
-    ["carry","carry","A whole pick-and-place in one call; the arm is chosen by dry runs.",["checked"]],
-    ["carry_both","carry","A long board carried level by both hands.",["both arms","switch"]],
-    ["drop_in","carry","Let the held object go into a box, basket or bin.",[]],
-    ["insert","carry","Seat a held part in a hole, slot or socket.",[]],
-    ["pour","carry","Pour from a held cup, tilting in checked stages.",[]],
-    ["stand_up","carry","Stand a flat piece on its end.",[]],
-    ["tip_over","carry","Topple a standing piece flat, away from the hand.",[]],
-    ["catch","carry","Take an object riding a conveyor as it passes.",["switch"]],
-    ["push","push","Slide things along a straight line.",[]],
-    ["push_to","push","Push an item too wide for the jaw to its place.",[]],
-    ["push_bar","push","Both hands push a bar to line objects up.",["both arms"]],
-    ["press","push","Press a button or key with a straight stroke.",[]],
-    ["nudge","push","A short straight correction of one hand.",[]],
-    ["advance","push","Move straight until the first contact.",[]],
-    ["parallel","coord","Two single-arm tools at once, one per arm.",["both arms","switch"]],
-    ["park","coord","Hands out of the camera's view before looking.",[]],
-    ["wrap_up","coord","End pose: grippers open, arms home.",["both arms"]],
-    ["move_ee","move","Move the hand to a pose.",["base"]],
-    ["plan_to","move","A planned, collision-checked motion.",["base"]],
-    ["act","move","Low-level arm and gripper actions.",["base"]],
-    ["home","move","Send an arm back home.",["base"]],
-    ["reach","move","Find a hand pose that reaches a point.",["looks only"]],
-    ["done","move","End the episode.",["base"]],
-    ["measure_hand","self","The robot measures its own gripper by touch.",["switch"]]
+    ["locate","see","Localize an object and estimate its geometry.",["operation"]],
+    ["heights","see","Estimate surface height for manipulation.",["operation"]],
+    ["grid_cells","see","Measure cell geometry for placement.",["operation"]],
+    ["reach","plan","Check whether an arm can reach a subgoal endpoint.",["operation"]],
+    ["plan_to","plan","Construct a collision-checked motion.",["operation"]],
+    ["pick","manip","Grasp an object for transport.",["operation"]],
+    ["place","manip","Place the held object at its destination.",["operation"]],
+    ["pour","manip","Tilt a held container to pour its contents.",["operation"]],
+    ["insert","manip","Coordinate motion to seat a held part.",["operation"]],
+    ["carry","manip","Compose localization, planning, grasping, placement, and verification.",["shared skill"]],
+    ["stand_up","manip","Coordinate a two-arm handoff with a controller orientation decision.",["shared skill"]],
+    ["advance","manip","Detect contact from the gap between commanded and measured motion.",["operation"]],
+    ["grip_check","verify","Check that the object remains held.",["check"],"Grip retention","pick"],
+    ["placement_check","verify","Check whether placement reached the intended subgoal.",["check"],"Placement","place"],
+    ["depth_check","verify","Use depth measurements to check geometry.",["check"],"Depth","heights"],
+    ["nudge","recover","Apply a bounded motion correction.",["operation"]],
+    ["park","recover","Move an arm out of the observation area.",["operation"]],
+    ["repick","recover","Retry grasping and placement after a placement check fails.",["bounded recovery"],"Re-pick","pick"]
   ];
   var TB='<line class="tb" x1="10" y1="70" x2="110" y2="70"/>';
   function grip(x,y,anim,open){var o=open||7;return '<g class="'+(anim||"")+'"><rect class="blk" x="'+(x-11)+'" y="'+(y-8)+'" width="22" height="7" rx="2"/><rect class="blk" x="'+(x-3)+'" y="'+(y-20)+'" width="6" height="13" rx="2"/>'+
@@ -354,30 +336,26 @@ footer{padding-block:50px 70px;text-align:center;color:var(--muted);font-size:13
     home:'<path class="ln" d="M60 16 L90 40 V70 H30 V40 Z"/><rect class="gr a-blink" x="54" y="50" width="12" height="20" rx="2"/>',
     reach:TB+'<path class="dash" d="M20 70 A44 44 0 0 1 100 70"/><circle class="blk" cx="60" cy="70" r="5"/><path class="grs a-draw" d="M70 44 L76 50 L88 36"/>',
     done:TB+'<line class="ln" x1="46" y1="70" x2="46" y2="18"/><g class="a-bob"><path class="gr" d="M46 18 H80 L72 28 L80 38 H46 Z"/></g>',
-    measure_hand:TB+'<g class="a-sink">'+gripS(56,44,"",2)+'</g><path class="grs" d="M78 40 V70 M74 48 H82 M74 56 H82 M74 64 H82"/><text class="txtg" x="84" y="30">0.14 mm</text>'
+    measure_hand:TB+'<g class="a-sink">'+gripS(56,44,"",2)+'</g><path class="grs" d="M78 40 V70 M74 48 H82 M74 56 H82 M74 64 H82"/><text class="txtg" x="84" y="30">geometry</text>'
   };
   function fill(id,list,green){var h=list.map(function(n,i){return '<span'+(green&&i%3===0?' class="g"':'')+'>'+n+'()</span>';}).join("");document.getElementById(id).innerHTML=h+h;}
   var names=TOOLS.map(function(t){return t[0];});
-  fill("mq1",names.slice(0,13),true);fill("mq2",names.slice(13,26),false);fill("mq3",names.slice(26).concat(names.slice(0,4)),true);
+  fill("mq1",names.slice(0,6),true);fill("mq2",names.slice(6,12),false);fill("mq3",["nudge","park","carry","stand_up","advance"],true);
   var fl=document.getElementById("filters"),cur="all";
   var cnt={};TOOLS.forEach(function(t){cnt[t[1]]=(cnt[t[1]]||0)+1;});
   fl.innerHTML='<button type="button" data-f="all" aria-pressed="true">All<b>'+TOOLS.length+'</b></button>'+FAM.map(function(f){return '<button type="button" data-f="'+f[0]+'" aria-pressed="false">'+f[1]+'<b>'+cnt[f[0]]+'</b></button>';}).join("");
   var famName={};FAM.forEach(function(f){famName[f[0]]=f[1];});
   document.getElementById("grid").innerHTML=TOOLS.map(function(t,i){
     var tags='<span class="tag fam">'+famName[t[1]]+'</span>'+t[3].map(function(g){return '<span class="tag'+(g==="switch"?' sw':'')+'">'+(g==="switch"?"behind a switch":g)+'</span>';}).join("");
-    return '<article class="tool" data-f="'+t[1]+'" style="--d:'+((i%8)*0.04).toFixed(2)+'s"><div class="ico"><svg viewBox="0 0 120 84" aria-hidden="true">'+(IC[t[0]]||"")+'</svg></div><div class="nm">'+t[0]+'()</div><p class="d">'+t[2]+'</p><div class="tags">'+tags+'</div></article>';}).join("");
+    return '<article class="tool" data-f="'+t[1]+'" data-viz="'+(t[5]||t[0])+'" style="--d:'+((i%8)*0.04).toFixed(2)+'s"><div class="ico"><svg viewBox="0 0 120 84" aria-hidden="true">'+(IC[t[5]||t[0]]||"")+'</svg></div><div class="nm">'+(t[4]||t[0]+'()')+'</div><p class="d">'+t[2]+'</p><div class="tags">'+tags+'</div></article>';}).join("");
   fl.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;cur=b.getAttribute("data-f");
     fl.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});
     document.querySelectorAll(".tool").forEach(function(c){c.classList.toggle("out",cur!=="all"&&c.getAttribute("data-f")!==cur);});});
   var CH=[
-    ["Dry run first","Every motion is planned before anything moves; an unreachable plan is refused.",'<path class="grs" d="M4 20 C8 6, 18 6, 22 20"/><circle class="gr" cx="22" cy="20" r="2.5"/>'],
-    ["Arm chosen by dry runs","carry takes the arm that reaches both the object and the place.",'<path class="grs" d="M5 20 L12 8 M21 20 L14 8"/><circle class="gr" cx="13" cy="6" r="3"/>'],
-    ["Test lift","pick lifts a little and checks the object came along.",'<rect class="gr" x="9" y="12" width="8" height="8" rx="1"/><path class="grs" d="M13 9 V3 M10 6 L13 3 L16 6"/>'],
-    ["Placement check","An object new near the spot after a place means it slid off.",'<rect class="grs" x="5" y="12" width="16" height="9" stroke-dasharray="2 2"/><path class="grs" d="M8 8 L12 12 L19 4"/>'],
-    ["Slip retry","A pick that slipped tries the other closing line once.",'<path class="grs" d="M6 13 A7 7 0 1 1 13 20"/><path class="grs" d="M13 16 L13 20 L17 20"/>'],
-    ["Settle","A loaded arm holds its target until the joints arrive.",'<path class="grs" d="M3 18 Q8 4 13 14 T23 12"/><line class="grs" x1="3" y1="12" x2="23" y2="12" stroke-dasharray="2 2"/>'],
-    ["Relay","No arm reaches both ends: set it down where both reach; the other arm takes it.",'<path class="grs" d="M4 18 H11 M15 18 H22"/><rect class="gr" x="10" y="9" width="6" height="6" rx="1"/>'],
-    ["Undo","A retry that cannot get over the place puts the object back where it lay.",'<path class="grs" d="M8 8 L4 12 L8 16"/><path class="grs" d="M4 12 H16 A5 5 0 0 1 16 22 H12"/>']
+    ["Sequential composition","carry orders localization, reachability, grasping, placement, and verification.",'<path class="grs" d="M3 13 H23 M17 7 L23 13 L17 19"/>'],
+    ["Feasibility-guided selection","carry checks each arm at the object and destination before choosing an executable motion.",'<path class="grs" d="M5 20 L12 8 M21 20 L14 8"/><circle class="gr" cx="13" cy="6" r="3"/>'],
+    ["Feedback-driven correction","A failed placement check can trigger bounded re-picking and placement.",'<path class="grs" d="M6 13 A7 7 0 1 1 13 20"/><path class="grs" d="M13 16 L13 20 L17 20"/>'],
+    ["Resumable coordination","stand_up preserves state, pauses for a wrist-view orientation decision, and resumes the two-arm handoff.",'<path class="grs" d="M4 18 H11 M15 18 H22"/><rect class="gr" x="10" y="9" width="6" height="6" rx="1"/>']
   ];
   document.getElementById("checks").innerHTML=CH.map(function(c){return '<div class="chk"><div class="ic"><svg viewBox="0 0 26 26" aria-hidden="true">'+c[2]+'</svg></div><h3>'+c[0]+'</h3><p>'+c[1]+'</p></div>';}).join("");
   if(!REDUCE&&"IntersectionObserver" in window){document.documentElement.classList.add("anim");
@@ -518,7 +496,7 @@ footer{padding-block:50px 70px;text-align:center;color:var(--muted);font-size:13
   var cards=Array.prototype.slice.call(document.querySelectorAll(".tool")),items=[],W=0,H=0;
   function sz(){var ico=document.querySelector(".tool .ico");if(!ico)return false;var w=Math.max(120,Math.round(ico.clientWidth)),h=Math.round(w/2);if(w===W&&h===H)return false;W=w;H=h;R.setSize(W,H,false);
     items.forEach(function(it){it.c.width=Math.round(W*DPR);it.c.height=Math.round(H*DPR);it.k&&(it.k.cam.aspect=W/H,it.k.cam.updateProjectionMatrix());it.dirty=true;});return true;}
-  cards.forEach(function(card){var name=(card.querySelector(".nm").textContent||"").replace("()","");if(!B[name])return;var ico=card.querySelector(".ico"),c=document.createElement("canvas");c.setAttribute("aria-hidden","true");ico.appendChild(c);
+  cards.forEach(function(card){var name=card.getAttribute("data-viz");if(!B[name])return;var ico=card.querySelector(".ico"),c=document.createElement("canvas");c.setAttribute("aria-hidden","true");ico.appendChild(c);
     items.push({name:name,c:c,ctx:c.getContext("2d"),k:null,up:null,vis:false,t0:Math.random()*3,dirty:true});});
   sz();
   function build(it){it.k=kit();it.k.cam.aspect=W/H;it.k.cam.updateProjectionMatrix();it.up=B[it.name](it.k);}

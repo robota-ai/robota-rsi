@@ -117,7 +117,7 @@ function box(parent,w,h,d,c,at,yaw){var m=new T.Mesh(new T.BoxGeometry(w,h,d),Ar
 
   var SC={
     carry:{name:"carry",call:'carry("dark block", onto="grey block")',res:"ok · on the grey block",
-      stages:[["locate","masks + depth → 3-D body"],["check","dry run: the path is reachable"],["grasp","closed; the test lift holds"],["place","set down on the support"],["verify","measured: on target"]],
+      stages:[["locate","masks + depth → 3-D body"],["check","dry run: the path is reachable"],["grasp","object held after test lift"],["place","set down on the support"],["verify","measured: on target"]],
       steps:[{d:1.2,call:1},
         {d:1.2,stage:0,ov:[{t:"loc",o:"A"},{t:"loc",o:"B",dl:.35}]},
         {d:1.4,stage:1,ov:[{t:"path",pts:[HOME.L,P(-.2,.2,0),P(-.2,.025,0),P(-.2,.22,0),P(.02,.22,.05),P(.02,.065,.05)],ghost:{L:P(.02,.065,.05,0,.05)}}]},
@@ -135,18 +135,18 @@ function box(parent,w,h,d,c,at,yaw){var m=new T.Mesh(new T.BoxGeometry(w,h,d),Ar
         {d:.4,R:P(.22,.028,.08,0,.012)},{d:.4,R:P(.22,.18,.08,0,.012)},
         {d:1.0,stage:3,R:HOME.R,ov:[{t:"cnt"},{t:"ok",o:"btn",lb:"✓ 2 presses"}]},{d:1.8,res:1}]},
     stand:{name:"stand_up",call:'stand_up("tile")',res:"ok · upright in the slot",
-      stages:[["locate","tile and slot found"],["check","hand-over reachable for both arms"],["grasp","left hand holds the tile"],["hand-over","turned upright; right grip confirmed"],["place","set into the slot"],["verify","standing upright"]],
+      stages:[["locate","tile and destination found"],["check","handoff reachable for both arms"],["grasp","left hand holds the tile"],["orientation","pause for the controller decision"],["handoff","receiver grip confirmed"],["place","set into the destination"],["verify","standing upright"]],
       steps:[{d:1.0,call:1},
         {d:1.1,stage:0,ov:[{t:"loc",o:"T"},{t:"loc",o:"S",dl:.35}]},
         {d:1.5,stage:1,ov:[{t:"path",pts:[HOME.L,P(-.18,.011,.04),P(0,.24,-.02)]},{t:"path",pts:[HOME.R,P(.1,.32,0),P(0,.255,-.02),P(.18,.0475,.06)],ghost:{L:P(0,.24,-.02,HALF,.09),R:P(0,.255,-.02,Q,.022)}}]},
         {d:.6,stage:2,L:P(-.18,.19,.04,0,.11),ov:[]},{d:.5,L:P(-.18,.011,.04,0,.11)},
         {d:.3,L:P(-.18,.011,.04,0,.09),end:function(){attach("T","L");}},{d:.5,L:P(-.18,.2,.04,0,.09)},
-        {d:.9,stage:3,L:P(0,.24,-.02,HALF,.09)},{d:.7,R:P(.1,.32,0,Q,.06)},{d:.5,R:P(0,.255,-.02,Q,.06)},
+        {d:.9,stage:3,L:P(0,.24,-.02,HALF,.09)},{d:1.2,ov:[{t:"ok",o:"T",lb:"wrist view → keep / flip"}]},{d:.7,stage:4,R:P(.1,.32,0,Q,.06),ov:[]},{d:.5,R:P(0,.255,-.02,Q,.06)},
         {d:.3,R:P(0,.255,-.02,Q,.022),end:function(){attach("T","R");}},
         {d:.35,L:P(0,.24,-.02,HALF,.12)},{d:.5,L:P(-.12,.24,-.08,HALF,.12)},
-        {d:.85,stage:4,L:HOME.L,R:P(.18,.2,.06,Q,.022)},{d:.6,R:P(.18,.0475,.06,Q,.022)},
+        {d:.85,stage:5,L:HOME.L,R:P(.18,.2,.06,Q,.022)},{d:.6,R:P(.18,.0475,.06,Q,.022)},
         {d:.3,R:P(.18,.0475,.06,Q,.06),at:function(){detach("T");}},{d:.45,R:P(.24,.2,.02,Q,.06)},
-        {d:1.0,stage:5,R:HOME.R,ov:[{t:"ok",o:"T",lb:"✓ upright"}]},{d:1.8,res:1}]}
+        {d:1.0,stage:6,R:HOME.R,ov:[{t:"ok",o:"T",lb:"✓ upright"}]},{d:1.8,res:1}]}
   };
   var ORDER=["carry","press","stand"],SEG={},GT=0;
   ORDER.forEach(function(k){var d=0;SC[k].steps.forEach(function(s){d+=s.d;});SEG[k]={start:GT,dur:d};GT+=d;});
@@ -261,18 +261,15 @@ function box(parent,w,h,d,c,at,yaw){var m=new T.Mesh(new T.BoxGeometry(w,h,d),Ar
 (function(){
   var cv=document.getElementById("succgrid"),tip=document.getElementById("gc-tip"),ovl=document.getElementById("gc-ov");if(!cv)return;
   var R;try{R=makeRenderer(cv,false);}catch(e){return;}
-  var ROWS=[["Align blocks",0,6,8,8],["Classify objects by language",0,0,4,8],["Pick from conveyor by image",0,1,2,0],["Solve equation",0,5,7,10],["Stack blocks by language",0,2,7,10],["Store tools in toolbox",0,0,0,0],
-    ["Arrange largest number",1,0,7,10],["Hang mugs",1,0,0,0],["Make toast",1,0,0,0],["Pack objects into box",1,0,0,0],["Sort nesting dolls by size",1,1,5,3],["Stack blocks",1,3,9,10],["Stack bowls",1,2,4,9],
-    ["Arrange largest number (random)",2,0,7,6],["Hang mugs (random)",2,0,0,0],["Make toast (random)",2,0,0,0],["Pack objects into box (random)",2,0,0,0],["Sort nesting dolls (random)",2,0,2,1],["Stack blocks (random)",2,0,9,10],["Stack bowls (random)",2,4,8,8],
-    ["Build tower",3,0,2,0],["Fasten screws",3,0,1,1],["Insert tubes",3,0,1,1],["Play xylophone",3,0,1,6],["Pour balls into vase",3,0,6,7],
-    ["Classify objects",4,0,6,6],["Make kong",4,0,0,10],["Organize table",4,0,3,1],["Play stacking toy",4,0,0,0],["Play tic tac toe",4,0,3,10],
-    ["Imitate sorting sequence",5,0,9,8],["Match and pick from conveyor",5,0,9,8],["Press by number",5,0,5,7],["Swap blocks",5,7,6,10]];
-  var GN=["Open","Generalization","Random","Precision","Long-horizon","Memory"],SYS=["Opus 5.5 without a harness","Opus 5.5 + Harness Pre-training","Opus 5.5 + Robota-Harness"],TOT=[0,0,0];
-  ROWS.forEach(function(r){TOT[0]+=r[2];TOT[1]+=r[3];TOT[2]+=r[4];});
+  // Aggregate counts only. Cube positions do not encode task or layout outcomes.
+  var TOTALS=[31,131,168], ROWS=Array.from({length:34},function(_,i){
+    return ["",0].concat(TOTALS.map(function(n){return Math.max(0,Math.min(10,n-i*10));}));
+  });
+  var GN=[""],SYS=["Opus 5.5 without harness","Opus 5.5 + Harness Pre-training","Opus 5.5 + Robota-Harness"],TOT=TOTALS.slice();
   var scene=new T.Scene(),cam=new T.PerspectiveCamera(26,2,.1,300);addLights(scene,false,20);
   var dark=isDark(),COL={off:dark?0x2E2E2E:0xFFFFFF,offE:dark?0x5A5A5A:0xB3B3B3,on:GREEN,onE:0x3B6000};
   var geo=new T.BoxGeometry(.74,.74,.74),eg=new T.EdgesGeometry(geo),cubes=[],rowZ=[],z=0,gStart=[];
-  ROWS.forEach(function(r,i){if(i>0&&r[1]!==ROWS[i-1][1])z-=.8;if(i===0||r[1]!==ROWS[i-1][1])gStart.push({g:r[1],z:z});rowZ.push(z);
+  ROWS.forEach(function(r,i){if(i>0&&r[1]!==ROWS[i-1][1])z-=.8;rowZ.push(z);
     for(var c=0;c<10;c++){var g=new T.Group(),fm=mat(COL.off,{roughness:.6}),lm=new T.LineBasicMaterial({color:COL.offE}),m=new T.Mesh(geo,fm),e=new T.LineSegments(eg,lm);
       g.add(m);g.add(e);g.position.set(c,0,z);m.userData={r:i,c:c};scene.add(g);cubes.push({g:g,m:m,fm:fm,lm:lm,r:i,c:c,on:false,anim:null});}
     z-=1;});
@@ -297,7 +294,7 @@ function box(parent,w,h,d,c,at,yaw){var m=new T.Mesh(new T.BoxGeometry(w,h,d),Ar
     scene.updateMatrixWorld(true);
     gStart.forEach(function(gs,i){var p=proj(new T.Vector3(-.9,0,gs.z-.2),cam,W,H);labs[i].style.transform="translate("+p[0].toFixed(1)+"px,"+p[1].toFixed(1)+"px) translate(-100%,-50%)";});
     if(hoverOn){ray.setFromCamera(mv,cam);var hit=ray.intersectObjects(meshes,false)[0];
-      if(hit){var rr=ROWS[hit.object.userData.r];tip.innerHTML=rr[0]+" · <b>"+rr[2+cur]+"/10</b><br><span style=\"opacity:.7\">no harness "+rr[2]+" · pre-training "+rr[3]+" · Robota-Harness "+rr[4]+"</span>";
+      if(hit){var rr=ROWS[hit.object.userData.r];tip.innerHTML="<b>"+TOT[cur]+" / 340 successful episodes</b><br><span style=\"opacity:.7\">"+SYS[cur]+"</span>";
         tip.style.opacity=1;tip.style.transform="translate("+Math.min(hx+14,W-250).toFixed(0)+"px,"+(hy+14).toFixed(0)+"px)";}else tip.style.opacity=0;}
     R.render(scene,cam);
   }
@@ -386,18 +383,10 @@ function plateMesh(parent,w,h,d,fill,edge){var g=new T.Group(),m=new T.Mesh(new 
 (function(){
   var cL=document.getElementById("cmpL"),cR=document.getElementById("cmpR");if(!cL||!cR)return;
   var MODES={
-    direct:{capL:"Opus 5.5",subL:"driving the arm directly",subR:"Opus 5.5, checked sub-goals",nL:43,thinkL:.12,
-      rows:[["decisions",42.71,14.61,2],["minutes",12.65,5.19,2],["output tokens",31310,4055,0]],dur:[12.65,5.19],
-      say:"<b>Direct control: 42.71 decisions per success.</b> Robota-Harness: 14.61, in 5.19 instead of 12.65 minutes.",
-      note:"Opus 5.5, 28 layouts both solve."},
-    pre:{capL:"Harness Pre-training",subL:"the model writes a program each turn",subR:"Opus 5.5, one short call each turn",nL:6,thinkL:.62,
+    pre:{capL:"Harness Pre-training",subL:"programs over shared tools",subR:"Robota-Harness native skill calls",nL:6,thinkL:.62,
       rows:[["output tokens",18046,5846,0],["minutes",10.12,6.81,2],["decisions",6.35,17.99,2]],dur:[10.12,6.81],
-      say:"<b>A program every turn: 18,046 output tokens.</b> Robota-Harness: 5,846, in 6.81 instead of 10.12 minutes.",
-      note:"Opus 5.5, 101 layouts both solve."},
-    pear:{capL:"PEAR, transferred harness",subL:"Opus-pretrained strategy and routines",subR:"PEAR, compact checked sub-goals",nL:10,thinkL:.4,
-      rows:[["total tokens (M)",1.440,.476,3],["control steps",422.1,293.0,1],["decisions",10.03,15.19,2]],dur:[422.1,293.0],
-      say:"<b>PEAR: 66.9% fewer tokens</b> (1.44M → 0.48M) and 30.6% fewer control steps.",
-      note:"PEAR, 32 layouts both learned harnesses solve; run length follows control steps."}
+      say:"<b>Shorter outputs, lower execution cost.</b> Consolidation reduces mean output from 18,046 to 5,846 tokens and completion time from 10.12 to 6.81 minutes.",
+      note:"Schematic motion with per-episode means over 101 layouts solved by both Opus 5.5 harnesses."}
   };
   var BASE=new T.Vector3(-.36,0,-.16),A0=P(-.24,.3,-.02),PATH=[A0,P(-.12,.2,.08),P(-.12,.025,.08),P(-.12,.2,.08),P(.14,.2,.08),P(.14,.065,.08),P(.14,.2,.08),A0];
   var GRIP=[{s:2,w:.05,attach:true},{s:5,w:.09,attach:false}];
@@ -416,14 +405,14 @@ function plateMesh(parent,w,h,d,fill,edge){var g=new T.Group(),m=new T.Mesh(new 
     s.hist=[];s.size=function(){sizeTo(R,s.cam,cv,4/3);};s.size();return s;}
   var SL=side(cL,document.getElementById("hudL"),document.getElementById("stL"),false),SR=side(cR,document.getElementById("hudR"),document.getElementById("stR"),true);
   if(!SL||!SR)return;
-  var mode="direct",time=0,playing=true,TOTL=14.0;
+  var mode="pre",time=0,playing=true,TOTL=14.0;
   function resetSide(s){s.objG.attach(s.A);s.A.position.set(-.12,.025,.08);s.A.rotation.set(0,yawTo(BASE,-.12,.08),0);s.held=false;s.hist=[];}
   function plan(s,nDec,think,dur){s.n=nDec;s.think=think;s.dur=dur;}
   function setMode(m){mode=m;var M=MODES[m];time=0;
     document.getElementById("capL").textContent=M.capL;document.getElementById("subL").textContent=M.subL;document.getElementById("subR").textContent=M.subR;
     document.getElementById("cmp-say").innerHTML=M.say;document.getElementById("cmp-note").textContent=M.note;
     [SL,SR].forEach(function(s,i){s.hud.innerHTML=M.rows.map(function(r){return '<div><b>0</b>'+r[0]+'</div>';}).join("");resetSide(s);});
-    var ratio=M.dur[1]/M.dur[0];plan(SL,M.nL,M.thinkL,TOTL);plan(SR,3,.25,TOTL*ratio);
+    var ratio=M.dur[1]/M.dur[0];plan(SL,M.nL,M.thinkL,TOTL);plan(SR,18,.25,TOTL*ratio);
     document.querySelectorAll('[id^="cmp-"][data-k]').forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-k")===m?"true":"false");});}
   document.querySelectorAll('[id^="cmp-"][data-k]').forEach(function(b){b.addEventListener("click",function(){setMode(b.getAttribute("data-k"));});});
   var pb=document.getElementById("cmp-play");if(pb)pb.addEventListener("click",function(){playing=!playing;pb.textContent=playing?"❚❚":"▶";pb.setAttribute("aria-label",playing?"Pause the comparison":"Play the comparison");});
@@ -441,7 +430,7 @@ function plateMesh(parent,w,h,d,fill,edge){var g=new T.Group(),m=new T.Mesh(new 
     s.st.className="cmp-st"+(pr.done?" done":(pr.think?" think":""));
     s.st.textContent=pr.done?"✓ done":(pr.think?"model thinking…":"acting");}
   function render(s,t){var a=(REDUCE?0:Math.sin(time*.12)*.12),Rr=1.5;s.cam.position.set(.02+Rr*Math.sin(.35+a),.95,Rr*Math.cos(.35+a));s.cam.lookAt(-.02,.14,-.02);s.R.render(s.scene,s.cam);}
-  setMode("direct");
+  setMode("pre");
   function step(dt){if(playing)time+=dt;var hold=TOTL+3.0;if(time>hold){setMode(mode);}
     apply(SL,Math.min(time,SL.dur),0);apply(SR,Math.min(time,SR.dur),1);render(SL);render(SR);}
   if(REDUCE){time=TOTL;step(0);}else step(0);
