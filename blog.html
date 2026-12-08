@@ -545,7 +545,7 @@ figcaption{font-size:13px;line-height:1.55;margin-top:10px}
   <article>
     <section class="sec tldr rv" id="tldr">
       <h2>TL;DR</h2>
-      <p>Robota-RSI evolves <b>one unified harness</b> through execution feedback while model weights stay fixed: every RoboDojo task runs the same strategy, tools and settings, with nothing per task. <b>Pre-training</b> learns instructions and code across RoboDojo tasks. <b>Consolidation</b> packages recurring procedures into checked skills, producing <b>Robota-Harness</b>. <b>Post-training</b> adapts a separate copy to each new task.</p>
+      <p>Robota-RSI learns <b>one unified harness</b> for robot-use agents from execution feedback, keeping the model's weights fixed. It is <b>fully unified</b>: every RoboDojo source task runs the same strategy, tools and settings, with no task names and no per-task prompts, programs, constants or notes; the controller sees only the task text, RGB images, depth estimated from them and the robot's state. <b>Pre-training</b> learns instructions and code across RoboDojo tasks. <b>Consolidation</b> packages recurring procedures into checked skills, producing <b>Robota-Harness</b>, which transfers unchanged to other backbones and, through a platform adapter, to LIBERO. <b>Post-training</b> adapts a separate copy to each new task.</p>
       <p>With Opus 5.5, this raises RoboDojo success from <b>9.1% to 49.4%</b>. On layouts solved before and after consolidation, runs become <b>1.49× faster</b> at <b>45.5% lower estimated model cost</b>. The learned harness also transfers across backbones and improves final RoboWild performance after task-specific post-training.</p>
     </section>
     <figure class="rv"><div class="fig">
