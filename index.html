@@ -1128,7 +1128,7 @@ footer .cite{max-width:900px;margin-inline:auto}
 <main id="content">
 <section class="tldr" id="tldr">
   <div class="wrap">
-    <div class="tl-head rv"><span class="tl-k">TL;DR</span><p><b>One fully unified, efficient harness.</b> Robota-RSI trains a robot harness the way models are trained, with the model's weights fixed. <b>Pre-training</b> learns one shared strategy and tool library across RoboDojo tasks; <b>consolidation</b> packages it into native skills, a compact interface and stronger perception, which makes it <b>efficient</b>: on layouts solved before and after consolidation, an episode runs <b>1.49× faster</b> at <b>45.5% lower</b> model cost. The result is <b>Robota-Harness</b>: one harness for all 34 RoboDojo configurations, with no task names and no per-task prompts, programs, constants or notes, that transfers unchanged to other model backbones. <b>Post-training</b> starts a separate copy from Robota-Harness for each new task.</p></div>
+    <div class="tl-head rv"><span class="tl-k">TL;DR</span><p><b>One fully unified, efficient harness.</b> Robota-RSI evolves the harness around a fixed model: execution feedback improves one shared strategy and tool library. Pre-training and consolidation produce <b>Robota-Harness</b>, used unchanged on every RoboDojo configuration with nothing per task, and across backbones; consolidation makes it <b>1.49× faster</b> at <b>45.5% lower</b> model cost. New tasks post-train their own copy.</p></div>
     <div class="uni tl-uni rv">
       <div class="uni-fig"><svg id="unisvg" viewBox="0 0 640 420" role="img" aria-label="RoboDojo task configurations in six groups, every one connected to the same single harness"></svg></div>
       <div class="uni-big uvis">
