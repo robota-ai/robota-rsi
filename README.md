@@ -5,7 +5,7 @@ Project website for *Robota-RSI: Toward Unified Harness Pre-Training, Consolidat
 The website follows the report dated December 8, 2026. Its methods, results and terminology are aligned with that report.
 
 - `index.html`: project overview and reported results
-- `blog.html`: research narrative
+- `blog.html` and `blog-detail.css`: detailed research narrative, method diagrams and recorded examples
 - `tools.html`: tool families and composition patterns
 - `home.css` and `home.js`: responsive homepage layout and interactions
 - `media.js`: deferred video loading and playback controls

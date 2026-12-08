@@ -469,6 +469,7 @@ figcaption{font-size:13px;line-height:1.55;margin-top:10px}
 <meta name="twitter:description" content="How shared pre-training, consolidation and task-specific post-training turn tools into reusable robot skills.">
 <meta name="twitter:image" content="https://robota-ai.github.io/robota-rsi/assets/social-blog.png">
 <meta name="twitter:image:alt" content="Robota-RSI shared harness lifecycle and robot demonstration">
+<link rel="stylesheet" href="blog-detail.css">
 </head>
 <body>
 <header class="top">
@@ -476,10 +477,10 @@ figcaption{font-size:13px;line-height:1.55;margin-top:10px}
   <div class="shell brand"><a href="index.html">Robota-RSI</a><span class="r">Research blog</span></div>
   <div class="hero">
     <a class="back" href="index.html">← Project page</a>
-    <a class="back" href="assets/robota-rsi-report.pdf">Read the report ↗</a>
+    <a class="back" href="assets/robota-rsi-report.pdf">Tech Report ↗</a>
     <div class="tag">Harness learning</div>
     <h1>Robota-RSI: Evolving a Shared Harness for Robot-Use Agents</h1>
-    <p class="sub">Robota-RSI evolves instructions and executable tools while model weights stay fixed. The resulting Robota-Harness supports shared deployment and initializes task-specific adaptation.</p>
+    <p class="sub">How execution feedback becomes shared instructions, checked skills and a starting point for new robot tasks.</p>
     <div class="meta"><span><b>Team</b>NVIDIA</span><span><b>Date</b>December 8, 2026</span></div>
   </div>
 </header>
@@ -489,13 +490,17 @@ figcaption{font-size:13px;line-height:1.55;margin-top:10px}
     <a href="#tldr">Overview</a>
     <a href="#intro">1. Why a shared harness?</a>
     <a href="#pre">2. Harness Pre-training</a>
+    <a class="s2" href="#p-loop">The shared update loop</a>
     <a href="#con">3. Harness Consolidation</a>
     <a class="s2" href="#c-pack">Composition patterns</a>
     <a class="s2" href="#c-res">Performance and cost</a>
+    <a class="s2" href="#c-examples">Skills in action</a>
     <a href="#arch-sec">4. Robota-Harness architecture</a>
     <a href="#post">5. Harness Post-training</a>
+    <a class="s2" href="#p-inherit">Following an inherited skill</a>
     <a class="s2" href="#p-real">Robot deployment</a>
     <a href="#models">6. Transfer across backbones</a>
+    <a class="s2" href="#transfer-routes">What transfers unchanged</a>
     <a class="s2" href="#libero">Transfer to LIBERO</a>
     <a href="#related">7. Relation to prior work</a>
     <a href="#end">8. Conclusion</a>
@@ -505,13 +510,17 @@ figcaption{font-size:13px;line-height:1.55;margin-top:10px}
     <a href="#tldr">Overview</a>
     <a href="#intro">1. Why a shared harness?</a>
     <a href="#pre">2. Harness Pre-training</a>
+    <a class="s2" href="#p-loop">The shared update loop</a>
     <a href="#con">3. Harness Consolidation</a>
     <a class="s2" href="#c-pack">Composition patterns</a>
     <a class="s2" href="#c-res">Performance and cost</a>
+    <a class="s2" href="#c-examples">Skills in action</a>
     <a href="#arch-sec">4. Robota-Harness architecture</a>
     <a href="#post">5. Harness Post-training</a>
+    <a class="s2" href="#p-inherit">Following an inherited skill</a>
     <a class="s2" href="#p-real">Robot deployment</a>
     <a href="#models">6. Transfer across backbones</a>
+    <a class="s2" href="#transfer-routes">What transfers unchanged</a>
     <a class="s2" href="#libero">Transfer to LIBERO</a>
     <a href="#related">7. Relation to prior work</a>
     <a href="#end">8. Conclusion</a>
@@ -526,16 +535,11 @@ figcaption{font-size:13px;line-height:1.55;margin-top:10px}
     </section>
     <figure class="rv"><div class="fig">
 <div class="ov" id="ov">
-          <div class="ovb"><span class="k">Stage 1 · Pre-training</span><span class="t">Learn across source tasks</span><span class="an">≈ learning shared weights</span><div class="chips"><span class="chip">stack</span><span class="chip">align</span><span class="chip">press</span><span class="chip">shared library</span></div></div>
+          <div class="ovb"><span class="k">Stage 1 · Pre-training</span><span class="t">Learn across source tasks</span><span class="an">One strategy and executable library</span><div class="chips"><span class="chip">stack</span><span class="chip">align</span><span class="chip">press</span><span class="chip">shared library</span></div></div>
           <div class="link" aria-hidden="true"><i></i></div>
-          <div class="ovb"><span class="k">Stage 2 · Consolidation</span><span class="t">Package routines into native tools</span><span class="an">≈ making inference efficient</span><div class="chips"><span class="chip">perceive</span><span class="chip">act</span><span class="chip">verify</span></div></div>
+          <div class="ovb"><span class="k">Stage 2 · Consolidation</span><span class="t">Package routines into native tools</span><span class="an">Robota-Harness, ready for reuse</span><div class="chips"><span class="chip">perceive</span><span class="chip">act</span><span class="chip">verify</span></div></div>
           <div class="link" aria-hidden="true"><i></i></div>
-          <div class="ovb"><span class="k">Stage 3 · Post-training</span><span class="t">Adapt one copy per task</span><span class="an">≈ task-specific fine-tuning</span><div class="chips"><span class="chip">RoboWild ×10</span><span class="chip">robot deployment</span></div></div>
-        </div>
-        <div class="ovstats">
-          <div class="ovs"><div class="k">RoboDojo success, Opus 5.5</div><div class="v"><span>9.1% →</span> <b class="cnt">49.4%</b></div></div>
-          <div class="ovs"><div class="k">RoboWild progress, 30 updates</div><div class="v"><span>0.293 →</span> <b class="cnt">0.488</b></div></div>
-          <div class="ovs"><div class="k">GPT-6.2 Astra, direct transfer</div><div class="v"><span>40.0% →</span> <b class="cnt">65.3%</b></div></div>
+          <div class="ovb"><span class="k">Stage 3 · Post-training</span><span class="t">Adapt one copy per task</span><span class="an">An independent strategy for each task</span><div class="chips"><span class="chip">RoboWild ×10</span><span class="chip">robot deployment</span></div></div>
         </div>
       </div>
 
@@ -544,18 +548,23 @@ figcaption{font-size:13px;line-height:1.55;margin-top:10px}
     <section class="sec" id="intro">
       <h2>1. Why a shared harness?</h2>
       <p>Robot-use agents connect model decisions to physical actions through a harness of instructions, perception tools, manipulation routines and recovery logic. Tasks repeatedly demand the same capabilities: localizing an object, checking reachability, verifying placement and recovering from contact.</p>
-      <p>Robota-RSI accumulates this experience in one persistent harness. A coding agent uses execution feedback to revise its instructions and code while model weights remain fixed. Every source task uses the same strategy and library, with task instructions, observations and episode state as runtime inputs.</p>
-      <p>This shared artifact has two uses. It can be deployed across source tasks and transferred to another controller. It also provides the starting point for a separate strategy adapted to each downstream task.</p>
+      <p>Robota-RSI accumulates this experience in one persistent harness. A coding agent uses execution feedback to revise its instructions and code while model weights remain fixed. Every source task uses the same strategy and library. The strategy guides subgoal selection and tool use. The library stores executable perception, manipulation and recovery routines. Task instructions, observations and episode state supply the context for each run.</p>
+      <p>Episode memory resets between runs, while learned instructions and code persist. This shared artifact can be deployed across source tasks, transferred to another controller and used to initialize a separate strategy for a new task.</p>
     </section>
     <section class="sec" id="pre">
       <h2>2. Harness Pre-training</h2>
-      <p>Pre-training starts from the without-harness baseline with Opus 5.5 and revises one strategy and executable library across 27 RoboDojo tasks. The reviser compares shared-harness strategies, traces and scores with stronger references from earlier task-specific RSI runs on matched layouts. Score gaps identify reusable lessons.</p>
-      <div class="rules rv">
-        <div class="rule"><b>Compare executions</b><span>Use matched-layout traces and scores to identify differences in tool use and recovery.</span></div>
-        <div class="rule"><b>Revise shared assets</b><span>Update the strategy, routines and calling guidance used across source tasks.</span></div>
-        <div class="rule"><b>Check changed behaviors</b><span>Preserve tool references, reject task-specific names and run targeted tests.</span></div>
-        <div class="rule"><b>Evaluate across tasks</b><span>Source-suite development scores and regressions guide selection of the shared harness.</span></div>
-      </div>
+      <p>Pre-training starts from the without-harness baseline with Opus 5.5. The reviser compares the current shared harness with stronger strategies from earlier task-specific RSI runs on matched layouts. It reads their instructions, execution traces and scores to identify useful differences, then incorporates reusable changes into one strategy and executable library.</p>
+      <p>The earlier runs supply reference behavior. The artifact carried into the next iteration is a shared candidate, evaluated across the source suite. Targeted tests check revised behaviors, and development scores and regressions guide selection.</p>
+      <h3 id="p-loop">The shared update loop</h3>
+      <figure class="rv"><div class="fig pretraining-flow">
+        <div class="evidence-pair"><div><span>Current shared harness</span><p>Strategy, execution traces and scores</p></div><div><span>Stronger task-specific references</span><p>Matched-layout strategies, traces and scores</p></div></div>
+        <div class="flow-down" aria-hidden="true">↓</div>
+        <ol class="shared-steps"><li><b>Compare executions</b><span>Identify reusable lessons from score gaps and tool behavior.</span></li><li><b>Revise shared assets</b><span>Update strategy, routines and guidance for calling them.</span></li><li><b>Test changed behavior</b><span>Check tool references and exercise the modified operations.</span></li><li><b>Evaluate across tasks</b><span>Use suite-level development results to select the next candidate.</span></li></ol>
+        <div class="flow-down" aria-hidden="true">↓</div>
+        <div class="shared-output"><b>Selected shared harness</b><span>One strategy + one executable library</span></div>
+        <div class="source-branches"><span>Sorting</span><span>Alignment</span><span>Button pressing</span><span>Other source tasks</span></div>
+        <div class="loop-return">↺ Repeat from the selected shared harness</div>
+      </div><figcaption><b>Shared pre-training.</b> Reference executions inform one candidate. The selected strategy and library serve all source tasks and persist into the next RSI step.</figcaption></figure>
       <p>The evaluation retains 27 tasks after reviewing their physical properties. Seven randomized variants bring the panel to <b>34 configurations</b>. Each setting uses ten episodes per configuration, totaling <b>340 episodes</b>.</p>
       <figure class="rv"><div class="fig"><div class="bars">
         <div class="bar"><span>Without harness</span><span class="tr"><i data-w="18.4"></i></span><span class="v">9.1% · 31/340</span></div>
@@ -565,35 +574,42 @@ figcaption{font-size:13px;line-height:1.55;margin-top:10px}
     </section>
     <section class="sec" id="con">
       <h2>3. Harness Consolidation</h2>
-      <p>With the pretrained harness, the controller writes programs that chain primitive tools and check their outcomes. Consolidation turns recurring subgoals into reusable skills. Each skill executes a sequence of primitives, checks intermediate results and applies bounded recovery. If recovery fails, it returns the failed stage and reason.</p>
-      <p>Robota-Harness exposes these skills as native tools with names, descriptions and JSON argument schemas. The controller selects subgoals and arguments. Measurements, intermediate motion and local checks run inside the tool.</p>
-      <p>Simulator microbenchmarks diagnose which skill stage fails. End-to-end rollouts evaluate task success and execution cost. The coding agent refines primitives, checks and recovery, retaining revisions that lower cost with maintained or improved success.</p>
+      <p>A recurring subgoal has a scene precondition, a sequence of actions and a result that can be checked. Carrying an object, for example, ends with verifying its placement at the destination. Consolidation packages this structure into a skill with checks at each stage and bounded recovery when a check fails.</p>
+      <p>The controller supplies the object, destination and other arguments through a native tool call. The skill measures scene-dependent quantities and handles intermediate motion locally. It returns the result or the failed stage and reason. The model can then choose its next subgoal without rewriting the execution routine.</p>
+      <figure class="rv"><div class="fig skill-contract">
+        <div class="contract-call"><span>Controller</span><b>Choose the subgoal and arguments</b><code>carry(object, target)</code></div>
+        <div class="flow-down" aria-hidden="true">↓</div>
+        <div class="contract-skill"><span>Native skill</span><div><b>Measure</b><i aria-hidden="true">→</i><b>Act</b><i aria-hidden="true">→</i><b>Check</b></div><p>Apply bounded recovery when a check fails.</p></div>
+        <div class="flow-down" aria-hidden="true">↓</div>
+        <div class="contract-result"><b>Return to the controller</b><span>Status, key measurements, failed stage and reason</span></div>
+      </div><figcaption><b>A native skill call.</b> The model chooses what to do. The skill executes the procedure, checks its outcome and returns feedback for the next decision.</figcaption></figure>
+      <p>Simulator microbenchmarks test skills from varied starting states and locate failing stages. Full task rollouts measure success and execution cost. The coding agent revises the relevant primitive, check or recovery, retaining changes that lower cost while maintaining or improving success.</p>
       <h3 id="c-pack">Five tool families, four composition patterns</h3>
-      <p>Skills draw on <b>perception and geometry</b>, <b>planning</b>, <b>manipulation</b>, <b>verification</b> and <b>local recovery</b>. The same capability families support four recurring patterns:</p>
+      <p>Five tool families provide the building blocks: <b>perception and geometry</b>, <b>planning</b>, <b>manipulation</b>, <b>verification</b> and <b>local recovery</b>. Composition patterns describe how a skill arranges those capabilities. A skill can use several patterns, as <code>carry</code> does when it plans, places and corrects a missed placement.</p>
       <figure class="rv">
         <div class="fig anim" id="patterns">
           <div class="pat-tabs" role="tablist" aria-label="Composition patterns">
-            <button type="button" role="tab" aria-selected="true" data-p="0"><b>01</b>Sequential</button>
-            <button type="button" role="tab" aria-selected="false" tabindex="-1" data-p="1"><b>02</b>Feasibility first</button>
-            <button type="button" role="tab" aria-selected="false" tabindex="-1" data-p="2"><b>03</b>Feedback-driven retry</button>
-            <button type="button" role="tab" aria-selected="false" tabindex="-1" data-p="3"><b>04</b>Resumable hand-over</button>
+            <button type="button" role="tab" aria-selected="true" data-p="0" id="pattern-tab-0" aria-controls="pattern-panel-0"><b>01</b>Sequential composition</button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" data-p="1" id="pattern-tab-1" aria-controls="pattern-panel-1"><b>02</b>Feasibility-guided selection</button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" data-p="2" id="pattern-tab-2" aria-controls="pattern-panel-2"><b>03</b>Feedback-driven correction</button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" data-p="3" id="pattern-tab-3" aria-controls="pattern-panel-3"><b>04</b>Resumable coordination</button>
           </div>
-          <div class="pat" data-p="0" role="tabpanel"><div class="pat-sig">carry(object, target)</div>
-            <div class="flow"><span class="nd" style="--i:0">Locate</span><span class="ar" style="--i:0"></span><span class="nd" style="--i:1">Reach</span><span class="ar" style="--i:1"></span><span class="nd" style="--i:2">Pick</span><span class="ar" style="--i:2"></span><span class="nd" style="--i:3">Place</span><span class="ar" style="--i:3"></span><span class="nd" style="--i:4">Check</span><span class="ar" style="--i:4"></span><span class="nd okk" style="--i:5">ok</span></div></div>
-          <div class="pat" data-p="1" role="tabpanel" hidden><div class="pat-sig">carry(object, target) · which arm?</div>
+          <div class="pat" data-p="0" id="pattern-panel-0" aria-labelledby="pattern-tab-0" role="tabpanel"><div class="pat-sig">carry(object, target)</div>
+            <div class="flow"><span class="nd" style="--i:0">Locate</span><span class="ar" style="--i:0"></span><span class="nd" style="--i:1">Reach</span><span class="ar" style="--i:1"></span><span class="nd" style="--i:2">Pick</span><span class="ar" style="--i:2"></span><span class="nd" style="--i:3">Place</span><span class="ar" style="--i:3"></span><span class="nd" style="--i:4">Check</span><span class="ar" style="--i:4"></span><span class="nd okk" style="--i:5">ok</span></div><p class="pattern-explain"><code>carry</code> orders localization, planning, grasping, placement and verification. The controller requests a transport subgoal, and the skill executes the ordered stages.</p></div>
+          <div class="pat" data-p="1" id="pattern-panel-1" aria-labelledby="pattern-tab-1" role="tabpanel" hidden><div class="pat-sig">carry(object, target) · which arm?</div>
             <div class="flow rows"><div class="row"><span class="nd" style="--i:0">Left arm</span><span class="ar" style="--i:0"></span><span class="nd" style="--i:1">reaches object</span><span class="ar" style="--i:1"></span><span class="nd nok" style="--i:2">target out of reach</span></div>
-              <div class="row"><span class="nd" style="--i:3">Right arm</span><span class="ar" style="--i:3"></span><span class="nd" style="--i:4">reaches object</span><span class="ar" style="--i:4"></span><span class="nd" style="--i:5">reaches target</span><span class="ar" style="--i:5"></span><span class="nd okk" style="--i:6">move</span></div></div></div>
-          <div class="pat" data-p="2" role="tabpanel" hidden><div class="pat-sig">carry · measured placement controls the retry</div>
-            <div class="flow"><span class="nd" style="--i:0">Place</span><span class="ar" style="--i:0"></span><span class="nd" style="--i:1">Check</span><span class="ar" style="--i:1"></span><span class="nd wrn" style="--i:2">near miss</span><span class="ar" style="--i:2"></span><span class="nd" style="--i:3">Re-pick</span><span class="ar" style="--i:3"></span><span class="nd" style="--i:4">Place</span><span class="ar" style="--i:4"></span><span class="nd okk" style="--i:5">done</span></div></div>
-          <div class="pat" data-p="3" role="tabpanel" hidden><div class="pat-sig">stand_up · a held tile, two arms</div>
-            <div class="flow"><span class="nd" style="--i:0">Plan + turn</span><span class="ar" style="--i:0"></span><span class="nd" style="--i:1">Save state</span><span class="ar" style="--i:1"></span><span class="nd ask" style="--i:2">Model: keep / flip?</span><span class="ar" style="--i:2"></span><span class="nd" style="--i:3">Receiver grips</span><span class="ar" style="--i:3"></span><span class="nd" style="--i:4">Confirm</span><span class="ar" style="--i:4"></span><span class="nd okk" style="--i:5">Release giver</span></div></div>
+              <div class="row"><span class="nd" style="--i:3">Right arm</span><span class="ar" style="--i:3"></span><span class="nd" style="--i:4">reaches object</span><span class="ar" style="--i:4"></span><span class="nd" style="--i:5">reaches target</span><span class="ar" style="--i:5"></span><span class="nd okk" style="--i:6">move</span></div></div><p class="pattern-explain">The tool checks whether each arm can reach both the object and destination before moving. Inverse kinematics and collision-checked planning identify feasible choices. If neither arm qualifies, the call stops before motion.</p></div>
+          <div class="pat" data-p="2" id="pattern-panel-2" aria-labelledby="pattern-tab-2" role="tabpanel" hidden><div class="pat-sig">carry · measured placement controls the retry</div>
+            <div class="flow"><span class="nd" style="--i:0">Place</span><span class="ar" style="--i:0"></span><span class="nd" style="--i:1">Check</span><span class="ar" style="--i:1"></span><span class="nd wrn" style="--i:2">near miss</span><span class="ar" style="--i:2"></span><span class="nd" style="--i:3">Re-pick</span><span class="ar" style="--i:3"></span><span class="nd" style="--i:4">Place</span><span class="ar" style="--i:4"></span><span class="nd okk" style="--i:5">done</span></div><p class="pattern-explain">A placement check can trigger re-picking and placement. Execution feedback determines the correction, and a retry limit bounds the recovery. If the subgoal remains incomplete, the tool returns the failed stage and reason.</p></div>
+          <div class="pat" data-p="3" id="pattern-panel-3" aria-labelledby="pattern-tab-3" role="tabpanel" hidden><div class="pat-sig">stand_up · a held tile, two arms</div>
+            <div class="flow"><span class="nd" style="--i:0">Plan + turn</span><span class="ar" style="--i:0"></span><span class="nd" style="--i:1">Save state</span><span class="ar" style="--i:1"></span><span class="nd ask" style="--i:2">Model: keep / flip?</span><span class="ar" style="--i:2"></span><span class="nd" style="--i:3">Receiver grips</span><span class="ar" style="--i:3"></span><span class="nd" style="--i:4">Confirm</span><span class="ar" style="--i:4"></span><span class="nd okk" style="--i:5">Release giver</span></div><p class="pattern-explain"><code>stand_up</code> preserves execution state while the controller inspects a wrist view and decides the tile orientation. The skill then resumes the two-arm handoff. The orientation decision becomes one step inside the procedure.</p></div>
         </div>
-        <figcaption><b>Composition patterns.</b> Skills combine ordered execution, feasibility checks, bounded correction and resumable coordination.</figcaption>
+        <figcaption><b>Composition patterns.</b> Skills order actions, select feasible motions, correct outcomes and resume after controller decisions. A skill can combine several patterns.</figcaption>
       </figure>
 
       <h3 id="c-res">Performance and execution cost</h3>
       <p>Consolidation raises Opus 5.5 success from <b>38.5% to 49.4%</b> and task score from <b>0.485 to 0.549</b>. On the 101 layouts both learned harnesses solve, completion time falls from <b>10.12 to 6.81 minutes</b> and estimated model cost from <b>$1.266 to $0.690</b> per episode.</p>
-      <figure class="rv"><div class="fig tw"><table class="tbl">
+      <figure class="rv"><div class="fig tw"><table class="tbl compact-table">
         <thead><tr><th>101 jointly successful layouts</th><th class="r">Harness Pre-training</th><th class="r">Robota-Harness</th></tr></thead>
         <tbody>
           <tr><td>End-to-end time (min)</td><td class="r">10.12</td><td class="r us">6.81</td></tr>
@@ -604,8 +620,14 @@ figcaption{font-size:13px;line-height:1.55;margin-top:10px}
           <tr><td>Native control steps</td><td class="r">503.25</td><td class="r us">374.19</td></tr>
         </tbody>
       </table></div><figcaption><b>Opus 5.5 resources.</b> Per-episode means on layouts solved by both learned harnesses.</figcaption></figure>
-      <p>The controller makes more decisions, but each decision is much shorter. Output tokens fall even as total tokens rise. Native tools move recurring execution logic from generated programs into reusable code.</p>
-      <p><b>Make Kong</b> improves from 0/10 to 10/10 after single-arm table staging and regrasping are replaced by a checked two-arm handoff. <b>Play Tic Tac Toe</b> improves from 3/10 to 10/10. Together, these tasks account for 17 of the 37 additional successes. Build Tower falls from 2/10 to 0/10.</p>
+      <p>The controller moves from writing programs to invoking native tools. Output per decision falls from about 2,840 to 325 tokens. More compact decisions reduce output generation even as the number of decisions and total input grow. The local skill code handles intermediate motions, checks and recovery.</p>
+      <h3 id="c-examples">What changes in a task?</h3>
+      <div class="skill-examples">
+        <figure><video data-src="assets/kong_r5_L13.mp4" poster="assets/kong_r5_L13_poster.png" controls muted playsinline loop preload="none" data-auto aria-label="Opus 5.5 uses Robota-Harness for Make Kong on RoboDojo"></video><figcaption><span class="case-label">Make Kong · RoboDojo</span><b>0/10 → 10/10</b><p>A checked two-arm handoff replaces single-arm table staging and regrasping. The skill coordinates the transfer while the model supplies the orientation decision.</p></figcaption></figure>
+        <figure><video data-src="assets/ttt_L12.mp4" poster="assets/ttt_L12_poster.png" controls muted playsinline loop preload="none" data-auto aria-label="Opus 5.5 uses shared manipulation tools to play Tic Tac Toe on RoboDojo"></video><figcaption><span class="case-label">Play Tic Tac Toe · RoboDojo</span><b>3/10 → 10/10</b><p>Shared tools localize, pick and place the board pieces. The controller uses these operations to execute its moves.</p></figcaption></figure>
+      </div>
+      <p>These Opus 5.5 tasks account for 17 of the 37 additional successes after consolidation. Across the full panel, 67 previous failures become successes and 30 previous successes become failures. Long-Horizon success rises from 24.0% to 54.0%, while Generalization (random) changes from 37.1% to 35.7%.</p>
+      <p class="detail-link"><a href="tools.html">Explore the tool families and composition patterns ↗</a></p>
     </section>
     <section class="sec" id="arch-sec">
       <h2>4. Robota-Harness architecture</h2>
@@ -654,7 +676,7 @@ figcaption{font-size:13px;line-height:1.55;margin-top:10px}
           </div>
           <div class="legend"><span><i></i>Request / operation</span><span><i class="h"></i>Active in this step</span></div>
         </div>
-        <figcaption><b>Architecture.</b> System architecture of Robota-Harness. A model call enters at the interface, a native tool orchestrates perception and motion, and an adapter turns shared operations into one simulator's native control. A compact tool result returns to the controller.</figcaption>
+        <figcaption><b>Architecture.</b> A native call passes through shared perception and motion services to the platform adapter. The controller receives a compact tool result for its next decision.</figcaption>
       </figure>
 
 
@@ -664,15 +686,19 @@ figcaption{font-size:13px;line-height:1.55;margin-top:10px}
     <section class="sec" id="post">
       <h2>5. Harness Post-training</h2>
       <p>Each target task receives an independent copy of Robota-Harness. On ten RoboWild tasks, post-training updates the strategy while keeping inherited tools fixed. We compare three initializations under the same <b>30-update budget</b>: from scratch, the pretrained harness and Robota-Harness.</p>
+      <p>The target-task reviser changes how the strategy selects, sequences and checks inherited operations. The source harness remains available as the common starting point, while each downstream task accumulates its own strategy changes.</p>
       <p>Each task's best development strategy is selected for four independent executions in the same authored scene. This gives 40 final test episodes per initialization.</p>
       <figure class="rv"><div class="fig"><div id="wildchart"></div><div class="legend"><span style="color:var(--muted)">● From scratch</span><span style="color:var(--pre)">● Harness Pre-training</span><span style="color:var(--g-text)">● Robota-Harness</span></div></div><figcaption><b>RoboWild development.</b> Mean best development progress across ten tasks over 30 RSI steps.</figcaption></figure>
-      <figure class="rv"><div class="fig tw"><table class="tbl">
+      <figure class="rv"><div class="fig tw"><table class="tbl compact-table">
         <thead><tr><th>Initialization</th><th class="r">Final mean progress</th><th class="r">Final success</th></tr></thead>
         <tbody><tr><td>From scratch</td><td class="r">0.293</td><td class="r">1/40 (2.5%)</td></tr>
         <tr><td>Harness Pre-training</td><td class="r">0.392</td><td class="r">2/40 (5.0%)</td></tr>
         <tr><td><b>Robota-Harness</b></td><td class="r us">0.488</td><td class="r us">6/40 (15.0%)</td></tr></tbody>
       </table></div><figcaption><b>Final RoboWild evaluation.</b> Post-training from Robota-Harness yields higher progress and success after the same number of updates.</figcaption></figure>
-      <p><b>Contact-aware insertion connects the stages.</b> Pre-training supplies <code>advance</code>, which detects contact from tracking error. Consolidation packages bounded motion, contact checks and backoff into a skill. On Insert Diffuser Reeds, post-training adapts grasp checks, positioning between reeds and release at bottom contact while keeping the tool fixed. The selected strategy succeeds in two of four final tests, compared with none from either alternative initialization.</p>
+      <h3 id="p-inherit">Following one skill into a new task</h3>
+      <p>Insert Diffuser Reeds shows what transfers from the shared harness and what the target strategy learns. The inherited <code>advance</code> routine detects contact from the gap between commanded and measured motion.</p>
+      <figure class="rv"><div class="fig inherited-case"><div><img src="assets/inheritance-target.webp" width="800" height="450" loading="lazy" decoding="async" alt="Target arrangement for Insert Diffuser Reeds"><span class="image-label">Target arrangement</span></div><ol><li><b>Pre-training supplies contact detection.</b><span>The shared library provides the underlying motion routine.</span></li><li><b>Consolidation packages the skill.</b><span>Bounded motion, contact checks and backoff execute together.</span></li><li><b>Post-training adapts its use.</b><span>The strategy revises grasp checks, positioning between reeds and release at the first bottom contact.</span></li></ol></div><figcaption><b>Insert Diffuser Reeds.</b> The tool remains fixed as the task strategy learns how to use it.</figcaption></figure>
+      <p>The selected strategy succeeds in two of four final tests, compared with none from either alternative initialization. Across all ten tasks, starting from Robota-Harness gives the highest mean final progress after the same 30 updates.</p>
       <h3 id="p-real">Real-to-sim-to-real deployment</h3>
       <p>We reconstruct the dual-arm YAM cell in simulation and use Robota-RSI to post-train an independent copy for each task with Opus 5.5 at maximum reasoning effort. The adapted copies transfer directly to the robot. Robot failures return to simulation before the next run.</p>
       <div class="vgrid">
@@ -683,23 +709,31 @@ figcaption{font-size:13px;line-height:1.55;margin-top:10px}
     <section class="sec" id="models">
       <h2>6. Transfer across backbones</h2>
       <p>The Opus 5.5 pretrained strategy and executable library transfer unchanged to <b>PEAR</b> and <b>GPT-6.2 Astra</b>. Direct reuse raises success on both controllers, showing that the learned execution knowledge extends beyond the source backbone.</p>
-      <figure class="rv"><div class="fig tw"><table class="tbl">
+      <h3 id="transfer-routes">What transfers unchanged?</h3>
+      <figure class="rv"><div class="fig transfer-routes">
+        <div class="transfer-route"><div class="route-source"><small>Learned with Opus 5.5</small><b>Pretrained harness</b></div><div class="route-link"><span>Direct transfer</span><i aria-hidden="true">→</i></div><div class="route-target"><b>PEAR</b><b>GPT-6.2 Astra</b></div></div>
+        <div class="transfer-route"><div class="route-source consolidated"><small>Consolidated with Opus 5.5</small><b>Robota-Harness</b></div><div class="route-link"><span>Direct transfer</span><i aria-hidden="true">→</i></div><div class="route-target"><b>GPT-6.2 Astra</b><b>Kimi K3.1 Pro</b></div></div>
+        <div class="transfer-route"><div class="route-source"><small>Transferred from Opus 5.5</small><b>Opus-pretrained harness on PEAR</b></div><div class="route-link"><span>Consolidation<br>with PEAR feedback</span><i aria-hidden="true">→</i></div><div class="route-target consolidated"><b>PEAR +<br>Robota-Harness</b></div></div>
+      </div><figcaption><b>Transfer routes.</b> Strategy and tool code are reused across controllers. PEAR's final harness includes consolidation with PEAR feedback.</figcaption></figure>
+      <figure class="rv"><div class="fig tw"><table class="tbl compact-table">
         <thead><tr><th>Harness setting</th><th class="r">PEAR success</th><th class="r">GPT-6.2 Astra success</th></tr></thead>
         <tbody><tr><td>Without harness</td><td class="r">2.1%</td><td class="r">40.0%</td></tr>
         <tr><td>Harness Pre-training</td><td class="r">16.8%</td><td class="r">48.5%</td></tr>
         <tr><td><b>Robota-Harness</b></td><td class="r us">24.4%</td><td class="r us">65.3%</td></tr></tbody>
       </table></div><figcaption><b>RoboDojo backbone transfer.</b> Each setting uses 340 episodes across 34 configurations. PEAR consolidation uses PEAR feedback. Both learned GPT-6.2 Astra harnesses transfer directly from Opus 5.5.</figcaption></figure>
-      <p><b>Consolidation adds to transferred performance.</b> PEAR feedback raises success further from 16.8% to 24.4%. On 32 layouts solved by both PEAR harnesses, total token use falls by 66.9% and native control steps by 30.6%. For GPT-6.2 Astra, direct transfer of the Opus-consolidated Robota-Harness raises success from 48.5% to 65.3%, without Astra-specific RSI.</p>
-      <p>Direct deployment of Robota-Harness with <b>Kimi K3.1 Pro</b> raises success from 19/340 (5.6%) to 86/340 (25.3%), without Kimi-specific RSI. GPT-6.2 Astra solves 81 of Kimi's 86 successful episodes with the same harness.</p>
+      <p><b>Consolidation improves transferred performance.</b> PEAR feedback raises success from 16.8% to 24.4%. GPT-6.2 Astra improves from 48.5% to 65.3% by using the Opus-consolidated Robota-Harness directly. Its gain comes from reusing the consolidated artifact without Astra-specific RSI.</p>
+      <figure class="rv"><div class="fig resource-pair"><div><span>Total tokens per episode</span><b>1.440M <i>→</i> 0.476M</b><em>66.9% lower</em></div><div><span>Native control steps</span><b>422.1 <i>→</i> 293.0</b><em>30.6% fewer</em></div></div><figcaption><b>PEAR execution resources.</b> Means over 32 layouts solved by both learned harnesses, before and after consolidation with PEAR feedback.</figcaption></figure>
+      <p>PEAR completes these matched layouts with less token use and fewer native control steps. Together with the Opus results, this shows how consolidating execution procedures can improve both success and resource use.</p>
+      <p>Direct deployment with <b>Kimi K3.1 Pro</b> provides another test of the Opus-consolidated artifact. Success rises from 19/340 (5.6%) to 86/340 (25.3%), without Kimi-specific RSI. GPT-6.2 Astra solves 81 of Kimi's 86 successful episodes with the same harness. The strategy and skills transfer, while each controller supplies its own scene interpretation and action choices.</p>
+      <figure class="rv transfer-demo"><video data-src="assets/pear_stack_L14.mp4" poster="assets/pear_stack_L14_poster.png" controls muted playsinline loop preload="none" data-auto aria-label="PEAR executes a block-stacking task with Robota-Harness"></video><figcaption><b>Shared tools with PEAR.</b> In this RoboDojo run, PEAR uses Robota-Harness to pick and place blocks into a stack.</figcaption></figure>
       <h3 id="libero">Transfer to LIBERO</h3>
       <p>With a new adapter, profile and tool settings, the same strategy and native tools drive a single-arm Panda in LIBERO. Opus 5.5 is evaluated on ten LIBERO-Long tasks with five unseen initial states each. The base Qwen3.8-27B is evaluated on ten LIBERO-Goal and two LIBERO-Long tasks with four initial states each.</p>
-      <figure class="rv"><div class="fig tw"><table class="tbl">
-        <thead><tr><th>Setting</th><th class="r">Success</th><th class="r">Model cost / episode</th><th class="r">Median calls</th></tr></thead>
-        <tbody><tr><td>Opus 5.5, without harness</td><td class="r">28/50 (56%)</td><td class="r">$1.19</td><td class="r">33</td></tr>
-        <tr><td>Opus 5.5 + Robota-Harness</td><td class="r us">40/50 (80%)</td><td class="r us">$0.29</td><td class="r us">5</td></tr>
-        <tr><td>Qwen3.8-27B, without harness</td><td class="r">1/48 (2%)</td><td class="r">—</td><td class="r">26</td></tr>
-        <tr><td>Qwen3.8-27B + Robota-Harness</td><td class="r us">18/48 (38%)</td><td class="r">—</td><td class="r us">5.5</td></tr></tbody>
-      </table></div><figcaption><b>Cross-benchmark transfer.</b> Shared execution skills benefit both Opus 5.5 and the base Qwen3.8-27B without PEAR's robot training.</figcaption></figure>
+      <figure class="rv"><div class="fig libero-results">
+        <div><h4>Opus 5.5</h4><p>10 LIBERO-Long tasks, 50 episodes per setting</p><table class="tbl compact-table"><thead><tr><th>Setting</th><th class="r">Success</th><th class="r">Median calls</th></tr></thead><tbody><tr><td>Without harness</td><td class="r">28/50 (56%)</td><td class="r">33</td></tr><tr><td>Robota-Harness</td><td class="r us">40/50 (80%)</td><td class="r us">5</td></tr></tbody></table><p class="libero-cost">Mean model cost per episode: <b>$1.19 → $0.29</b></p></div>
+        <div><h4>Base Qwen3.8-27B</h4><p>10 LIBERO-Goal + 2 LIBERO-Long tasks, 48 episodes per setting</p><table class="tbl compact-table"><thead><tr><th>Setting</th><th class="r">Success</th><th class="r">Median calls</th></tr></thead><tbody><tr><td>Without harness</td><td class="r">1/48 (2%)</td><td class="r">26</td></tr><tr><td>Robota-Harness</td><td class="r us">18/48 (38%)</td><td class="r us">5.5</td></tr></tbody></table></div>
+      </div><figcaption><b>Transfer to a new platform.</b> The adapter and profile connect shared tools to the Panda arm. The base Qwen model benefits without PEAR's robot training.</figcaption></figure>
+      <h3 id="libero-runs">Watch the shared tools on a Panda arm</h3>
+      <div class="libero-player"><div class="libero-tabs" role="tablist" aria-label="Choose a LIBERO task"><button type="button" role="tab" aria-selected="true" aria-controls="libero-pair" id="libero-drawer" data-task="drawer">Drawer task</button><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="libero-pair" id="libero-microwave" data-task="microwave">Microwave task</button></div><div class="libero-pair" id="libero-pair" role="tabpanel" aria-labelledby="libero-drawer"><figure><video id="libero-harness" data-media data-src="assets/libero/final/ours_t3_r10.mp4" poster="assets/libero/final/ours_t3_r10_poster.webp" controls muted playsinline loop preload="none" data-auto></video><figcaption>Opus 5.5 + Robota-Harness</figcaption></figure><figure><video id="libero-direct" data-media data-src="assets/libero/final/opus_t3_r10.mp4" poster="assets/libero/final/opus_t3_r10_poster.webp" controls muted playsinline loop preload="none" data-auto></video><figcaption>Opus 5.5, without harness</figcaption></figure></div><p class="player-caption">Recorded executions show the shared tools connected to LIBERO through the Panda adapter.</p></div>
     </section>
     <section class="sec" id="related">
       <h2>7. Relation to prior work</h2>
@@ -802,9 +836,10 @@ function mkPath(svg,d,cls,id,stroke){var p=document.createElementNS(NS,"path");p
 (function(){var root=document.getElementById("patterns");if(!root)return;var tabs=[].slice.call(root.querySelectorAll("[role=tab]")),pans=[].slice.call(root.querySelectorAll(".pat")),cur=0,auto=null;
   function show(i){cur=i;tabs.forEach(function(b,j){b.setAttribute("aria-selected",j===i?"true":"false");b.tabIndex=j===i?0:-1;});
     pans.forEach(function(p,j){p.hidden=j!==i;p.classList.remove("play");if(j===i){void p.offsetWidth;p.classList.add("play");}});}
-  tabs.forEach(function(b,j){b.addEventListener("click",function(){clearInterval(auto);show(j);});});
+  tabs.forEach(function(b,j){b.addEventListener("click",function(){show(j);});
+    b.addEventListener("keydown",function(e){var i;if(e.key==="ArrowRight")i=(j+1)%tabs.length;else if(e.key==="ArrowLeft")i=(j+tabs.length-1)%tabs.length;else if(e.key==="Home")i=0;else if(e.key==="End")i=tabs.length-1;else return;e.preventDefault();tabs[i].focus();show(i);});});
   if(REDUCE){root.classList.remove("anim");show(0);return;}
-  inView(root,function(){show(0);auto=setInterval(function(){show((cur+1)%4);},4200);});})();
+  show(0);inView(root,function(){show(cur);});})();
 
 (function(){var el=document.getElementById("wildchart");if(!el)return;
   var X=[];for(var q=0;q<31;q++)X.push(q);
@@ -831,6 +866,16 @@ function mkPath(svg,d,cls,id,stroke){var p=document.createElementNS(NS,"path");p
   }
   drawChart();if("ResizeObserver" in window)new ResizeObserver(drawChart).observe(el);else window.addEventListener("resize",drawChart);})();
 
+})();
+</script>
+
+<script>
+(function(){
+  var tabs=Array.from(document.querySelectorAll('.libero-tabs button')),panel=document.getElementById('libero-pair');
+  var ours=document.getElementById('libero-harness'),direct=document.getElementById('libero-direct');
+  function choose(i){var task=i===0?'t3':'t9';tabs.forEach(function(b,j){b.setAttribute('aria-selected',i===j?'true':'false');b.tabIndex=i===j?0:-1;});panel.setAttribute('aria-labelledby',tabs[i].id);
+    [[ours,'ours'],[direct,'opus']].forEach(function(p){var base='assets/libero/final/'+p[1]+'_'+task+'_r10';window.RobotaMedia.setSource(p[0],base+'.mp4',{poster:base+'_poster.webp',autoplay:true});});}
+  tabs.forEach(function(b,i){b.addEventListener('click',function(){choose(i);});b.addEventListener('keydown',function(e){if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;e.preventDefault();var j=1-i;tabs[j].focus();choose(j);});});
 })();
 </script>
 </body>
