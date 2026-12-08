@@ -111,7 +111,12 @@ sup.n a{text-decoration:none;color:var(--muted)}
 .pill.fill{background:var(--g);border-color:var(--g);color:var(--on-g)}
 .pill:hover{background:var(--band)} .pill.fill:hover{background:var(--g);transform:translateY(-1px)}
 .codewrap{position:relative;display:inline-flex}
-.codetip{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);white-space:nowrap;font:500 12.5px/1 var(--body);color:var(--card);background:var(--ink);border-radius:8px;padding:8px 10px;box-shadow:0 4px 14px rgba(0,0,0,.15);z-index:5}
+.codewrap::after{content:"";position:absolute;top:100%;left:0;width:100%;height:10px}
+.repo-link{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.repo-link svg{flex:none}
+.repo-link:focus-visible{outline:2px solid var(--g);outline-offset:3px}
+.codetip{visibility:hidden;opacity:0;pointer-events:none;position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);white-space:nowrap;font:500 12.5px/1 var(--body);color:var(--card);background:var(--ink);border-radius:8px;padding:8px 10px;box-shadow:0 4px 14px rgba(0,0,0,.15);z-index:5}
+.codewrap:not([data-tooltip-dismissed]):hover .codetip,.codewrap:not([data-tooltip-dismissed]):focus-within .codetip{visibility:visible;opacity:1;pointer-events:auto}
 .codetip::before{content:"";position:absolute;top:-5px;left:50%;margin-left:-5px;border:5px solid transparent;border-top:0;border-bottom-color:var(--ink)}
 @media (max-width:540px){.nav .bar{flex-wrap:wrap;justify-content:center;row-gap:8px}.brandrow{width:100%;justify-content:center}.pills{width:100%;justify-content:center;gap:6px}.pills .pill{padding:8px 12px;font-size:13px}}
 @media (max-width:400px){.pills{flex-wrap:wrap;row-gap:6px}.pills .pill{padding:7px 9px;font-size:12.5px}}
@@ -1072,7 +1077,18 @@ footer .cite{max-width:900px;margin-inline:auto}
 <nav class="nav-wrap nav" aria-label="Main navigation"><div class="bar">
 <div class="brandrow"><img class="org-logo" src="assets/nvidia-combine-color.svg" alt="NVIDIA"><a class="logo" href="#top">Robota-RSI</a></div>
 <div class="section-links"><a href="#pipeline">Method</a><a href="#results">Results</a><a href="#robot">Demos</a></div>
-<div class="pills"><a class="pill fill" href="assets/robota-rsi-report.pdf" target="_blank" rel="noopener">Tech Report</a><a class="pill" href="tools.html">Tools</a><a class="pill" href="blog.html">Blog</a></div>
+<div class="pills">
+  <a class="pill fill" href="assets/robota-rsi-report.pdf" target="_blank" rel="noopener">Tech Report</a>
+  <span class="codewrap">
+    <a class="pill repo-link" href="https://github.com/robota-ai/robota" target="_blank" rel="noopener" aria-label="Robota GitHub repository" aria-describedby="repo-release-tip">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      <span class="repo-label">GitHub</span>
+    </a>
+    <span class="codetip" id="repo-release-tip" role="tooltip">Coming this month</span>
+  </span>
+  <a class="pill nav-tools" href="tools.html">Tools</a>
+  <a class="pill" href="blog.html">Blog</a>
+</div>
 </div></nav>
 <header class="hero" id="top">
   <div class="wrap">

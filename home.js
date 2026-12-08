@@ -175,3 +175,14 @@
   function update(){pending=false;var current="";groups.forEach(function(g){var a=document.getElementById(g.start).getBoundingClientRect(),b=document.getElementById(g.end).getBoundingClientRect();if(a.top<=180&&b.bottom>180)current=g.id;});links.forEach(function(a){if(a.hash==="#"+current)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current");});}
   window.addEventListener("scroll",function(){if(!pending){pending=true;requestAnimationFrame(update);}},{passive:true});update();
 })();
+
+(function () {
+  var wrap = document.querySelector(".codewrap");
+  if (!wrap) return;
+  function reset() { wrap.removeAttribute("data-tooltip-dismissed"); }
+  wrap.addEventListener("pointerenter", reset);
+  wrap.addEventListener("focusin", reset);
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") wrap.setAttribute("data-tooltip-dismissed", "");
+  });
+})();
