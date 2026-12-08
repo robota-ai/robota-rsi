@@ -1550,6 +1550,7 @@ footer .authnote{margin-top:6px}
      cap:"Deploy on a robot: winning at mahjong.",
      aria:"Two robot arms play mahjong: a kong of Easts, then the winning Red Dragon"}];
 
+  var IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
   function makeGL(cv){var gl;try{gl=cv.getContext("webgl",{alpha:false,antialias:false,premultipliedAlpha:false});}catch(e){}if(!gl)return null;
     function sh(t,src){var o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o;}
     var pr=gl.createProgram();
@@ -1566,14 +1567,18 @@ footer .authnote{margin-top:6px}
     [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(function(w){gl.texParameteri(gl.TEXTURE_2D,w,gl.CLAMP_TO_EDGE);});
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
     var uc=gl.getUniformLocation(pr,"c"),up=gl.getUniformLocation(pr,"p"),uk=gl.getUniformLocation(pr,"k"),uf=gl.getUniformLocation(pr,"f");
+    var ok=-1,calls=0,dark=0;
     return function(vid,r,k,band){var vw=vid.videoWidth,vh=vid.videoHeight,cw=cv.width,ch=cv.height;if(!cw||!ch||!vw||!vh)return;
-      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,vid);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,vid);
       var sx,sy,sw,sh2,vy=0,vhp=ch;
       if(band){sx=r[0];sy=r[1];sw=r[2];sh2=r[3];vhp=Math.min(ch,Math.round(cw*sh2/sw));vy=band==="top"?ch-vhp:Math.round((ch-vhp)*.72);
         gl.viewport(0,0,cw,ch);gl.clearColor(.039,.039,.039,1);gl.clear(gl.COLOR_BUFFER_BIT);}
       else{var s=Math.max(cw/r[2],ch/r[3]);sw=cw/s;sh2=ch/s;sx=r[0]+(r[2]-sw)/2;sy=r[1]+(r[3]-sh2)/2;}
       gl.viewport(0,vy,cw,vhp);gl.uniform4f(uc,sx/vw,1-(sy+sh2)/vh,sw/vw,sh2/vh);gl.uniform2f(up,1/vw,1/vh);gl.uniform1f(uk,k);
-      gl.uniform1f(uf,band===true?1:0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);};}
+      gl.uniform1f(uf,band===true?1:0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+      if(ok<0&&vid.currentTime>.6&&++calls%12===0){var px=new Uint8Array(4),lit=false;[[.5,.5],[.3,.4],[.7,.4],[.4,.7],[.6,.7]].forEach(function(q){
+          gl.readPixels(Math.round(cw*q[0]),Math.round(vy+vhp*q[1]),1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);if(Math.max(px[0],px[1],px[2])>24)lit=true;});
+        if(lit)ok=1;else if(++dark>=4)throw new Error("webgl video texture is black");}};}
   function C(T,h){return new T.Color(h).convertSRGBToLinear();}
   function lights(T,S){S.add(new T.HemisphereLight(0xffffff,0x1b2610,.62));
     var key=new T.DirectionalLight(0xffffff,1.2);key.position.set(-7,17,10);key.castShadow=true;key.shadow.mapSize.set(2048,2048);
@@ -1658,7 +1663,7 @@ footer .authnote{margin-top:6px}
 
   D.forEach(function(d,i){var el=cards[i];d.el=el;d.cv=[".cvM",".cvL",".cvR"].map(function(q){return el.querySelector(q);});
     d.cvB=el.querySelector(".cvB");d.bar=el.querySelector(".hboard .bar i");
-    d.glM=makeGL(d.cv[0]);if(d.glM)d.cv[0].classList.add("gl");
+    d.glM=IOS?null:makeGL(d.cv[0]);if(d.glM)d.cv[0].classList.add("gl");
     d.X=d.cv.map(function(c,j){return j===0&&d.glM?null:c.getContext("2d");});d.lastT=-1;
     try{if(window.THREE&&d.cvB){var R=new THREE.WebGLRenderer({canvas:d.cvB,antialias:true,alpha:true});R.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
       R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.outputEncoding=THREE.sRGBEncoding;d.R=R;d.S=i===0?eye3D(THREE):kong3D(THREE);}}catch(e){d.R=null;d.S=null;}
