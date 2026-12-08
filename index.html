@@ -134,7 +134,6 @@ sup.n a{text-decoration:none;color:var(--muted)}
 .hside{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:14px;min-width:0}
 .hboard{position:relative;border-radius:26px;overflow:hidden;min-height:200px;background:radial-gradient(85% 75% at 50% 58%,#142409 0%,#080808 72%);box-shadow:0 0 0 1px #1d1d1d}
 .hboard canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hboard .lab{position:absolute;left:18px;top:16px;z-index:2;font:500 11.5px/1 var(--mono);letter-spacing:0;text-transform:none;color:#8d8d8d}
 .hboard .bar{position:absolute;left:18px;right:18px;bottom:16px;height:2px;border-radius:2px;background:#232323;overflow:hidden;z-index:2}
 .hboard .bar i{display:block;height:100%;width:0;background:#76B900;box-shadow:0 0 12px #76B900}
 .hwr{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -686,6 +685,13 @@ svg text{font-family:var(--mono)}
 .thumbs button[aria-pressed="true"] img{border-color:var(--g);opacity:1}
 .demo .facts{display:flex;flex-wrap:wrap;gap:6px}
 .demo .facts span{font-family:var(--mono);font-size:12px;padding:3px 9px;border-radius:999px;background:var(--band)}
+#robot .demo video{aspect-ratio:auto}
+#robot .demo h3{font-size:26px;letter-spacing:-.02em}
+#robot .demo p{margin:0;color:var(--ink-2);font-size:16px;line-height:1.5}
+#robot .demo .small{font-size:14px;color:var(--muted)}
+.rd-steps{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none;counter-reset:rd}
+.rd-steps li{counter-increment:rd;font:500 13px/1.2 var(--body);padding:7px 12px;border-radius:999px;border:1px solid var(--line);color:var(--ink-2)}
+.rd-steps li::before{content:counter(rd);font-family:var(--mono);font-size:12px;color:var(--g-text);margin-right:7px}
 .strip{display:flex;flex-wrap:wrap;gap:4px}
 .strip span{font-family:var(--mono);font-size:11px;padding:2px 6px;border-radius:5px;background:var(--band)}
 .strip span.k{background:var(--g-soft);color:var(--g-text)}
@@ -836,22 +842,22 @@ footer .authnote{margin-top:6px}
       <div class="hdeck">
         <div class="hface front" data-i="0">
           <div class="hgrid">
-            <div class="hmain" role="img" aria-label="Two robot arms tile the NVIDIA eye"><canvas class="cvM"></canvas>
+            <div class="hmain" role="img" aria-label="Two robot arms tile the NVIDIA logo"><canvas class="cvM"></canvas>
               <span class="hlogo" aria-hidden="true"><img src="assets/nvidia-logo-vert.svg" alt="" onerror="this.parentNode.remove()"></span>
               <div class="htitle"><h1>Robota-RSI</h1><p class="tag">Towards a unified, efficient harness.</p></div></div>
             <div class="hside">
-              <div class="hboard" aria-hidden="true"><canvas class="cvB"></canvas><div class="lab">Target · 120 tiles</div><div class="bar"><i></i></div></div>
+              <div class="hboard" aria-hidden="true"><canvas class="cvB"></canvas><div class="bar"><i></i></div></div>
               <div class="hwr" aria-hidden="true"><div class="hw"><canvas class="cvL"></canvas></div><div class="hw"><canvas class="cvR"></canvas></div></div>
             </div>
           </div>
-          <div class="hpeek" aria-hidden="true"><span>Tile the NVIDIA eye</span></div>
+          <div class="hpeek" aria-hidden="true"><span>Tile the NVIDIA logo</span></div>
         </div>
         <div class="hface side" data-i="1">
           <div class="hgrid">
             <div class="hmain" role="img" aria-label="Two robot arms play mahjong: a kong of Easts, then the winning Red Dragon"><canvas class="cvM"></canvas>
               <div class="htitle" aria-hidden="true"><p class="h1x">Robota-RSI</p><p class="tag">Towards a unified, efficient harness.</p></div></div>
             <div class="hside">
-              <div class="hboard" aria-hidden="true"><canvas class="cvB"></canvas><div class="lab">Target · winning hand</div><div class="bar"><i></i></div></div>
+              <div class="hboard" aria-hidden="true"><canvas class="cvB"></canvas><div class="bar"><i></i></div></div>
               <div class="hwr" aria-hidden="true"><div class="hw"><canvas class="cvL"></canvas></div><div class="hw"><canvas class="cvR"></canvas></div></div>
             </div>
           </div>
@@ -860,7 +866,7 @@ footer .authnote{margin-top:6px}
       </div>
     </div>
     <div class="hnav" role="tablist" aria-label="Demos">
-      <button class="hd" type="button" role="tab" aria-selected="true"><span class="pf"></span><span class="t">Tile the NVIDIA eye</span></button>
+      <button class="hd" type="button" role="tab" aria-selected="true"><span class="pf"></span><span class="t">Tile the NVIDIA logo</span></button>
       <button class="hd" type="button" role="tab" aria-selected="false" tabindex="-1"><span class="pf"></span><span class="t">Win after a Kong</span></button>
       <button class="hpz" type="button" aria-label="Pause demos"></button>
     </div>
@@ -1205,8 +1211,35 @@ footer .authnote{margin-top:6px}
     </div>
     <div class="realseq rv">
       <div><h3>Deploy on a robot.</h3><p>Task-specific copies of Robota-Harness play mahjong and tile a logo with two arms.</p></div>
-      <ol class="rsteps" style="grid-template-columns:repeat(2,minmax(0,1fr))"><li><b>1</b>Win at mahjong after a kong</li><li><b>2</b>Tile the NVIDIA eye</li></ol>
-      <a class="pill ghost" href="#top">Watch it at the top</a>
+      <ol class="rsteps" style="grid-template-columns:repeat(2,minmax(0,1fr))"><li><b>1</b>Win at mahjong after a kong</li><li><b>2</b>Tile the NVIDIA logo</li></ol>
+      <a class="pill ghost" href="#robot">How the two demos work</a>
+    </div>
+  </div>
+</section>
+
+<section id="robot">
+  <div class="wrap">
+    <div class="s-head center rv">
+      <h2>Two demos on a robot.</h2>
+      <p class="lede">Task-specific copies of Robota-Harness, post-trained with Opus 5.5, drive two YAM arms through two long tile tasks.<sup class="n"><a href="#n6">6</a></sup></p>
+    </div>
+    <div class="demo rv" style="text-align:left">
+      <video src="assets/hero_logo.mp4" controls muted playsinline loop data-auto preload="metadata" aria-label="Two robot arms turn tiles green side up and tile the NVIDIA logo"></video>
+      <div class="meta">
+        <h3>Tile the NVIDIA logo</h3>
+        <div class="facts"><span>120 tiles</span><span>10 &times; 20 grid</span><span>35 tiles turned over</span><span>118 / 120 in tolerance</span></div>
+        <p>The tiles start in a supply row along the front of the board, some with their white face up. The arms pick them one at a time, turn every white tile over so its green back shows, and set each tile into its cell until the green tiles form the NVIDIA logo. A cell counts only when its tile sits within 5 mm and 10&deg; of the target, with the whole footprint inside the cell.</p>
+        <ol class="rd-steps"><li>Pick a tile</li><li>Turn it green side up</li><li>Place it in its cell</li><li>Move on to the next cell</li></ol>
+      </div>
+    </div>
+    <div class="demo rv" style="text-align:left">
+      <video src="assets/hero_kong.mp4" controls muted playsinline loop data-auto preload="metadata" aria-label="Two robot arms form a kong of Easts and win on the Red Dragon"></video>
+      <div class="meta">
+        <h3>Win at mahjong after a kong</h3>
+        <div class="facts"><span>Kong of Easts</span><span>Replacement draw</span><span>Wins on the Red Dragon</span></div>
+        <p>The arms claim the opponent's East and lay it with three Easts from the hand as a kong, four of a kind. A kong earns a replacement tile from the wall; the drawn tile is the Red Dragon, which completes the hand: the kong of Easts, sets of 1 Character, 5 Dots and 9 Bamboo, and a pair of Red Dragons.</p>
+        <ol class="rd-steps"><li>Reorient a tile</li><li>Form the kong</li><li>Draw a replacement</li><li>Reveal the hand</li></ol>
+      </div>
     </div>
   </div>
 </section>
@@ -1488,7 +1521,7 @@ footer .authnote{margin-top:6px}
   var EYE=[".......#############","......#...##########","...##..###...#######",".##..##...##..######","##..#..##..##..#####",
            ".##.##.#####.#######","..##.####...##....##","...##...####....####",".....###....########",".......#############"];
   var CELLS=[];EYE.forEach(function(row,r){for(var c=0;c<row.length;c++)if(row[c]==="#")CELLS.push([r,c]);});
-  var EV={7:[22.0],8:[72.5],9:[52.0],10:[78.0],11:[56.5],12:[115.0],13:[109.0],14:[119.5],15:[62.0],16:[117.5],17:[54.5],18:[105.0],19:[23.5],26:[9.5],30:[36.5],31:[107.5],32:[58.5],33:[111.5],34:[61.0],35:[113.0],36:[42.0],37:[103.5],38:[101.0],39:[92.5],43:[6.5],44:[53.5],47:[20.5],48:[68.5],49:[23.5],53:[51.0],54:[99.5],55:[47.5],56:[98.0],57:[25.5,102.5,103.5],58:[95.5],59:[22.0],61:[35.5],62:[5.5],65:[8.0],66:[46.0],70:[48.5],71:[6.5],74:[5.5],75:[96.5],76:[8.0],77:[93.5],78:[9.5],79:[110.0],80:[58.5],81:[59.5],84:[66.0],87:[74.0],88:[25.5],91:[66.0],92:[39.0],95:[36.5],96:[87.0],97:[38.0],98:[85.0],99:[20.5],101:[3.0],102:[56.5],104:[4.0],105:[61.0],107:[17.0],108:[70.0],109:[19.5],110:[75.5],111:[28.0],113:[88.5],114:[32.0],115:[67.0],116:[18.0],117:[86.0],118:[26.5],119:[80.5],122:[2.0],123:[55.5],125:[39.0],126:[16.0],127:[62.0],128:[67.0],132:[79.5],133:[17.0],138:[81.5],139:[12.0],143:[1.0],144:[33.0],148:[12.0],149:[64.5],150:[18.0],151:[50.0],156:[16.0],157:[84.0],158:[3.0],159:[79.5],165:[13.0],166:[14.0],167:[10.5],172:[26.5],173:[121.0],174:[14.0],175:[4.0],176:[30.0],177:[1.0],178:[82.5],179:[2.0],187:[15.0],188:[30.0],189:[29.0],190:[63.5],191:[34.0],192:[76.5],193:[122.5],194:[125.0],195:[13.0],196:[15.0],197:[33.0],198:[63.5],199:[90.0]};
+  var EV={7:[134.4],8:[134.4],9:[126.5],10:[40.5,92.5,111.0,116.0,120.0],11:[120.0],12:[132.0],13:[133.0],15:[69.0],17:[38.0],18:[123.0],19:[40.5],26:[29.5],30:[31.0,105.0,106.0],31:[111.0],32:[38.5,70.5,105.0],33:[119.0,125.0,129.0],34:[123.0],35:[29.5,115.0,117.5],36:[61.0],37:[55.5],38:[105.5],39:[68.0],43:[11.0],44:[46.0],47:[5.0],48:[72.0],49:[26.5],53:[7.0],54:[115.0],55:[121.5],56:[117.0],57:[34.0,44.5,55.5],58:[78.0],59:[42.0],61:[62.5],62:[33.0],65:[4.0],66:[56.5],70:[26.0],71:[113.5],74:[4.0],75:[65.5],76:[87.5],77:[87.0],78:[11.0],79:[50.0],80:[45.0],81:[2.0],84:[9.5],87:[60.5],88:[57.0],91:[6.0,87.0,112.5],92:[96.0],95:[11.5],96:[66.0],97:[55.0],98:[76.0],99:[18.5],101:[58.5],102:[44.0],104:[2.5],105:[48.0],107:[16.5],108:[16.0],109:[83.5],110:[22.5],111:[60.0],113:[58.5],114:[17.5,31.0,85.5],115:[85.5],116:[74.5],117:[16.0],118:[43.0],119:[75.5],122:[1.5],123:[50.5],125:[13.5],126:[55.5],127:[52.0,54.0,77.0],128:[77.0],132:[15.0],133:[57.5],138:[52.0],139:[12.5],143:[0.5],144:[43.5],148:[12.5],149:[42.0],150:[19.5],151:[61.0],156:[12.0],157:[47.0],158:[1.5],159:[43.5],165:[19.0,40.0,41.0],166:[41.0],167:[12.0],172:[63.0],173:[2.5,20.5,33.5],174:[83.5],175:[2.0],176:[52.5],177:[0.5],178:[80.0],179:[1.0],187:[41.5],188:[11.5],189:[55.0],190:[59.0],191:[38.0],192:[51.0],193:[64.0],194:[33.5],195:[48.5],196:[22.5],197:[53.5],198:[36.5],199:[46.5]};
   var CEV=CELLS.map(function(rc){return EV[rc[0]*20+rc[1]]||[];});
   function cellA(i,t){var ts=CEV[i],k=0,te=0;while(k<ts.length&&ts[k]<=t){te=ts[k];k++;}
     if(k%2)return c01((t-te)/.75);return k?1-c01((t-te)/.5):0;}
@@ -1499,12 +1532,12 @@ footer .authnote{margin-top:6px}
   var DRAW0=30.4,WIN=34.2;
 
   var D=[
-    {vid:document.getElementById("hsrc"),rate:2,hold:1000,still:124,band:false,k:.5,N:120,
-     crops:[[0,0,960,540],[0,540,480,270],[480,540,480,270]],lab:"Target · 120 tiles",
-     cap:"Deploy on a robot: tiling the NVIDIA eye.",
-     aria:"Two robot arms tile the NVIDIA eye"},
-    {vid:document.getElementById("hsrc2"),rate:2,hold:2400,still:27,band:"top",k:.45,N:15,
-     crops:[[0,0,960,480],[0,480,480,360],[480,480,480,360]],lab:"Target · winning hand",
+    {vid:document.getElementById("hsrc"),rate:2,hold:0,still:135.2,band:false,k:.5,N:120,
+     crops:[[0,0,960,540],[0,540,480,270],[480,540,480,270]],
+     cap:"Deploy on a robot: tiling the NVIDIA logo.",
+     aria:"Two robot arms tile the NVIDIA logo"},
+    {vid:document.getElementById("hsrc2"),rate:2,hold:0,still:27,band:"top",k:.45,N:15,
+     crops:[[0,0,960,480],[0,480,480,360],[480,480,480,360]],
      cap:"Deploy on a robot: winning at mahjong.",
      aria:"Two robot arms play mahjong: a kong of Easts, then the winning Red Dragon"}];
 
