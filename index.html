@@ -836,6 +836,226 @@ footer .authnote{margin-top:6px}
   .cmp-hud b{font-size:19px;min-width:76px}
   .sb-ticks span:not(.nm){display:none}
 }
+
+/* Responsive proportions shared by the project-page components. */
+.wrap,.nav .bar,.hl,.stagecard,.xcard,.panel,.chartcard,.demo,.tile,.tp,.gain,.patterns,.gridcard,.sbs,.stat{box-sizing:border-box}
+.wrap{max-width:1240px;padding-inline:clamp(20px,3vw,32px)}
+section{padding-block:clamp(64px,6.5vw,96px)}
+h2{font-size:clamp(30px,3.6vw,48px);line-height:1.1;letter-spacing:-.03em}
+.lede{font-size:clamp(17px,1.6vw,20px);line-height:1.5;max-width:54ch}
+.s-head{gap:14px;margin-bottom:36px}
+.nav .bar{max-width:1176px;min-height:52px;padding:8px 12px 8px 16px}
+.nav .org-logo{height:24px;padding-right:14px}
+.nav .brandrow{gap:14px}
+.hero{padding-block:88px 48px}
+.hstage{padding-top:32px}
+.hauth{margin-top:22px;max-width:1000px}
+.hauth .a1,.hauth .a2{line-height:1.65}
+.hlow{margin-top:24px;gap:20px}
+.tldr{padding-block:44px 24px}
+.tl-head{max-width:960px;gap:18px;margin-bottom:28px}
+.tl-head p{font-size:18px;line-height:1.6}
+.tl-uni{margin-bottom:20px}
+.stat{padding:24px 20px}
+.stat .sv{font-size:clamp(34px,3.8vw,50px)}
+.wallband{box-sizing:border-box;min-height:clamp(340px,32vw,460px)}
+.wallband h2{font-size:clamp(38px,5vw,68px)}
+
+/* Highlights use one media frame and one number scale across all cards. */
+#highlights .rail-head{gap:24px;align-items:center;margin-bottom:24px}
+#highlights .rail-head h2{max-width:24ch;font-size:clamp(30px,3.3vw,44px)}
+#highlights .rail-ctl{flex:none}
+#highlights .rail-ctl button{width:40px;height:40px}
+#highlights .rail-ctl button:disabled{opacity:.3;cursor:default;transform:none}
+#highlights .rail{grid-auto-columns:min(88%,420px);gap:18px;padding-top:4px;padding-bottom:14px;scroll-padding-inline:0}
+#highlights .hl{padding:26px 24px 22px;min-height:0;border-radius:24px;grid-template-rows:minmax(58px,auto) auto minmax(60px,1fr);gap:14px}
+#highlights .hl:hover{transform:translateY(-3px)}
+#highlights .hl h3{font-size:23px;line-height:1.2;letter-spacing:-.025em;align-self:start}
+#highlights .hl .vis{width:100%;aspect-ratio:4/3;align-self:center;display:grid;place-items:center}
+#highlights .hl .vis canvas,#highlights .hl .vis video{width:100%;aspect-ratio:4/3;display:block}
+#highlights .hl .vs,#highlights .hl .vs.long{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:16px;align-items:start}
+#highlights .hl .vs>div{min-width:0;grid-template-rows:auto minmax(38px,auto);gap:10px}
+#highlights .hl .bign{font-size:clamp(50px,20cqi,80px);line-height:1;letter-spacing:-.045em}
+#highlights .hl .vs.long .bign{font-size:clamp(32px,14cqi,54px)}
+#highlights .hl .vs small{font-size:13px;line-height:1.35}
+#highlights .hl .foot{font-size:13px;line-height:1.5;align-self:start;max-width:43ch;margin-inline:auto}
+#highlights .lal{font-size:19px}
+#highlights .lal small{font-size:10.5px}
+#highlights .dots-nav{margin-top:14px}
+
+.stagecard{padding:26px 24px;min-width:0}
+.stagecard h3{font-size:28px}
+.sc-res b{font-size:clamp(34px,3.5vw,44px)}
+.hparts{margin-bottom:28px}
+.panels,.two,.tiles,.xfer,.wild{gap:20px}
+.toolstage{gap:16px;padding:16px;border-radius:26px}
+.tp{padding:20px}
+.patterns{padding:24px;border-radius:24px}
+.pat-head{gap:20px;align-items:start}
+.pat-tabs{gap:6px}
+.chartcard{padding:24px}
+.ratio-head{padding-top:36px}
+.ratio{padding-block:24px}
+.ratio .k{font-size:clamp(36px,4.2vw,56px)}
+.ratio .v{font-size:clamp(26px,3vw,38px)}
+.xcard{padding:24px;gap:14px;border-radius:24px}
+.xc-top{flex-wrap:wrap;gap:6px 12px}
+.xc-big{font-size:clamp(40px,4vw,50px)}
+.xcard p{line-height:1.55}
+#pear .vbars{grid-template-columns:repeat(3,minmax(0,1fr));max-width:840px;margin-inline:auto}
+#pear .chartcard,#pear .tiles{max-width:1000px;margin-inline:auto}
+#pear .tiles{margin-top:20px}
+.tile .bign{font-size:clamp(30px,3.2vw,42px);line-height:1.1}
+.t3 .tn{font-size:clamp(44px,7vw,96px)}
+.trio{max-width:920px}
+.demo{gap:24px;padding:20px}
+.demo .meta{gap:14px}
+.gridcard{padding:24px}
+#results .tw{max-width:1000px;margin-inline:auto}
+#results table{font-size:14px}
+#results th,#results td{padding:13px 18px}
+#results td:first-child{font-weight:500}
+.rprose{max-width:76ch}
+.rprose p{font-size:16px;line-height:1.65}
+.faq{max-width:900px}
+footer{padding-block:56px 64px}
+footer .title{max-width:52ch;font-size:22px;line-height:1.35}
+footer .cite{max-width:900px;margin-inline:auto}
+
+@media (min-width:641px) and (max-width:980px){
+  .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .tile{padding:20px}
+  .tile .bign{font-size:30px}
+  .xcard{padding:22px}
+  .chartcard{padding:24px}
+  .wild{grid-template-columns:1fr}
+}
+@media (max-width:900px){.hstage{padding-top:0}.hero{padding-block:84px 40px}}
+@media (max-width:640px){
+  html{scroll-padding-top:110px}
+  .wrap{padding-inline:18px}
+  section{padding-block:60px}
+  h2{font-size:32px;line-height:1.12}
+  .s-head{margin-bottom:28px;gap:12px}
+  .lede{font-size:18px;line-height:1.5}
+  .nav .bar{flex-wrap:wrap;justify-content:center;gap:7px;padding:8px 10px;border-radius:16px}
+  .nav .brandrow{width:100%;justify-content:center;gap:12px}
+  .nav .org-logo{height:21px;padding-right:12px}
+  .nav .logo{font-size:16px}
+  .nav .pills{width:100%;justify-content:center;gap:6px}
+  .nav .pills .pill{font-size:12px;padding:7px 11px}
+  .hero{padding-block:102px 36px}
+  .hmain{border-radius:20px}
+  .hnav{gap:6px;margin-top:18px}
+  .hd{font-size:12.5px;height:34px;padding-inline:12px;gap:7px}
+  .hpz{width:34px;height:34px}
+  .hpz::before,.hpz::after{top:11px}
+  .hpz::before{left:12px}.hpz::after{left:18px}
+  .hpz.paused::before{left:13px;top:10px}
+  .hauth{margin-top:20px}
+  .hauth .a1,.hauth .a2,.hauth .a3{font-size:14px;line-height:1.65}
+  .hauth .a4{font-size:12px;line-height:1.5}
+  .hlow{gap:16px;margin-top:22px}
+  .hero .hlow .lede{font-size:17px}
+  .hero .cta{gap:8px}
+  .hero .cta .pill{font-size:12.5px;padding:9px 12px}
+  .tl-head{display:block;margin-bottom:22px}
+  .tl-head .tl-k{display:block;margin-bottom:10px;font-size:17px}
+  .tl-head p{font-size:17px;line-height:1.6}
+  .tldr{padding-block:36px 20px}
+  .stat{padding:20px 12px}
+  .stat .sv{font-size:36px}
+  .stat .sl{font-size:13px}.stat .sl small{font-size:12px}
+  .wallband{min-height:330px}
+  #highlights .rail-head{display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:18px}
+  #highlights .rail-head h2{font-size:32px;max-width:100%}
+  #highlights .rail-ctl{justify-self:end}
+  #highlights .rail-ctl button{width:36px;height:36px}
+  #highlights .rail{grid-auto-columns:min(90%,420px);gap:14px}
+  #highlights .hl{padding:22px 18px 20px;grid-template-rows:minmax(58px,auto) auto minmax(72px,1fr);gap:12px;border-radius:22px}
+  #highlights .hl h3{font-size:21px;line-height:1.22}
+  #highlights .hl .vs,#highlights .hl .vs.long{gap:12px}
+  #highlights .hl .vs small{font-size:12px}
+  #highlights .hl .foot{font-size:12.5px;line-height:1.5}
+  #highlights .lal{font-size:17px}#highlights .lal small{font-size:10px}
+  .stagecard{padding:24px 22px;border-radius:24px}
+  .stagecard h3{font-size:27px}
+  .hparts{gap:8px;margin-bottom:24px}
+  .hparts .hp{font-size:12px;padding:8px 10px}
+  .toolstage{padding:10px;gap:12px;border-radius:22px}
+  .tp{padding:18px}
+  .panel{padding:22px}
+  .patterns{padding:20px}
+  .pat-head{display:block}
+  .pat-tabs{margin-top:14px;gap:6px}
+  .pat-tabs button{font-size:12px;padding:8px 10px}
+  .chartcard{padding:20px;border-radius:22px}
+  .chartcard h3{font-size:19px}
+  .legend{font-size:12px;gap:7px 12px}
+  .ratio-head{padding-top:28px;font-size:12px}
+  .ratio{padding-block:22px;gap:14px}
+  .ratio .k{font-size:40px}.ratio .v{font-size:28px}
+  .ratio .k+p{font-size:14px}
+  .gridcard{padding:18px 16px;border-radius:22px}
+  .gc-head{gap:16px}.gc-l{font-size:13px}
+  .seg button{font-size:12px;padding:9px 12px}
+  .demo{padding:16px;gap:20px;border-radius:24px;margin-top:22px}
+  .demo video{border-radius:14px}
+  #robot .demo h3{font-size:24px}
+  .demo .meta{gap:12px}
+  .xcard{padding:24px;gap:12px;border-radius:24px}
+  .xc-big{font-size:44px}
+  .xcard p{font-size:15px}
+  .xbars{height:160px}
+  .tiles{gap:14px}
+  .tile{padding:22px;border-radius:22px}
+  .tile .bign{font-size:36px}
+  #pear .vbars{height:250px;gap:12px}
+  .vbar .val{font-size:23px}.vbar .lab{font-size:12px}
+  .trio{gap:16px}.t3 .tn{font-size:clamp(42px,13vw,56px)}.t3 .tl{font-size:13px}
+  .sbs{padding:24px 16px;border-radius:22px}
+  .sbs .cols{gap:14px}.sbs .cols h3{font-size:17px}
+  #results th,#results td{padding:12px 14px}
+  .rprose p{font-size:15px;line-height:1.65}
+  .faq-top{gap:14px;margin-bottom:14px}
+  details summary{font-size:18px;line-height:1.4;padding-block:18px}
+  details .a{font-size:15px;line-height:1.6}
+  footer{padding-block:44px 48px}
+  footer .title{font-size:19px;line-height:1.4}
+}
+@media (max-width:360px){
+  .wrap{padding-inline:16px}
+  .hero .cta .pill{font-size:12px;padding-inline:10px}
+  .hd{padding-inline:9px;font-size:12px}
+  .stat .sv{font-size:32px}
+  #highlights .rail{grid-auto-columns:94%}
+  #highlights .hl{padding-inline:16px}
+  #highlights .hl h3{font-size:20px}
+  .chartcard{padding:16px}
+  .xcard{padding:20px}
+  .tile .bign{font-size:30px}
+  #pear .vbar .val{font-size:21px}
+}
+
+
+.uni-fig .ulab{display:none}
+.uni-fig .hubt{font-size:24px}
+.uni-legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 16px;margin:0 auto 12px;max-width:540px;color:var(--muted);font-size:12px;line-height:1.4}
+.uni-legend span::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--g);margin-right:6px;vertical-align:2px}
+@media(max-width:640px){.uni-legend{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;font-size:12px;margin-bottom:18px}}
+
+
+@media(max-width:640px){
+  #robowild .tw table{table-layout:fixed;width:100%;font-size:12px}
+  #robowild .tw th,#robowild .tw td{padding:11px 6px}
+  #robowild .tw th{white-space:normal;font-size:11px;line-height:1.35}
+  #robowild .tw th:first-child{width:43%}
+  #robowild .tw th:nth-child(2){width:26%}
+  #robowild .tw th:nth-child(3){width:31%}
+  #robowild .tw td:first-child{white-space:normal;line-height:1.4}
+  #robowild .tw tr.tot td{white-space:normal}
+}
+
 </style>
 
 </head><body>
@@ -890,7 +1110,7 @@ footer .authnote{margin-top:6px}
   <div class="wrap">
     <div class="tl-head rv"><span class="tl-k">Overview</span><p><b>Robota-RSI improves the harness around a fixed model.</b> A coding agent learns one shared strategy and tool library across RoboDojo tasks. Consolidation packages recurring tool sequences into checked skills, producing <b>Robota-Harness</b>. The shared harness supports transfer to other model backbones and platforms. Post-training adapts a separate copy to each new task while retaining its skills.</p></div>
     <div class="uni tl-uni rv">
-      <div class="uni-fig"><svg id="unisvg" viewBox="0 0 640 420" role="img" aria-label="RoboDojo task configurations in six groups, every one connected to the same single harness"></svg></div>
+      <div class="uni-fig"><svg id="unisvg" viewBox="0 0 640 420" role="img" aria-label="RoboDojo task configurations in six groups, every one connected to the same single harness"></svg><div class="uni-legend"><span>Open</span><span>Generalization</span><span>Generalization (random)</span><span>Precision</span><span>Long-Horizon</span><span>Memory</span></div></div>
       <div class="uni-big uvis">
         <div class="ub urow"><span class="uk">Shared on RoboDojo</span><span class="uv">Each harness setting uses one strategy and executable library across all 34 configurations.</span></div>
         <div class="ub urow" style="--d:.15s"><span class="uk">Tested platforms</span><div class="icons"><span class="ic" style="--rc:#6A9F1C"><svg class="rob" viewBox="12 30 136 62" aria-hidden="true"><line class="gl" x1="8" y1="88" x2="152" y2="88"/><rect class="ob" x="72" y="78" width="16" height="10" rx="2"/><rect class="bs" x="20" y="80" width="20" height="8" rx="2"/><g class="sw" style="transform-origin:30px 78px"><path class="lk" d="M30 78 L36 48 L62 40 L66 56"/><circle class="jt" cx="36" cy="48" r="3.6"/><path class="lk" d="M61 58 v8 M71 58 v8"/></g><circle class="jt" cx="30" cy="78" r="4"/><g transform="translate(160,0) scale(-1,1)"><rect class="bs" x="20" y="80" width="20" height="8" rx="2"/><g class="sw d2" style="transform-origin:30px 78px"><path class="lk" d="M30 78 L36 48 L62 40 L66 56"/><circle class="jt" cx="36" cy="48" r="3.6"/><path class="lk" d="M61 58 v8 M71 58 v8"/></g><circle class="jt" cx="30" cy="78" r="4"/></g></svg>RoboDojo</span><span class="ic" style="--rc:#5B7FA6"><svg class="rob" viewBox="22 24 116 68" aria-hidden="true"><line class="gl" x1="8" y1="88" x2="152" y2="88"/><rect class="ob" x="104" y="80" width="18" height="8" rx="3"/><rect class="bs" x="40" y="80" width="28" height="8" rx="2"/><path class="lk" d="M54 80 V56"/><g class="sw" style="transform-origin:54px 54px"><path class="lk" d="M54 54 L92 34 L112 46 L112 60"/><circle class="jt" cx="92" cy="34" r="4"/><path class="lk" d="M107 62 v8 M117 62 v8"/></g><circle class="jt" cx="54" cy="54" r="4.4"/></svg>LIBERO</span><span class="ic" style="--rc:#2F9384"><svg class="rob" viewBox="8 12 144 86" aria-hidden="true"><line class="gl" x1="8" y1="94" x2="152" y2="94"/><rect class="bs" x="48" y="58" width="64" height="26" rx="4"/><circle class="jt" cx="58" cy="88" r="5"/><circle class="jt" cx="102" cy="88" r="5"/><path class="lk" d="M80 58 V24"/><rect class="bs" x="73" y="16" width="14" height="8" rx="2"/><g class="sw" style="transform-origin:54px 58px"><path class="lk" d="M54 58 L42 38 L22 44 L20 56"/><path class="lk" d="M15 58 v7 M25 58 v7"/></g><g class="sw d2" style="transform-origin:106px 58px"><path class="lk" d="M106 58 L118 38 L138 44 L140 56"/><path class="lk" d="M135 58 v7 M145 58 v7"/></g></svg>RoboWild</span><span class="ic" style="--rc:#B8742F"><svg class="rob" viewBox="10 34 140 58" aria-hidden="true"><line class="gl" x1="8" y1="88" x2="152" y2="88"/><rect class="ob" x="60" y="80" width="7" height="8" rx="1"/><rect class="ob" x="69" y="80" width="7" height="8" rx="1"/><rect class="ob" x="78" y="80" width="7" height="8" rx="1"/><rect class="ob" x="87" y="80" width="7" height="8" rx="1"/><rect class="bs" x="16" y="78" width="22" height="10" rx="3"/><g class="sw" style="transform-origin:27px 76px"><path class="lk thick" d="M27 76 L34 46 L58 50"/><path class="lk" d="M58 50 L60 62 M55 64 v6 M64 64 v6"/></g><circle class="jt" cx="27" cy="76" r="4.4"/><g transform="translate(160,0) scale(-1,1)"><rect class="bs" x="16" y="78" width="22" height="10" rx="3"/><g class="sw d2" style="transform-origin:27px 76px"><path class="lk thick" d="M27 76 L34 46 L58 50"/><path class="lk" d="M58 50 L60 62 M55 64 v6 M64 64 v6"/></g><circle class="jt" cx="27" cy="76" r="4.4"/></g></svg>Robot</span></div></div>
@@ -919,7 +1139,7 @@ footer .authnote{margin-top:6px}
       <h2>What Robota-Harness changes.</h2>
       <div class="rail-ctl"><button type="button" id="rail-prev" aria-label="Previous highlight">‹</button><button type="button" id="rail-next" aria-label="Next highlight">›</button></div>
     </div>
-    <div class="rail" id="rail">
+    <div class="rail" id="rail" tabindex="0" aria-label="Robota-Harness highlights">
       <article class="hl rv">
         <h3>Opus 5.5 success:<br>9.1% → 49.4%.</h3>
         <div class="vis"><div class="vs"><div><span class="bign g cnt">168</span><small>with Robota-Harness</small></div><div><span class="bign dim cnt">31</span><small>Opus 5.5, no harness</small></div></div></div>
@@ -1264,7 +1484,7 @@ footer .authnote{margin-top:6px}
         <div class="xc-top"><span class="xc-k">PEAR</span><span class="xc-w">Open 27B model</span></div>
         <div class="xc-big"><span class="g">24.4%</span><small>from 2.1%</small></div>
         <p>Direct transfer of the Opus-pretrained harness reaches 16.8%. Consolidation with PEAR feedback raises success to 24.4%.</p>
-        <div class="xbars" role="img" aria-label="PEAR success on 340 episodes: without harness 2.1%, pretrained transfer 16.8%, Robota-Harness 24.4%">
+        <div class="xbars three" role="img" aria-label="PEAR success on 340 episodes: without harness 2.1%, pretrained transfer 16.8%, Robota-Harness 24.4%">
           <div class="xb none"><b class="grow-y" style="height:8.6%"></b><span>2.1%</span><em>no harness</em></div>
           <div class="xb us"><b class="grow-y" style="height:68.9%;--d:.2s"></b><span>16.8%</span><em>transferred</em></div>
           <div class="xb us"><b class="grow-y" style="height:100%;--d:.3s"></b><span>24.4%</span><em>Robota-Harness</em></div>
@@ -1520,11 +1740,15 @@ footer .authnote{margin-top:6px}
   }
   function observe(root){if(!io)return;(root||document).querySelectorAll(".rv:not(.in)").forEach(function(el){io.observe(el);});}
 
-  var rail=document.getElementById("rail"),dots=document.querySelectorAll("#rail-dots i");
-  function cardW(){var c=rail.querySelector(".hl");return c?c.getBoundingClientRect().width+20:400;}
-  document.getElementById("rail-prev").addEventListener("click",function(){rail.scrollBy({left:-cardW(),behavior:REDUCE?"auto":"smooth"});});
-  document.getElementById("rail-next").addEventListener("click",function(){rail.scrollBy({left:cardW(),behavior:REDUCE?"auto":"smooth"});});
-  rail.addEventListener("scroll",function(){var i=Math.round(rail.scrollLeft/cardW());dots.forEach(function(d,j){d.classList.toggle("on",j===Math.min(i,dots.length-1));});},{passive:true});
+  var rail=document.getElementById("rail"),dotRoot=document.getElementById("rail-dots"),prev=document.getElementById("rail-prev"),next=document.getElementById("rail-next"),snapPoints=[];
+  function railPosition(){var x=rail.scrollLeft,nearest=0;snapPoints.forEach(function(p,i){if(Math.abs(p-x)<Math.abs(snapPoints[nearest]-x))nearest=i;});return nearest;}
+  function paintRail(){var active=railPosition(),max=rail.scrollWidth-rail.clientWidth;prev.disabled=rail.scrollLeft<2;next.disabled=rail.scrollLeft>max-2;dotRoot.querySelectorAll("i").forEach(function(d,i){d.classList.toggle("on",i===active);});}
+  function sizeRail(){var cards=rail.querySelectorAll(".hl"),max=rail.scrollWidth-rail.clientWidth,origin=cards[0].offsetLeft;snapPoints=[];cards.forEach(function(c){var x=Math.min(max,c.offsetLeft-origin);if(!snapPoints.length||Math.abs(x-snapPoints[snapPoints.length-1])>2)snapPoints.push(x);});dotRoot.innerHTML=snapPoints.map(function(){return "<i></i>";}).join("");paintRail();}
+  function moveRail(direction){var i=Math.max(0,Math.min(snapPoints.length-1,railPosition()+direction));rail.scrollTo({left:snapPoints[i],behavior:REDUCE?"instant":"smooth"});}
+  prev.addEventListener("click",function(){moveRail(-1);});next.addEventListener("click",function(){moveRail(1);});
+  rail.addEventListener("scroll",paintRail,{passive:true});
+  rail.addEventListener("keydown",function(e){if(e.target!==rail)return;if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();moveRail(e.key==="ArrowLeft"?-1:1);}});
+  window.addEventListener("resize",sizeRail);sizeRail();
 
   var G=[["Open",13.3],["Generalization",10.0],["Generalization (random)",-1.4],["Precision",8.0],["Long-Horizon",30.0],["Memory",10.0]];
   document.getElementById("gbars").innerHTML=G.map(function(r,i){
@@ -1581,12 +1805,12 @@ footer .authnote{margin-top:6px}
   })();
 
 
-  (function(){var el=document.getElementById("wildchart");if(!el)return;
+  function renderWild(){var el=document.getElementById("wildchart");if(!el)return;
     var X=Array.from({length:31},function(_,i){return i;});
     var WL=[{n:"From scratch",c:"#6b6b6b",d:"6 5",v:[0.166975, 0.17687, 0.218535, 0.2338125, 0.30048, 0.31159000000000003, 0.3143675, 0.3341575, 0.3341575, 0.33572, 0.355515, 0.3638475, 0.3638475, 0.3638475, 0.3638475, 0.36612, 0.36612, 0.39112, 0.394245, 0.394245, 0.394245, 0.4025775, 0.4025775, 0.40414, 0.40414, 0.4124725, 0.4124725, 0.4124725, 0.4124725, 0.4124725, 0.4124725]},
             {n:"Harness Pre-training",c:"var(--s-pre)",d:"",v:[0.1293375, 0.1954825, 0.30798000000000003, 0.328815, 0.328815, 0.3371475, 0.3371475, 0.3477525, 0.3732725, 0.37796, 0.383515, 0.4038275, 0.4038275, 0.41664, 0.436535, 0.441535, 0.45039, 0.45872250000000003, 0.45872250000000003, 0.45872250000000003, 0.45872250000000003, 0.45872250000000003, 0.45872250000000003, 0.460995, 0.460995, 0.460995, 0.460995, 0.460995, 0.4632675, 0.4632675, 0.4632675]},
             {n:"Robota-Harness",c:"var(--fb-g)",d:"",v:[0.1664875, 0.26406, 0.4145775, 0.46077, 0.48993749999999997, 0.50296, 0.5187575, 0.5187575, 0.5187575, 0.5187575, 0.52032, 0.52032, 0.5494875, 0.5494875, 0.566155, 0.6300475, 0.63005, 0.63005, 0.6323225, 0.640655, 0.640655, 0.6429275, 0.6429275, 0.6429275, 0.665145, 0.665145, 0.665145, 0.665145, 0.6818175, 0.6818175, 0.6818175]}];
-    var W=640,H=320,L=44,Rm=70,T=14,B=40,sx=function(x){return L+(W-L-Rm)*x/30;},sy=function(y){return T+(H-T-B)*(1-y/0.75);};
+    var W=Math.max(220,el.clientWidth||640),H=W<420?280:320,L=34,Rm=52,T=14,B=40,sx=function(x){return L+(W-L-Rm)*x/30;},sy=function(y){return T+(H-T-B)*(1-y/0.75);};
     function smooth(P){var n=P.length,d=[],m=[],i;for(i=0;i<n-1;i++)d[i]=(P[i+1][1]-P[i][1])/(P[i+1][0]-P[i][0]);
       m[0]=d[0];m[n-1]=d[n-2];for(i=1;i<n-1;i++)m[i]=d[i-1]*d[i]<=0?0:(d[i-1]+d[i])/2;
       for(i=0;i<n-1;i++){if(d[i]===0){m[i]=m[i+1]=0;continue;}var a=m[i]/d[i],b=m[i+1]/d[i],q=a*a+b*b;if(q>9){var t=3/Math.sqrt(q);m[i]=t*a*d[i];m[i+1]=t*b*d[i];}}
@@ -1607,7 +1831,8 @@ footer .authnote{margin-top:6px}
     HOOKS.wild=function(){var r=document.getElementById("wclipr");if(!r)return;var t0=performance.now(),D=1600;
       function tick(now){var k=Math.max(0,Math.min(1,(now-t0)/D)),e=1-Math.pow(1-k,3);r.setAttribute("width",(W*e).toFixed(1));if(k<1)requestAnimationFrame(tick);}
       r.setAttribute("width","0");requestAnimationFrame(tick);};
-  })();
+  }
+  renderWild();window.addEventListener("resize",renderWild);
 
   var PAIRS={
     t3:{note:"Execution examples for placing an object in a drawer.",o:"assets/libero/final/ours_t3_r10.mp4",a:"assets/libero/final/opus_t3_r10.mp4",ok:[null,null]},

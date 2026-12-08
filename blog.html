@@ -370,6 +370,90 @@ video{width:100%;border-radius:14px;display:block;background:#000}
   .tasks10{grid-template-columns:repeat(2,minmax(0,1fr))}.vgrid{grid-template-columns:1fr}.rsteps{grid-template-columns:repeat(2,minmax(0,1fr))}
   .steps{grid-template-columns:1fr}.bar{grid-template-columns:110px 1fr 84px}.db{grid-template-columns:84px 1fr 110px}.trace{grid-template-columns:1fr}}
 @media (max-width:560px){.shell,.hero,.layout{padding-left:16px;padding-right:16px}.fig{padding:16px}.e-top{width:100%}}
+
+/* Reading layout and responsive figures. */
+body{font-size:17px;line-height:1.72}
+.hero{max-width:1020px;margin-top:52px;padding:0 28px 0 272px}
+h1{font-size:clamp(32px,4.1vw,46px);line-height:1.12;letter-spacing:-.025em}
+.sub{font-size:18px;line-height:1.65;max-width:62ch}
+.tag{display:flex;width:fit-content;margin-top:20px}
+.back{min-height:42px;align-items:center}
+.layout{max-width:1020px;grid-template-columns:200px minmax(0,720px);gap:44px;margin-top:40px;padding-bottom:80px}
+.toc{font-size:13px;line-height:1.45;padding-right:12px}
+.toc a{padding-block:6px}.toc a.s2{font-size:12px}
+.mobile-contents{display:none}
+.sec{margin-bottom:56px}
+h2{font-size:clamp(26px,2.3vw,30px);line-height:1.22;margin-bottom:16px;text-wrap:balance}
+h3{font-size:22px;line-height:1.3;margin-top:32px}
+p{margin-bottom:18px}
+.tldr{padding:24px;border-radius:20px}.tldr h2{font-size:22px;line-height:1.25}
+figure{margin:26px 0 30px}.fig{padding:22px;border-radius:18px}
+figcaption{font-size:13px;line-height:1.55;margin-top:10px}
+.ov{grid-template-columns:1fr 18px 1fr 18px 1fr;gap:8px}
+.ovb{padding:14px 12px;gap:9px}.ovb .k{line-height:1.35}.ovb .t{font-size:16px;line-height:1.3}.ovb .an{font-size:12px;line-height:1.5}
+.ovstats{gap:16px;margin-top:20px}.ovs .k{line-height:1.45;margin-bottom:6px}.ovs .v{font-size:24px;white-space:nowrap}
+.tbl{min-width:490px;font-size:14px;line-height:1.5}
+.tbl th{font:600 12px/1.4 var(--body);padding:12px}
+.tbl td{padding:12px;vertical-align:middle}
+.tbl td.r{white-space:nowrap}
+.tbl td:first-child{min-width:160px}.tbl th:first-child{min-width:160px}
+#models figure:last-of-type .tbl{min-width:610px}
+.tw{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--pre) transparent}
+.pat-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:20px}
+.pat-tabs button{min-height:42px;justify-content:flex-start;padding:9px 12px;font-size:13px;line-height:1.3;text-align:left}
+.pat-sig{line-height:1.45;margin-bottom:16px}
+.pat{min-height:124px}
+.flow:not(.rows){display:grid;grid-template-columns:repeat(5,minmax(0,1fr) 12px) minmax(0,1fr);gap:6px;align-items:center}
+.flow:not(.rows) .nd{padding:10px 6px;text-align:center;line-height:1.35;font-size:12.5px}
+.flow:not(.rows) .ar{width:12px}
+.flow.rows{gap:14px}.flow .row{gap:7px}.nd{line-height:1.35}
+.arch{gap:28px}.arow{grid-template-columns:68px minmax(0,1fr);gap:12px}
+.acells{gap:12px}.abox{padding:12px;gap:5px}.abox b{font-size:14px;line-height:1.3}.abox span{font-size:12.5px;line-height:1.5}
+.sk4{gap:12px}.sk4 code{font-size:12px;line-height:1.6}
+.trace{gap:12px}.trace .tx{font-size:13px}.tctl button{min-height:36px;min-width:36px}
+.legend{gap:8px 16px;font-size:12px;line-height:1.5}
+.vgrid{gap:20px}.vgrid .crop{aspect-ratio:16/9}.vgrid video{width:100%;height:100%;object-fit:contain}.vgrid figcaption{font-size:13px;line-height:1.55;margin-top:10px}
+.cite pre{font-size:12px;line-height:1.65;padding:20px;scrollbar-width:thin}
+@media (min-width:641px) and (max-width:900px){
+ .ov{grid-template-columns:1fr 18px 1fr 18px 1fr}.link{display:block}.ovstats{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .wires{display:block}.arow{grid-template-columns:68px minmax(0,1fr)}.arow+.arow::before{display:none}
+ .acells.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.acells.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .alab{padding-top:10px}.alab span{display:block;margin-bottom:6px}.sk4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rules{grid-template-columns:repeat(2,minmax(0,1fr))}.vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+ .hero{max-width:776px;padding:0 28px;margin-top:42px}
+ .layout{max-width:776px;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:32px}
+ .mobile-contents{display:block;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:0 18px}
+ .mobile-contents summary{font-size:14px;font-weight:600;cursor:pointer;padding:14px 0;color:var(--ink)}
+ .mobile-contents nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px;padding:0 0 16px;font-size:13px;line-height:1.45}
+ .mobile-contents a{padding:5px 0;text-decoration:none;color:var(--ink-2)}.mobile-contents a.s2{display:none}
+}
+@media (max-width:640px){
+ header.top{padding-top:22px}.shell,.hero,.layout{padding-left:20px;padding-right:20px}
+ .hero{margin-top:32px}.brand .r{font-size:12px}h1{font-size:34px;line-height:1.12}.sub{font-size:17px;line-height:1.65;margin-top:20px}
+ .tag{margin-top:18px}.back{font-size:12px;padding:8px 12px}.meta{gap:8px 18px;margin-top:24px;padding-top:16px;font-size:12px}
+ .layout{margin-top:28px;gap:24px}.sec{margin-bottom:44px}h2{font-size:26px}h3{font-size:21px;margin-top:28px}
+ .tldr{padding:20px}.tldr h2{font-size:21px}.fig{padding:16px;border-radius:16px}.fig.tw{padding:8px}
+ figure{margin:22px 0 26px}.tbl th,.tbl td{padding:11px 10px}.tbl{font-size:13.5px}
+ .ov{grid-template-columns:1fr;gap:10px}.ovb{padding:16px;gap:6px}.ovb .t{font-size:18px}.ovb .k{font-size:12px}.ovb .an{font-size:13px}
+ .ovstats{grid-template-columns:1fr;gap:10px;margin-top:18px}.ovs{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding-top:12px}.ovs .k{font-size:12px;margin:0}.ovs .v{font-size:22px}.ovs .v span{font-size:15px}
+ .pat-tabs{gap:6px}.pat-tabs button{padding:9px 8px;font-size:12px;gap:6px;min-height:44px;border-radius:12px}.pat-tabs button b{font-size:10px}
+ .pat-sig{font-size:12px}.pat{min-height:0}
+ .flow:not(.rows){display:flex;flex-direction:column;align-items:center;gap:7px}
+ .flow:not(.rows) .nd{width:100%;font-size:13px;padding:9px 12px}
+ .flow:not(.rows) .ar,.flow.rows .ar{width:2px;height:12px}
+ .flow:not(.rows) .ar::after,.flow.rows .ar::after{top:auto;right:auto;left:-4px;bottom:-2px;border:5px solid transparent;border-top:6px solid var(--none);border-bottom:0}
+ .flow.rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+ .flow .row{flex-direction:column;align-items:center;gap:7px;min-width:0}.flow.rows .nd{width:100%;text-align:center;font-size:12px;padding:9px 7px}
+ .arch{gap:24px}.arow{grid-template-columns:1fr;gap:8px}.alab{font-size:13px}.alab span{font-size:11px}
+ .abox{padding:13px;gap:4px}.abox b{font-size:15px}.abox span{font-size:13px}.abox small{font-size:11px}.abox.big{padding:14px}.sk4{gap:16px 12px}.sk4 code{font-size:12px}
+ .trace{grid-template-columns:auto minmax(0,1fr)}.trace .tx{min-height:0}.tctl{grid-column:1/-1;justify-content:flex-end}.tctl button{min-height:40px;min-width:40px}
+ .bar{grid-template-columns:minmax(0,1fr) auto;gap:9px 12px}.bar .tr{grid-column:1/-1;grid-row:2;height:10px}.bar .v{font-size:13px;white-space:nowrap}.bars{gap:18px}
+ .vgrid{grid-template-columns:1fr;gap:24px}.cite pre{padding:16px;font-size:11.5px}
+ .mobile-contents nav{grid-template-columns:1fr;gap:2px;max-height:55vh;overflow-y:auto}
+}
+@media (max-width:360px){.shell,.hero,.layout{padding-left:16px;padding-right:16px}h1{font-size:31px}.tldr{padding:18px}.tldr h2{font-size:20px}.fig{padding:13px}.fig.tw{padding:7px}.pat-tabs button{font-size:11.5px;padding:8px}.ovb{padding:14px}.ovs{grid-template-columns:1fr auto;gap:8px}.ovs .k{font-size:11.5px}.ovs .v{font-size:20px}}
 </style>
 </head>
 <body>
@@ -403,6 +487,22 @@ video{width:100%;border-radius:14px;display:block;background:#000}
     <a href="#end">8. Conclusion</a>
     <a href="#cite">Citation</a>
   </nav>
+  <details class="mobile-contents"><summary>Contents</summary><nav aria-label="Article sections">
+    <a href="#tldr">Overview</a>
+    <a href="#intro">1. Why a shared harness?</a>
+    <a href="#pre">2. Harness Pre-training</a>
+    <a href="#con">3. Harness Consolidation</a>
+    <a class="s2" href="#c-pack">Composition patterns</a>
+    <a class="s2" href="#c-res">Performance and cost</a>
+    <a href="#arch-sec">4. Robota-Harness architecture</a>
+    <a href="#post">5. Harness Post-training</a>
+    <a class="s2" href="#p-real">Robot deployment</a>
+    <a href="#models">6. Transfer across backbones</a>
+    <a class="s2" href="#libero">Transfer to LIBERO</a>
+    <a href="#related">7. Relation to prior work</a>
+    <a href="#end">8. Conclusion</a>
+    <a href="#cite">Citation</a>
+  </nav></details>
   <article>
     <section class="sec tldr rv" id="tldr">
       <h2>One shared starting point, three stages</h2>
@@ -696,7 +796,10 @@ function mkPath(svg,d,cls,id,stroke){var p=document.createElementNS(NS,"path");p
   var X=[];for(var q=0;q<31;q++)X.push(q);
   var S=[["From scratch","var(--muted)","6 5",[0.166975,0.17687,0.218535,0.2338125,0.30048,0.31159000000000003,0.3143675,0.3341575,0.3341575,0.33572,0.355515,0.3638475,0.3638475,0.3638475,0.3638475,0.36612,0.36612,0.39112,0.394245,0.394245,0.394245,0.4025775,0.4025775,0.40414,0.40414,0.4124725,0.4124725,0.4124725,0.4124725,0.4124725,0.4124725]],["Harness Pre-training","var(--pre)","",[0.1293375,0.1954825,0.30798000000000003,0.328815,0.328815,0.3371475,0.3371475,0.3477525,0.3732725,0.37796,0.383515,0.4038275,0.4038275,0.41664,0.436535,0.441535,0.45039,0.45872250000000003,0.45872250000000003,0.45872250000000003,0.45872250000000003,0.45872250000000003,0.45872250000000003,0.460995,0.460995,0.460995,0.460995,0.460995,0.4632675,0.4632675,0.4632675]],["Robota-Harness","var(--g)","",[0.1664875,0.26406,0.4145775,0.46077,0.48993749999999997,0.50296,0.5187575,0.5187575,0.5187575,0.5187575,0.52032,0.52032,0.5494875,0.5494875,0.566155,0.6300475,0.63005,0.63005,0.6323225,0.640655,0.640655,0.6429275,0.6429275,0.6429275,0.665145,0.665145,0.665145,0.665145,0.6818175,0.6818175,0.6818175]]];
   var KEEP=X;
-  var W=640,H=300,L=40,Rm=60,T=10,Bm=38,sx=function(x){return L+(W-L-Rm)*x/30;},sy=function(y){return T+(H-T-Bm)*(1-y/.75);};
+  var lastWidth=0;
+  function drawChart(){
+  var width=Math.max(240,Math.round(el.clientWidth));if(width===lastWidth)return;lastWidth=width;
+  var W=width,H=width<440?280:310,L=34,Rm=54,T=14,Bm=38,sx=function(x){return L+(W-L-Rm)*x/30;},sy=function(y){return T+(H-T-Bm)*(1-y/.75);};
   var s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Mean best development progress over 30 RSI steps per task: from scratch 0.412, from Harness Pre-training 0.463, from Robota-Harness 0.682">';
   [0,.2,.4,.6].forEach(function(y){s+='<line x1="'+L+'" x2="'+(W-Rm)+'" y1="'+sy(y)+'" y2="'+sy(y)+'" stroke="var(--line)"/><text x="'+(L-8)+'" y="'+(sy(y)+4)+'" text-anchor="end" font-size="11" fill="var(--muted)">'+y.toFixed(1)+'</text>';});
   [0,6,12,18,24,30].forEach(function(x){s+='<text x="'+sx(x)+'" y="'+(H-Bm+18)+'" text-anchor="middle" font-size="11" fill="var(--muted)">'+x+'</text>';});
@@ -710,7 +813,9 @@ function mkPath(svg,d,cls,id,stroke){var p=document.createElementNS(NS,"path");p
   if(REDUCE){paths.forEach(finalDash);return;}
   paths.forEach(function(p){var L2=p.getTotalLength();p.style.strokeDasharray=L2+" "+L2;p.style.strokeDashoffset=L2;});dots.forEach(function(d){d.style.opacity=0;});
   inView(el,function(){paths.forEach(function(p,k){p.style.transition="stroke-dashoffset 1.8s cubic-bezier(.2,.7,.2,1) "+(k*.15)+"s";p.style.strokeDashoffset=0;setTimeout(function(){p.style.transition="none";finalDash(p);},2300+k*150);});
-    dots.forEach(function(d){d.style.transition="opacity .5s 1.6s";d.style.opacity=1;});},.3);})();
+    dots.forEach(function(d){d.style.transition="opacity .5s 1.6s";d.style.opacity=1;});},.3);
+  }
+  drawChart();if("ResizeObserver" in window)new ResizeObserver(drawChart).observe(el);else window.addEventListener("resize",drawChart);})();
 
 })();
 </script>

@@ -22,7 +22,7 @@ function visLoop(el,step){var run=false,vis=false,last=0;
   if("IntersectionObserver" in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;sync();},{threshold:.08}).observe(el);else{vis=true;sync();}
   document.addEventListener("visibilitychange",sync);return {sync:sync};}
 function sizeTo(r,cam,canvas,aspect){var w=canvas.clientWidth||600,h=Math.round(w/aspect);r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();return {w:w,h:h};}
-function proj(v,cam,W,H){var p=v.clone().project(cam);return [(p.x+1)/2*W,(1-p.y)/2*H];}
+function proj(v,cam,W,H){cam.updateMatrixWorld();var p=v.clone().project(cam);return [(p.x+1)/2*W,(1-p.y)/2*H];}
 function ease(k){return k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;}
 function easeOut(k){return 1-Math.pow(1-k,3);}
 function fmtN(v,dec){var s=v.toFixed(dec),p=s.split(".");return p[0].replace(/\B(?=(\d{3})+(?!\d))/g,",")+(p[1]?"."+p[1]:"");}
@@ -319,7 +319,7 @@ function cardView(cv,aspect,build){
   build(v);
   v.size=function(){var s=sizeTo(R,v.cam,cv,aspect);v.W=s.w;v.H=s.h;};v.size();
   v.lab=function(cls,html){var d=document.createElement("div");d.className="lal "+(cls||"");d.innerHTML=html;v.ov.appendChild(d);return d;};
-  v.pos=function(d,p,dx,dy){var q=proj(p,v.cam,v.W,v.H),x=q[0]+(dx||0)+cv.offsetLeft,y=q[1]+(dy||0)+cv.offsetTop,lw=d.offsetWidth,lh=d.offsetHeight,ow=v.ov.clientWidth||v.W;if(lh){y=Math.max(y,lh+4);x=Math.min(Math.max(x,lw/2+4),ow-lw/2-4);}return [x,y];};
+  v.pos=function(d,p,dx,dy){var q=proj(p,v.cam,v.W,v.H),x=q[0]+(dx||0)+cv.offsetLeft,y=q[1]+(dy||0)+cv.offsetTop,lw=d.offsetWidth,lh=d.offsetHeight,ow=v.ov.clientWidth||v.W;if(lh){y=Math.min(Math.max(y,lh+4),(v.ov.clientHeight||v.H)-4);x=Math.min(Math.max(x,lw/2+4),ow-lw/2-4);}return [x,y];};
   v.put=function(d,xy){d.style.transform="translate("+xy[0].toFixed(1)+"px,"+xy[1].toFixed(1)+"px) translate(-50%,-100%)";};
   v.place=function(d,p,dx,dy){var xy=v.pos(d,p,dx,dy);v.put(d,xy);return xy;};
   var rt;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){v.size();v.frame(0);},120);});
@@ -368,14 +368,14 @@ function plateMesh(parent,w,h,d,fill,edge){var g=new T.Group(),m=new T.Mesh(new 
   var lB=v.lab("","<span>0.00 min</span><small>before consolidation</small>"),lG=v.lab("g","<span>0.00 min</span><small>Robota-Harness</small>");
   var PER=TB*SPM+2.4;
   v.frame=function(){var t=REDUCE?PER-1:(v.time%PER),m=t/SPM,sw=REDUCE?0:Math.sin(v.time*.3)*.18;
-    v.cam.position.set(-1.0+Math.sin(sw)*1.2,2.4,3.6);v.cam.lookAt(1.6,0,0);
+    v.cam.position.set(1.6+Math.sin(sw)*.45,2.8,5.0);v.cam.lookAt(1.6,.05,0);
     var fg=Math.min(1,m/TG),fb=Math.min(1,m/TB);
     v.rg.position.x=fg*LEN-.0;v.rg.position.y=.15+(fg<1?Math.abs(Math.sin(m*5))*.08:0);v.rg.rotation.z=fg<1?-m*2.2:0;
     v.rb.position.x=fb*LEN-.0;v.rb.position.y=.15+(fb<1?Math.abs(Math.sin(m*5))*.08:0);v.rb.rotation.z=fb<1?-m*1.5:0;
     lG.firstChild.textContent=(fg<1?m:TG).toFixed(2)+" min"+(fg>=1?" ✓":"");lB.firstChild.textContent=(fb<1?m:TB).toFixed(2)+" min"+(fb>=1?" ✓":"");
-    var pG=v.pos(lG,v.rg.position.clone().add(new T.Vector3(0,.35,0))),pB=v.pos(lB,v.rb.position.clone().add(new T.Vector3(0,.35,0)));
-    var hG=lG.offsetHeight,hB=lB.offsetHeight;if(hG&&Math.abs(pB[0]-pG[0])<(lB.offsetWidth+lG.offsetWidth)/2+6&&pB[1]>pG[1]-hG-2&&pB[1]-hB<pG[1]+2){var up=pG[1]-hG-2;if(up>=hB+4)pB[1]=up;else{pB[1]=hB+4;pG[1]=Math.max(pG[1],pB[1]+hG+2);}}
-    v.put(lG,pG);v.put(lB,pB);
+    // Keep the labels aligned above the tracks at narrow widths.
+    v.put(lB,[v.W*.25,Math.max(46,lB.offsetHeight+4)]);
+    v.put(lG,[v.W*.75,Math.max(46,lG.offsetHeight+4)]);
     v.R.render(v.scene,v.cam);};
   v.frame(0);
 })();
