@@ -1,0 +1,1298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robota-RSI Blog</title>
+<meta name="description" content="Robota-RSI: one robot harness trained through pre-training, consolidation and post-training, with model weights fixed. Architecture, motion, perception and acceleration in detail.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&display=swap">
+<style>
+:root{
+  --bg:#F9F7F2; --band:#F0EDE5; --card:#FFFFFF; --ink:#151515; --ink-2:#4A4A47; --muted:#7A7973; --line:#E3DFD5;
+  --g:#76B900; --g-text:#4A7800; --g-soft:#EEF6DC; --pre:#B3B0A8; --none:#D6D3CB; --bad:#C2453A; --warn:#C98F00;
+  --c1:#4A7800; --c2:#4F6F96; --c3:#2C8577; --c4:#B06A2C; --wire:#A9A69D;
+  --display:"Inter Tight","Inter","Helvetica Neue",Arial,sans-serif;
+  --body:"Inter","Helvetica Neue",Arial,sans-serif;
+  --mono:"Inter","Helvetica Neue",Arial,sans-serif; --code:ui-monospace,"SF Mono",Menlo,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0B0B0B; --band:#141414; --card:#151515; --ink:#F2F2F2; --ink-2:#C9C9C9; --muted:#8F8F8F; --line:#272727;
+  --g:#76B900; --g-text:#8CCB1F; --g-soft:#18230A; --pre:#5E5E5E; --none:#3A3A3A; --bad:#F08A74; --warn:#E3B341;
+  --c1:#8CCB1F; --c2:#8FB0D8; --c3:#5FC4B4; --c4:#E0A26A; --wire:#4A4A4A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0B0B0B; --band:#141414; --card:#151515; --ink:#F2F2F2; --ink-2:#C9C9C9; --muted:#8F8F8F; --line:#272727;
+  --g:#76B900; --g-text:#8CCB1F; --g-soft:#18230A; --pre:#5E5E5E; --none:#3A3A3A; --bad:#F08A74; --warn:#E3B341;
+  --c1:#8CCB1F; --c2:#8FB0D8; --c3:#5FC4B4; --c4:#E0A26A; --wire:#4A4A4A; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:24px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.72;-webkit-font-smoothing:antialiased}
+a{color:var(--g-text);text-underline-offset:2px}
+code,.m{font-family:var(--body);font-size:.95em;font-weight:500;color:var(--ink)}
+header.top{position:relative;overflow:hidden;padding:28px 0 0}
+.glow{position:absolute;right:-120px;top:-160px;width:560px;height:560px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(118,185,0,.24),rgba(118,185,0,0) 62%)}
+@media (prefers-reduced-motion:no-preference){.glow{animation:breathe 9s ease-in-out infinite}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.08) translate(-14px,10px)}}
+.shell{max-width:1260px;margin:0 auto;padding:0 28px}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand a{font:600 17px/1 var(--display);color:var(--ink);text-decoration:none}
+.brand .r{font-size:14px;color:var(--muted)}
+.hero{max-width:860px;margin:56px auto 0;padding:0 28px}
+.back{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-size:13.5px;color:var(--ink);text-decoration:none}
+.tag{display:inline-flex;gap:8px;align-items:center;margin-top:28px;font-size:13px;color:var(--ink-2)}
+.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--g)}
+h1{font-family:var(--display);font-weight:500;font-size:clamp(32px,4.4vw,48px);line-height:1.13;letter-spacing:-.025em;margin:14px 0 0;text-wrap:balance}
+.sub{font-size:17.5px;color:var(--ink-2);margin:18px 0 0;max-width:64ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.meta b{color:var(--ink);font-weight:600;margin-right:6px}
+.layout{display:grid;grid-template-columns:200px minmax(0,740px) 210px;gap:40px;justify-content:center;max-width:1300px;margin:46px auto 0;padding:0 28px 90px}
+.toc{position:sticky;top:24px;align-self:start;font-size:13px;max-height:calc(100vh - 48px);overflow:auto}
+.toc .k{font:600 11.5px/1 var(--mono);letter-spacing:0;color:var(--muted);margin-bottom:14px}
+.toc a{display:block;color:var(--muted);text-decoration:none;padding:4px 0 4px 10px;line-height:1.35;border-left:2px solid transparent}
+.toc a.s2{padding-left:22px;font-size:12.5px}
+.toc a.on{color:var(--g-text);font-weight:600;border-left-color:var(--g)}
+article{min-width:0}
+.sec{margin-bottom:64px}
+h2{font-family:var(--display);font-weight:600;font-size:28px;letter-spacing:-.02em;line-height:1.25;margin:0 0 14px}
+.byline{margin:20px 0 0;text-align:right;font-size:11px;line-height:1.4;color:var(--muted);opacity:.55}
+
+h3{font-family:var(--display);font-weight:600;font-size:20px;letter-spacing:-.01em;margin:36px 0 8px}
+h4.k{font:600 11.5px/1 var(--mono);letter-spacing:0;color:var(--muted);margin:22px 0 8px;text-transform:none}
+p{margin:0 0 16px;color:var(--ink-2)}
+p b,li b,td b{color:var(--ink)}
+ul.dots{margin:0 0 16px;padding-left:20px;color:var(--ink-2)} ul.dots li{margin:7px 0}
+.tldr{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 24px}
+.tldr h2{font-size:21px;margin-bottom:10px}
+.tldr p:last-child{margin-bottom:0}
+figure{margin:28px 0 30px}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;position:relative;overflow:hidden}
+figcaption{font-size:13.5px;line-height:1.55;color:var(--muted);margin-top:12px}
+figcaption b{color:var(--ink-2)}
+.take{background:var(--g-soft);border-radius:18px;padding:18px 22px;margin:24px 0}
+.take .k{font:600 11.5px/1 var(--mono);letter-spacing:0;color:var(--g-text);margin-bottom:10px}
+.take ul{margin:0;padding-left:18px} .take li{margin:6px 0;color:var(--ink-2);line-height:1.55}
+.side{font-size:12.5px;line-height:1.55;color:var(--muted)}
+.side ol{margin:0;padding-left:18px;position:sticky;top:24px}
+.side li{margin-bottom:12px}
+sup.n{font-size:.62em;color:var(--g-text);margin-left:1px;font-weight:600}
+.small{font-size:12.5px;color:var(--muted)}
+.math{font-family:"Times New Roman",Georgia,serif;font-size:19px;color:var(--ink);text-align:center;margin:18px 0;padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line);overflow-x:auto}
+.math sub,.math sup{font-size:.7em}
+pre.algo{margin:0;font:12.6px/1.7 var(--code);color:var(--ink-2);white-space:pre-wrap;word-break:break-word}
+pre.algo .kw{color:var(--g-text);font-weight:600} pre.algo .cm{color:var(--muted)}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font:600 11.5px/1.3 var(--mono);letter-spacing:0;color:var(--muted);text-transform:none;padding:9px 10px;border-bottom:1px solid var(--line)}
+.tbl td{padding:9px 10px;border-bottom:1px solid var(--line);color:var(--ink-2);vertical-align:top}
+.tbl td.r,.tbl th.r{text-align:right;font-variant-numeric:tabular-nums}
+.tbl td.us{color:var(--g-text);font-weight:600}
+.tbl tr:last-child td{border-bottom:0}
+.tw{overflow-x:auto}
+.seg2{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;margin-bottom:14px;background:var(--bg)}
+.seg2 button{border:0;background:transparent;font:500 13px/1 var(--body);padding:7px 12px;border-radius:999px;color:var(--muted);cursor:pointer}
+.seg2 button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+.ov{display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr;gap:8px;align-items:stretch}
+.ovb{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--bg);display:grid;align-content:start;gap:7px;transition:border-color .4s,box-shadow .4s}
+.ovb .k{font:600 11px/1 var(--mono);letter-spacing:0;color:var(--muted)}
+.ovb .t{font:600 16px/1.25 var(--display);color:var(--ink)}
+.ovb .an{font-size:12.5px;color:var(--muted)}
+.ovb.lit{border-color:var(--g);box-shadow:0 0 0 3px var(--g-soft)}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+.chip{font:500 11.5px/1 var(--mono);padding:5px 8px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.link{position:relative;align-self:center;height:2px;background:var(--line)}
+.link i{position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;background:var(--g);opacity:0}
+.ovstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.ovs{border-top:1px solid var(--line);padding-top:10px}
+.ovs .k{font-size:12.5px;color:var(--muted)}
+.ovs .v{font:600 22px/1.2 var(--display);letter-spacing:-.02em;color:var(--ink)}
+.ovs .v span{color:var(--muted);font-weight:500;font-size:16px} .ovs .v b{color:var(--g-text)}
+
+.arch{position:relative;display:grid;gap:34px}
+.wires{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:0}
+.wire{fill:none;stroke:var(--wire);stroke-width:1.2;stroke-dasharray:3 4;transition:stroke .3s}
+.wire.hot{stroke:var(--g);stroke-width:2.2;stroke-dasharray:6 5}
+@media (prefers-reduced-motion:no-preference){.wire.hot{animation:flow .7s linear infinite}.wire.hot.up{animation-direction:reverse}}
+@keyframes flow{to{stroke-dashoffset:-22}}
+.arow{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;position:relative;z-index:1}
+.alab{font:500 13px/1.3 var(--body);color:var(--muted);padding-top:10px}
+.alab span{display:block;font:500 10.5px/1 var(--mono);margin-bottom:6px;color:var(--muted)}
+.acells{display:grid;gap:20px}
+.acells.c2{grid-template-columns:1fr 1fr} .acells.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.abox{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:11px 13px;display:grid;gap:3px;align-content:start;transition:border-color .35s,box-shadow .35s;min-width:0}
+.abox b{font:600 14.5px/1.25 var(--display);color:var(--ink)}
+.abox span{font-size:12.5px;line-height:1.5;color:var(--ink-2)}
+.abox small{font:500 10.5px/1.3 var(--mono);color:var(--muted);overflow-wrap:anywhere}
+.abox.lit{border-color:var(--g);box-shadow:0 0 0 3px var(--g-soft)}
+.abox.big{background:color-mix(in srgb,var(--g-soft) 60%,var(--card));border-color:color-mix(in srgb,var(--g) 40%,var(--line));padding:14px 16px}
+.abox.big .bh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:baseline}
+.abox.big .bh b{color:var(--g-text);font-size:16px}
+.sk4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:10px}
+.sk4 > div{display:grid;gap:2px;align-content:start}
+.sk4 b{font-size:14px} .sk4 i{font-style:normal;font-size:12px;color:var(--muted)}
+.sk4 code{font-size:11.5px;line-height:1.7;color:var(--ink);margin-top:4px}
+.swbox{margin-top:12px;border:1px dashed var(--g);border-radius:9px;padding:8px 11px;font-size:12px;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.swbox em{font-style:normal;font:600 10.5px/1 var(--mono);color:var(--g-text);letter-spacing:0}
+.swbox code{font-size:11.5px;color:var(--ink)}
+.cfgbar{border:1px dashed var(--line);border-radius:10px;padding:10px 13px;font-size:12.5px;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.cfgbar span{font:500 11.5px/1 var(--mono);padding:6px 9px;border-radius:999px;background:var(--band);color:var(--ink)}
+.cfgbar i{font-style:normal;color:var(--muted)}
+.trace{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
+.trace .no{font:600 12px/1 var(--mono);color:#000;background:var(--g);border-radius:999px;padding:6px 9px;white-space:nowrap}
+.trace .tx{font-size:13.5px;line-height:1.5;color:var(--ink-2);min-height:3em}
+.trace .tx code{color:var(--ink)}
+.tctl{display:flex;gap:6px;align-items:center}
+.tctl button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;font:500 12px/1 var(--body);padding:7px 10px;cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:12.5px;color:var(--muted)}
+.legend i{display:inline-block;width:22px;height:0;border-top:2px dashed var(--wire);vertical-align:middle;margin-right:6px}
+.legend i.h{border-top-color:var(--g)}
+
+.emb{position:relative;display:grid;gap:30px;padding-left:30px}
+.emb > div{position:relative;z-index:1}
+.e-top{justify-self:center;width:min(80%,500px);border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 16px;display:flex;gap:14px;align-items:center;justify-content:center}
+.e-top b{display:block;font:600 15px/1.25 var(--display)} .e-top span{font-size:12.5px;color:var(--ink-2)}
+.ico{width:30px;height:30px;flex:none;stroke:var(--g-text);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.e-if{border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:12px 14px;text-align:center}
+.e-if .k{font-size:12.5px;color:var(--muted)}
+.e-five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:10px 0}
+.e-five span{display:flex;flex-direction:column;align-items:center;gap:6px;font:600 13px/1.2 var(--display);color:var(--ink);border-right:1px solid var(--line);padding:2px 4px}
+.e-five span:last-child{border-right:0}
+.e-five .ico{width:22px;height:22px}
+.e-lab{justify-self:start;font-size:12.5px;color:var(--muted);margin-bottom:-18px;background:var(--card);padding:0 8px 0 0}
+.e-robots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.rb{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px 10px 8px;display:grid;gap:4px;transition:transform .3s,border-color .3s}
+.rb:hover{transform:translateY(-3px);border-color:var(--rc)}
+.rb > b{font:600 13px/1.2 var(--display);display:flex;gap:6px;align-items:center}
+.rb > b::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--rc);flex:none}
+.rb svg{width:100%;height:84px;display:block}
+.rb em{font-style:normal;font-size:12px;color:var(--rc);text-align:center}
+.rb .ft{display:flex;justify-content:space-between;gap:6px;font-size:11px;color:var(--muted);border-top:1px solid var(--line);padding-top:6px}
+.rob path,.rob line,.rob circle,.rob rect{vector-effect:non-scaling-stroke}
+.rob .lk{fill:none;stroke:var(--rc);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.rob .lk.thick{stroke-width:5}
+.rob .jt{fill:var(--card);stroke:var(--rc);stroke-width:2}
+.rob .bs{fill:color-mix(in srgb,var(--rc) 18%,var(--card));stroke:var(--rc);stroke-width:1.6}
+.rob .gl{stroke:var(--line);stroke-width:1.5}
+.rob .ob{fill:color-mix(in srgb,var(--rc) 35%,var(--card));stroke:none}
+.rob .sw{transform-box:view-box}
+@media (prefers-reduced-motion:no-preference){.rob .sw{animation:swing 4.6s ease-in-out infinite alternate}.rob .sw.d2{animation-delay:-2.3s}}
+@keyframes swing{from{transform:rotate(-5deg)}to{transform:rotate(6deg)}}
+.e-tasks{border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:12px}
+.e-tasks .th{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px;font-size:12.5px;color:var(--muted)} .e-tasks .th b{font:600 14px var(--display);color:var(--ink)}
+.tg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tt{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px;font-size:12px;color:var(--ink-2);line-height:1.45}
+.tt > span{font-size:11px;color:var(--rc)} .tt > b{display:block;font:600 13.5px/1.25 var(--display);color:var(--ink);margin:3px 0}
+.tt ol{margin:8px 0 0;padding:8px 0 0 0;list-style:none;border-top:1px solid var(--line);counter-reset:s}
+.tt li{counter-increment:s;margin:3px 0} .tt li::before{content:"0" counter(s) "  ";font:500 10.5px var(--mono);color:var(--muted)}
+.e-rsi{border:1px solid color-mix(in srgb,var(--g) 40%,var(--line));border-radius:14px;background:color-mix(in srgb,var(--g-soft) 60%,var(--card));padding:12px 16px;display:flex;gap:14px;align-items:center;justify-content:center}
+.e-rsi b{display:block;font:600 15px/1.25 var(--display);color:var(--g-text)} .e-rsi span{font-size:12.5px;color:var(--ink-2)}
+.ewire{fill:none;stroke-width:1.5;opacity:.85}
+@media (prefers-reduced-motion:no-preference){.ewire.flow{stroke-dasharray:5 6;animation:flow 1.4s linear infinite}}
+
+.pill{display:inline-block;font:500 11px/1 var(--mono);padding:4px 7px;border-radius:999px;background:var(--band);color:var(--ink);margin:1px 0}
+
+.mo svg{width:100%;height:auto;display:block}
+.mo .tbl-line{stroke:var(--line);stroke-width:2}
+.mo .ped{fill:var(--band);stroke:var(--line)}
+.mo .arm{stroke:var(--ink);stroke-width:7;stroke-linecap:round;fill:none}
+.mo .arm2{stroke:var(--ink-2);stroke-width:6;stroke-linecap:round;fill:none}
+.mo .jnt{fill:var(--card);stroke:var(--ink);stroke-width:2.5}
+.mo .fing{stroke:var(--ink);stroke-width:3.5;stroke-linecap:round}
+.mo .ghost{fill:none;stroke:var(--g);stroke-width:1.6;stroke-dasharray:4 5;opacity:.75}
+.mo .blk{fill:var(--c2)} .mo .plate{fill:var(--pre)}
+.mo .lab{font:600 13px var(--body);fill:var(--ink)} .mo .lab2{font:12px var(--body);fill:var(--muted)}
+.mo .bar{transition:opacity .2s}
+.molg{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink-2);margin-top:6px}
+.molg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 6px}
+.rule{border:1px solid var(--line);border-radius:14px;padding:13px 15px;background:var(--card)}
+.rule b{display:block;font:600 14.5px/1.3 var(--display);color:var(--ink);margin-bottom:4px}
+.rule span{font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.rule em{font-style:normal;font:500 10.5px/1 var(--mono);color:var(--g-text);border:1px solid var(--g);border-radius:999px;padding:3px 6px;margin-left:6px;vertical-align:2px}
+.rule em.sw{color:var(--muted);border-color:var(--line);border-style:dashed}
+
+.pp{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.ppst{border:1px solid var(--line);border-radius:14px;padding:12px 10px;background:var(--bg);text-align:center;transition:border-color .4s,background .4s,transform .4s;min-height:150px;display:grid;align-content:start;gap:6px}
+.ppst .n{font:600 11px/1 var(--mono);color:var(--g-text)} .ppst b{font:600 13.5px/1.25 var(--display);color:var(--ink)} .ppst span{font-size:12px;color:var(--ink-2);line-height:1.4}
+.ppst.on{border-color:var(--g);background:var(--g-soft);transform:translateY(-3px)}
+.ppvis{height:44px;border-radius:9px;background:var(--band);position:relative;overflow:hidden;margin-bottom:2px}
+.ppvis.cam{display:flex;gap:4px;padding:6px;justify-content:center}.ppvis.cam i{flex:1;border-radius:5px;background:linear-gradient(160deg,#cfd6c3,#8e9c7c)}
+.ppvis.msk::after{content:"";position:absolute;left:34%;top:22%;width:32%;height:56%;border-radius:8px;background:rgba(118,185,0,.55);box-shadow:0 0 0 2px var(--g)}
+.ppvis.dep{background:linear-gradient(90deg,#1d3b16,#4f8a10 50%,#c9ec8a)}
+.ppvis.fus::before,.ppvis.fus::after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--g);top:16px}
+.ppvis.fus::before{left:38%}.ppvis.fus::after{left:52%;background:var(--g-text)}
+.ppvis.chk{display:grid;place-items:center;font:600 18px/1 var(--mono);color:var(--g-text)}
+.ppvis.ans{display:grid;place-items:center;font:600 11px/1.3 var(--mono);color:var(--ink)}
+.fixes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.fixes span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);border-radius:12px;padding:9px 11px;background:var(--card)}
+.fixes span::before{content:"✓ ";color:var(--g-text);font-weight:700}
+
+.stk{display:flex;height:34px;border-radius:9px;overflow:hidden;background:var(--band)}
+.stk i{display:block;height:100%;width:0;transition:width 1.1s var(--ease)}
+.stklg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 14px;margin-top:10px;font-size:12.5px;color:var(--ink-2)}
+.stklg span i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.lanes{display:grid;gap:8px}
+.lane{display:grid;grid-template-columns:72px 1fr;gap:10px;align-items:center;font:500 12.5px var(--body);color:var(--muted)}
+.trk{position:relative;height:26px;border-radius:7px;background:var(--band)}
+.trk i{position:absolute;top:3px;bottom:3px;border-radius:5px;width:0;font:500 10.5px/20px var(--mono);color:#000;white-space:nowrap;overflow:hidden;padding:0 6px;transition:width .5s var(--ease)}
+.trk i.m{background:var(--pre);color:var(--ink)} .trk i.t{background:var(--g)} .trk i.d{background:var(--c2);color:#fff} .trk i.q{background:repeating-linear-gradient(45deg,var(--none) 0 5px,transparent 5px 10px);color:var(--ink-2)} .trk i.w{background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--bad) 35%,transparent) 0 5px,transparent 5px 10px);color:var(--bad)}
+.tlax{display:grid;grid-template-columns:72px 1fr;gap:10px;font:11px var(--mono);color:var(--muted)} .tlax div{display:flex;justify-content:space-between}
+.levers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.lever{border:1px solid var(--line);border-radius:14px;padding:13px 15px;background:var(--card);display:grid;gap:4px;align-content:start}
+.lever .v{font:600 22px/1.1 var(--display);letter-spacing:-.02em;color:var(--g-text)}
+.lever b{font:600 14px/1.3 var(--display);color:var(--ink)} .lever span{font-size:13px;line-height:1.5;color:var(--ink-2)}
+
+.bars{display:grid;gap:11px}
+.bar{display:grid;grid-template-columns:170px 1fr 112px;gap:12px;align-items:center;font-size:13.5px;color:var(--ink-2)}
+.bar .tr{height:12px;border-radius:6px;background:var(--band);overflow:hidden;position:relative}
+.bar .tr i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:6px;background:var(--pre);transition:width 1.2s var(--ease)}
+.bar.us .tr i{background:var(--g)}
+.bar .v{font:600 14px/1 var(--display);text-align:right;color:var(--ink)} .bar.us .v{color:var(--g-text)}
+.grp{margin-bottom:18px} .grp .t{font:600 14px/1.3 var(--display);color:var(--ink);margin-bottom:9px}
+
+.filt{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.filt button{font:500 12.5px/1 var(--body);border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:999px;padding:7px 11px;cursor:pointer}
+.filt button[aria-pressed="true"]{background:var(--g-soft);border-color:var(--g);color:var(--ink)}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tool{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);display:grid;gap:3px}
+.tool b{font:600 13px/1.2 var(--mono);color:var(--ink)} .tool span{font-size:13px;color:var(--ink-2);line-height:1.4}
+.tool em{font-style:normal;font:500 10.5px/1 var(--mono);color:var(--muted)}
+.tool.hide{display:none}
+
+.loopfig{display:grid;grid-template-columns:240px 1fr;gap:20px;align-items:center}
+.loopsvg .ring{fill:none;stroke:var(--line);stroke-width:2}
+.loopsvg .node{fill:var(--card);stroke:var(--pre);stroke-width:2;transition:fill .4s,stroke .4s}
+.loopsvg .node.on{fill:var(--g-soft);stroke:var(--g)}
+.loopsvg text{font:600 11.5px var(--body);fill:var(--ink)} .loopsvg .mid{font:600 13px var(--display);fill:var(--g-text)}
+.loopsvg .orb{transform-origin:130px 120px}
+@media (prefers-reduced-motion:no-preference){.loopsvg .orb{animation:spin 6s linear infinite}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lsteps{display:grid;gap:10px}
+.lst{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg);transition:border-color .4s,background .4s}
+.lst.on{border-color:var(--g);background:var(--g-soft)}
+.lst b{display:block;font:600 14.5px/1.3 var(--display);color:var(--ink)} .lst span{font-size:13px;color:var(--ink-2);line-height:1.45}
+.lst .n{font:600 11px/1 var(--mono);color:var(--g-text);margin-bottom:5px;display:block}
+
+.pat-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.pat-tabs button{display:inline-flex;gap:7px;align-items:center;border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:999px;padding:8px 12px;font:500 13px/1 var(--body);cursor:pointer}
+.pat-tabs button b{font:600 11px/1 var(--mono)}
+.pat-tabs button[aria-selected="true"]{background:var(--g-soft);border-color:var(--g);color:var(--ink)}
+.pat{min-height:118px}
+.pat-sig{font:500 12.5px/1 var(--mono);color:var(--g-text);margin-bottom:12px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 6px}
+.flow.rows{flex-direction:column;align-items:flex-start} .flow .row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.nd{padding:8px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:13.5px;line-height:1.2;color:var(--ink)}
+.nd.okk{background:var(--g-soft);border-color:var(--g);color:var(--g-text);font-weight:600}
+.nd.nok{background:color-mix(in srgb,var(--bad) 12%,var(--card));border-color:transparent;color:var(--bad)}
+.nd.ask{border-style:dashed;border-color:var(--g)}
+.nd.wrn{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,var(--card))}
+.ar{width:16px;height:2px;background:var(--none);position:relative;display:inline-block}
+.ar::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:6px solid var(--none);border-right:0}
+.anim .nd,.anim .ar{opacity:.2;transform:translateY(5px)}
+.anim .play .nd,.anim .play .ar{animation:ndin .45s var(--ease) forwards;animation-delay:calc(var(--i) * .32s)}
+@keyframes ndin{to{opacity:1;transform:none}}
+
+.term{background:#0f1209;border-radius:16px;padding:16px 18px;font:13px/1.65 var(--code);color:#d7e8b8;min-height:190px}
+.term .who{color:#8aa36b} .term .rc{color:#9fe870} .term .dim{color:#6c7a5c}
+.term .caret{display:inline-block;width:8px;height:15px;background:#9fe870;vertical-align:-2px;margin-left:2px}
+@media (prefers-reduced-motion:no-preference){.term .caret{animation:blink 1s steps(1) infinite}}
+@keyframes blink{50%{opacity:0}}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.vs .col{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--bg);position:relative;overflow:hidden}
+.vs .col.us{border-color:var(--g);background:var(--g-soft)}
+.vs .lab{font:600 11.5px/1 var(--mono);letter-spacing:0;color:var(--muted)}
+.vs .lines{display:grid;gap:6px;margin-top:12px}
+.vs .lines i{display:block;height:8px;border-radius:4px;background:var(--none);transform-origin:left}
+@media (prefers-reduced-motion:no-preference){.vs .lines i{animation:squeeze 4.2s var(--ease) infinite}.vs .lines i:nth-child(2n){animation-delay:.1s}.vs .lines i:nth-child(3n){animation-delay:.2s}}
+@keyframes squeeze{0%,30%{transform:scaleX(1);opacity:1}60%,100%{transform:scaleX(.05);opacity:.15}}
+.callchip{display:inline-block;margin-top:14px;font:500 13px/1 var(--mono);padding:9px 14px;border-radius:999px;background:var(--g);color:#000}
+@media (prefers-reduced-motion:no-preference){.callchip{animation:chipin 4.2s var(--ease) infinite}}
+@keyframes chipin{0%,40%{transform:scale(.6);opacity:0}55%{transform:scale(1.06);opacity:1}65%,92%{transform:scale(1);opacity:1}100%{opacity:0}}
+.big{font:600 28px/1.1 var(--display);letter-spacing:-.02em;margin-top:12px;color:var(--ink)} .us .big{color:var(--g-text)}
+
+.steps{display:grid;grid-template-columns:110px repeat(3,minmax(0,1fr));gap:8px;align-items:stretch;margin-top:10px}
+.steps .who{font:600 13px/1.3 var(--display);color:var(--ink);align-self:center} .steps .who small{display:block;font:12px/1.3 var(--mono);color:var(--muted);font-weight:400}
+.steps .st{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.4;color:var(--ink-2);background:var(--bg)}
+.steps .st b{display:block;color:var(--ink);font-size:13.5px;margin-bottom:2px}
+.steps.rh .st{border-color:var(--g);background:var(--g-soft)}
+
+video{width:100%;border-radius:14px;display:block;background:#000}
+.vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.vgrid figure{margin:0} .vgrid figcaption{margin-top:6px;font-size:12.5px}
+.crop{position:relative;overflow:hidden;border-radius:14px;background:#000}
+.crop video{border-radius:0}
+.crop.band{aspect-ratio:2/1}
+.crop.topcam{aspect-ratio:480/332} .crop.topcam video{width:200%;margin-top:-5.834%}
+.crop.logomain{aspect-ratio:16/9} .crop.logomain video{width:100%;display:block}
+.vtag{position:absolute;left:10px;top:10px;font:600 11px/1 var(--mono);padding:6px 8px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.tasks10{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.tk{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--bg);font-size:12.5px;color:var(--ink-2);line-height:1.4;transition:transform .3s,border-color .3s}
+.tk:hover{transform:translateY(-3px);border-color:var(--g)}
+.tk b{display:block;font:600 13px/1.25 var(--display);color:var(--ink);margin-bottom:4px} .tk .id{font:500 10.5px/1 var(--mono);color:var(--muted)}
+.tk.star{border-color:var(--g);background:var(--g-soft)} .tk .sx{display:inline-block;margin-top:6px;font:600 11px/1 var(--mono);color:var(--g-text)}
+.flow3{display:grid;grid-template-columns:1fr 18px 1fr 18px 1fr;gap:10px;align-items:center}
+.f3{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg);display:grid;gap:6px;align-content:start;height:100%}
+.f3 .n{font:600 11px/1 var(--mono);letter-spacing:0;color:var(--g-text)} .f3 b{font:600 15px/1.25 var(--display);color:var(--ink)} .f3 span:last-child{font-size:13px;line-height:1.45;color:var(--ink-2)}
+.f3.us{border-color:var(--g);background:var(--g-soft)}
+.rsteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.rsteps div{font-size:13.5px;color:var(--ink-2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);transition:border-color .4s,background .4s}
+.rsteps div.on{border-color:var(--g);background:var(--g-soft)}
+.rsteps b{display:block;font:600 12px/1 var(--mono);color:var(--g-text);margin-bottom:6px}
+
+.dumb{display:grid;gap:14px}
+.db{display:grid;grid-template-columns:110px 1fr 140px;gap:12px;align-items:center;font-size:13.5px}
+.db .line{position:relative;height:24px}
+.db .line::before{content:"";position:absolute;left:0;right:0;top:11px;height:2px;background:var(--band)}
+.db .seg{position:absolute;top:10px;height:4px;background:var(--g);border-radius:2px;transition:left 1s var(--ease),width 1s var(--ease)}
+.db .a,.db .b2{position:absolute;top:5px;width:14px;height:14px;border-radius:50%;margin-left:-7px;transition:left 1s var(--ease)}
+.db .a{background:var(--pre)} .db .b2{background:var(--g)}
+.db .v{text-align:right;font:600 14px/1.2 var(--display)} .db .v span{color:var(--muted);font-weight:500}
+.lg{display:flex;flex-wrap:wrap;gap:16px;margin-top:8px;font-size:13px;color:var(--ink-2)} .lg i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.cite pre{margin:0;padding:16px;border-radius:14px;background:var(--card);border:1px solid var(--line);font:12.5px/1.6 var(--code);color:var(--ink-2);overflow-x:auto}
+.refs{font-size:13.5px;color:var(--ink-2);padding-left:24px} .refs li{margin:7px 0}
+.refs a{word-break:break-word}
+
+@media (max-width:1160px){.layout{grid-template-columns:190px minmax(0,740px)}.side{display:none}}
+@media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.toc{display:none}
+  .ov,.flow3{grid-template-columns:1fr}.link{display:none}.ovstats{grid-template-columns:1fr}
+  .wires{display:none}.arch{gap:22px}.arow{grid-template-columns:1fr;gap:6px}.alab{padding-top:0}.alab span{display:inline;margin-right:6px}
+  .acells.c2,.acells.c3{grid-template-columns:1fr;gap:8px}.sk4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .arow + .arow::before{content:"↓";position:absolute;top:-21px;left:50%;color:var(--muted);font-size:14px}
+  .emb{padding-left:0;gap:16px}.e-lab{margin-bottom:0}.e-robots,.tg{grid-template-columns:repeat(2,minmax(0,1fr))}.e-five{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:10px}.e-five span:nth-child(3){border-right:0}
+  .loopfig,.vs,.pair{grid-template-columns:1fr}.pp{grid-template-columns:repeat(3,minmax(0,1fr))}.fixes,.rules,.levers,.tools,.stklg{grid-template-columns:1fr}
+  .tasks10{grid-template-columns:repeat(2,minmax(0,1fr))}.vgrid{grid-template-columns:1fr}.rsteps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:1fr}.bar{grid-template-columns:110px 1fr 84px}.db{grid-template-columns:84px 1fr 110px}.trace{grid-template-columns:1fr}}
+@media (max-width:560px){.shell,.hero,.layout{padding-left:16px;padding-right:16px}.fig{padding:16px}.e-top{width:100%}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="shell brand"><a href="index.html">Robota-RSI</a><span class="r">Research blog</span></div>
+  <div class="hero">
+    <a class="back" href="index.html">← Robota-RSI</a>
+    <div class="tag">Harness</div>
+    <h1>Robota-RSI: Training a Unified, Efficient Robot Harness the Way Models Are Trained</h1>
+    <p class="sub">One shared, efficient harness for robot-use agents, learned through pre-training, consolidation and post-training while the model's weights stay fixed. This post opens it up: the layers, how motion and perception are built, where the time goes and how we cut it, and what each training stage adds.</p>
+    <div class="meta"><span><b>Team</b>NVIDIA Robota AI Team</span><span><b>Date</b>Dec 2026</span><span>25 min read</span></div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc" aria-label="Contents">
+    <div class="k">Contents</div>
+    <a href="#tldr">TL;DR</a>
+    <a href="#intro">1. Introduction</a>
+    <a href="#setup">2. Problem setup</a>
+    <a href="#arch-sec">3. Architecture</a>
+    <a class="s2" href="#robots">One interface, many robots</a>
+    <a class="s2" href="#l-adapt">Adapters &amp; settings</a>
+    <a class="s2" href="#l-motion">Motion layer</a>
+    <a class="s2" href="#l-perc">Perception layer</a>
+    <a class="s2" href="#l-accel">Low-level acceleration</a>
+    <a class="s2" href="#l-skill">Native tools</a>
+    <a href="#pre">4. Harness Pre-training</a>
+    <a href="#con">5. Harness Consolidation</a>
+    <a class="s2" href="#c-pack">Tool packaging</a>
+    <a class="s2" href="#c-iface">Interface</a>
+    <a class="s2" href="#c-perc">Perception</a>
+    <a class="s2" href="#c-case">Case studies</a>
+    <a class="s2" href="#c-res">Results</a>
+    <a href="#post">6. Harness Post-training</a>
+    <a class="s2" href="#p-wild">RoboWild</a>
+    <a class="s2" href="#p-real">Deploy on a robot</a>
+    <a href="#models">7. Across models</a>
+    <a href="#related">8. Related work</a>
+    <a href="#end">9. Conclusion</a>
+    <a href="#cite">Citation &amp; references</a>
+  </nav>
+
+  <article>
+    <section class="sec tldr rv" id="tldr">
+      <h2>TL;DR</h2>
+      <p>Robota-RSI learns <b>one unified harness</b> for robot-use agents with recursive self-improvement, keeping the model's weights fixed. It is <b>fully unified</b>: every source task runs the same strategy, tools and settings, with no task names and no per-task prompts, programs, constants or notes; the model sees only the official task text, the camera views and the robot's state. The same harness also runs LIBERO, RoboWild and a robot, and five model backbones with no model-specific training. <b>Pre-training</b> refines one shared strategy and tool library across <a href="https://robodojo-benchmark.com/leaderboard" target="_blank" rel="noopener">RoboDojo</a> tasks. <b>Consolidation</b> packages recurring tool sequences, checks and perception into reusable native tools (the paper calls them skills), yielding <b>Robota-Harness</b>. <b>Post-training</b> specializes an independent copy to each new task.</p>
+      <p>With Opus 5.5 on 34 RoboDojo configurations (340 episodes per system), success rises from <b>9.1%</b> without a harness to <b>38.5%</b> after pre-training and <b>49.4%</b> after consolidation, which also makes shared successes <b>1.49× faster</b> and about <b>45.5% cheaper</b>. Post-training from Robota-Harness reaches <b>0.488</b> mean progress on ten new <a href="https://robowild.xlang.ai" target="_blank" rel="noopener">RoboWild</a> tasks (0.293 from scratch). Used as is, the same harness lifts Astra 6.2 from 40.0% to <b>65.3%</b> at half the cost per episode, Kimi K3.1 Pro from 5.6% to <b>25.3%</b> and the open <a href="https://arxiv.org/abs/2611.18562" target="_blank" rel="noopener">PEAR</a> model from 2.1% to <b>24.4%</b>. On LIBERO, the base Qwen3.8-27B with no robot training goes from 1/48 to <b>18/48</b>.</p>
+    </section>
+
+    <figure class="rv">
+      <div class="fig">
+        <div class="ov" id="ov">
+          <div class="ovb"><span class="k">Stage 1 · Pre-training</span><span class="t">Learn across source tasks</span><span class="an">≈ learning shared weights</span><div class="chips"><span class="chip">stack</span><span class="chip">align</span><span class="chip">press</span><span class="chip">+24</span></div></div>
+          <div class="link" aria-hidden="true"><i></i></div>
+          <div class="ovb"><span class="k">Stage 2 · Consolidation</span><span class="t">Package routines into native tools</span><span class="an">≈ making inference efficient</span><div class="chips"><span class="chip">perceive</span><span class="chip">act</span><span class="chip">verify</span></div></div>
+          <div class="link" aria-hidden="true"><i></i></div>
+          <div class="ovb"><span class="k">Stage 3 · Post-training</span><span class="t">Adapt one copy per task</span><span class="an">≈ task-specific fine-tuning</span><div class="chips"><span class="chip">RoboWild ×10</span><span class="chip">mahjong</span></div></div>
+        </div>
+        <div class="ovstats">
+          <div class="ovs"><div class="k">RoboDojo success, Opus 5.5</div><div class="v"><span>9.1% →</span> <b class="cnt">49.4%</b></div></div>
+          <div class="ovs"><div class="k">RoboWild progress, 30 updates</div><div class="v"><span>0.293 →</span> <b class="cnt">0.488</b></div></div>
+          <div class="ovs"><div class="k">Astra 6.2, same harness</div><div class="v"><span>40.0% →</span> <b class="cnt">65.3%</b></div></div>
+        </div>
+      </div>
+      <figcaption><b>Figure 1 |</b> Robota-RSI trains a harness the way models are trained; the model's weights never change. Numbers compare no harness (or learning from scratch) with Robota-Harness.<sup class="n">1</sup></figcaption>
+    </figure>
+
+    <figure class="rv">
+      <div class="vgrid" style="grid-template-columns:1.25fr 1fr">
+        <figure><div class="crop band"><video src="assets/hero_kong.mp4" muted playsinline loop preload="metadata" data-auto></video></div><figcaption>Deploy on a robot: winning at mahjong.</figcaption></figure>
+        <figure><div class="crop logomain"><video src="assets/hero_logo.mp4" muted playsinline loop preload="metadata" data-auto></video></div><figcaption>Deploy on a robot: tiling the NVIDIA eye.</figcaption></figure>
+      </div>
+      <figcaption><b>Demo 1 |</b> Deploy on a robot: task-specific copies of Robota-Harness play mahjong and tile a logo with two arms.<sup class="n">9</sup></figcaption>
+    </figure>
+
+    <section class="sec" id="intro">
+      <h2>1. Introduction</h2>
+      <p>Robot-use agents turn a model's decisions into physical actions through a <b>harness</b>: instructions, perception tools, manipulation routines and recovery logic. Many tasks share the same execution problems: localizing a grasp, checking reachability, verifying a placement, recovering from contact. Building a separate harness for each task scatters that experience across many artifacts that never learn from each other.</p>
+      <p>Robota-RSI keeps it in one place and improves it the way models are improved, in three stages. The model stays frozen; everything it learns lives in instructions and code.</p>
+      <ul class="dots">
+        <li><b>One persistent harness.</b> Every source task runs the same strategy and library; nothing is selected per task.</li>
+        <li><b>Pre-training</b> accumulates shared capabilities with a coding-agent reviser across 27 RoboDojo tasks.</li>
+        <li><b>Consolidation</b> packages them into native tools with a compact interface and stronger perception: more successful, faster and cheaper.</li>
+        <li><b>Post-training</b> starts each new task from Robota-Harness and adapts only its strategy, on ten RoboWild tasks and on a robot.</li>
+        <li><b>Portable.</b> One core runs on three simulators and a robot, and the Opus-trained harness lifts Astra 6.2, Kimi K3.1 Pro, PEAR and the base Qwen3.8-27B with no model-specific training.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="setup">
+      <h2>2. Problem setup</h2>
+      <p>We write a harness as a strategy and a library:</p>
+      <div class="math rv"><i>H</i> = (<i>P</i>, <i>L</i>), &nbsp;&nbsp; <i>L</i> = base tools ∪ native tools</div>
+      <p>At decision step <i>t</i>, a frozen controller <i>π</i> receives the strategy <i>P</i>, the task instruction <i>ℓ</i>, the current observation <i>o<sub>t</sub></i> and the episode history, and emits a call into <i>L</i> (or, before consolidation, a program over it). The native task evaluator scores the episode. Episode memory resets between runs; <i>P</i> and <i>L</i> persist.</p>
+      <p>The three stages are operators on <i>H</i>, never on the model:</p>
+      <div class="math rv"><i>H</i><sub>0</sub> &nbsp;—pre-train→&nbsp; <i>H</i><sub>pre</sub> &nbsp;—consolidate→&nbsp; <i>H</i><sub>RH</sub> &nbsp;—post-train(task <i>i</i>)→&nbsp; <i>H</i><sub><i>i</i></sub><sup>(<i>b</i>)</sup> = (<i>P</i><sub><i>i</i></sub><sup>(<i>b</i>)</sup>, <i>L</i><sub>RH</sub>), &nbsp; <i>P</i><sub><i>i</i></sub><sup>(0)</sup> = <i>P</i><sub>RH</sub></div>
+      <p>Pre-training and consolidation are shared: one <i>H</i> serves all 34 source configurations, conditioned only on each task's instruction, observations and episode state. Post-training forks an independent copy per target task and, in our RoboWild experiments, updates only its strategy for <i>b</i> RSI updates while the inherited library stays fixed.<sup class="n">2</sup></p>
+      <p><b>Inputs.</b> The harness sees task text, RGB images, depth estimated from those images, and robot readings. Simulator state never reaches it at run time; native evaluators supply scores and success labels after the episode.<sup class="n">2</sup></p>
+    </section>
+
+    <section class="sec" id="arch-sec">
+      <h2>3. The harness, layer by layer</h2>
+      <p>Robota-Harness is one code base with a strict layering: the model talks only to the interface, native tools talk only to shared services, and only adapters know which robot and simulator they drive. The figure below traces one real call, <code>carry(red block, blue plate)</code>, through every layer and back. Press <i>Pause</i> to read a step.</p>
+      <figure class="rv">
+        <div class="fig">
+          <div class="arch" id="arch">
+            <svg class="wires" id="archw" aria-hidden="true"></svg>
+            <div class="arow"><div class="alab"><span>01</span>Agent</div>
+              <div class="acells c2">
+                <div class="abox" id="a-ctx"><b>Task context</b><span>Official task text · shared strategy<br>Tool texts · receipts so far</span></div>
+                <div class="abox" id="a-model"><b>Frozen model</b><span>Opus 5.5 · Astra 6.2 · Kimi K3.1 Pro · PEAR · Qwen3.8-27B<br>Reasons, then calls one tool</span></div>
+              </div></div>
+            <div class="arow"><div class="alab"><span>02</span>Interface</div>
+              <div class="acells c3">
+                <div class="abox" id="a-loop"><b>Turn loop</b><span>Model routes: chat API or vLLM<br>Pictures and history kept small</span></div>
+                <div class="abox" id="a-disp"><b>Macro runner</b><span>Arguments checked, dry runs first<br>Stops with stage + reason</span></div>
+                <div class="abox" id="a-list"><b>Tool list</b><span>38 tools with short texts<br>Schema + handler per tool</span></div>
+              </div></div>
+            <div class="arow"><div class="alab"><span>03</span>Native tools</div>
+              <div class="abox big" id="a-skills">
+                <div class="bh"><b>One shared implementation</b><span class="small">Same code on every robot; robot facts come from the bench profile.</span></div>
+                <div class="sk4">
+                  <div><b>Perceive</b><i>Scene measurement</i><code>locate · locate_all<br>heights · grid_cells<br>row_views</code></div>
+                  <div><b>Act</b><i>Grasp, carry, push</i><code>carry · pick · place<br>stand_up · pour<br>insert · press · push</code></div>
+                  <div><b>Verify &amp; recover</b><i>Checks inside tools</i><code>placement · grip<br>re-pick · nudge<br>park · advance</code></div>
+                  <div><b>Episode</b><i>Turns and endings</i><code>await_turn<br>wait_for_change<br>wrap_up · done</code></div>
+                </div>
+                <div class="swbox"><em>Behind a switch</em><code>carry_both</code><code>parallel</code><code>measure_hand</code><code>speed profile</code><span class="small">off by default, on per benchmark</span></div>
+              </div></div>
+            <div class="arow"><div class="alab"><span>04</span>Services</div>
+              <div class="acells c3">
+                <div class="abox" id="a-perc"><small>locate → perception</small><b>Perception</b><span>Masks by words (SAM 3)<br>Fused 3-D bodies, robot pixels removed</span></div>
+                <div class="abox" id="a-depth"><small>perception → depth</small><b>Depth service</b><span>Metric depth from RGB<br>Depth Anything 3 + RoMa, prefetched</span></div>
+                <div class="abox" id="a-motion"><small>tools → motion</small><b>Motion</b><span>cuRobo IK, plans, dry runs<br>Straight segments · contact watch</span></div>
+              </div></div>
+            <div class="arow"><div class="alab"><span>05</span>Adapters</div>
+              <div class="acells c3">
+                <div class="abox" id="a-rd"><small>Profile: 2 arms · 8.6 cm jaw</small><b>RoboDojo</b><span>Isaac Sim · two ARX X5<br>Depth estimated from RGB</span></div>
+                <div class="abox" id="a-lib"><small>Profile: 1 arm · 8 cm jaw</small><b>LIBERO</b><span>robosuite · Panda<br>OSC executor</span></div>
+                <div class="abox" id="a-rw"><small>Profile: mobile, 2 arms</small><b>RoboWild</b><span>Mobile ALOHA<br>RGB only, depth estimated</span></div>
+              </div></div>
+            <div class="arow"><div class="alab"><span>··</span>Settings</div>
+              <div class="cfgbar"><span>harness defaults</span><i>→</i><span>bench settings file</span><i>→</i><span>environment</span><i>later wins</i></div></div>
+          </div>
+          <div class="trace" id="trace" aria-live="polite">
+            <span class="no" id="tno">1 / 6</span><div class="tx" id="ttx"></div>
+            <div class="tctl"><button type="button" id="tprev" aria-label="Previous step">‹</button><button type="button" id="tplay">Pause</button><button type="button" id="tnext" aria-label="Next step">›</button></div>
+          </div>
+          <div class="legend"><span><i></i>Request / operation</span><span><i class="h"></i>Active in this step</span></div>
+        </div>
+        <figcaption><b>Figure 2 |</b> System architecture of Robota-Harness. A model call enters at the interface, a native tool orchestrates perception and motion, and an adapter turns shared operations into one simulator's native control. Evidence flows back up as one compact receipt.<sup class="n">3</sup></figcaption>
+      </figure>
+
+      <h3 id="robots">One interface, many robots</h3>
+      <p>Because native tools only see shared operations, the same tool calls, arguments and receipts work on a desk-mounted dual-arm robot, a single Panda arm, a mobile manipulator and a dual-arm YAM robot. The model never learns a robot's API; it learns one tool vocabulary.</p>
+      <figure class="rv">
+        <div class="fig">
+          <div class="emb" id="emb">
+            <svg class="wires" id="embw" aria-hidden="true"></svg>
+            <div class="e-top" id="e-agent">
+              <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="6" r="3"/><circle cx="6" cy="16" r="3"/><circle cx="26" cy="16" r="3"/><circle cx="16" cy="26" r="3"/><circle cx="16" cy="16" r="3.5"/><path d="M16 9v3.5M16 19.5V23M9 16h3.5M19.5 16H23M8.2 8.2l5.3 5.3M18.5 18.5l5.3 5.3M23.8 8.2l-5.3 5.3M13.5 18.5l-5.3 5.3"/></svg>
+              <div><b>Frozen model</b><span>Reasons over pictures and receipts · weights never change</span></div></div>
+            <div class="e-if" id="e-if"><span class="k">Robota-Harness tool interface</span>
+              <div class="e-five">
+                <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Perception</span>
+                <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21h10M8 21v-5l5-6 5 2"/><circle cx="8" cy="16" r="1.6"/><circle cx="13" cy="10" r="1.6"/><path d="M18 12v4M16.5 16h3"/></svg>Motion</span>
+                <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg>Native tools</span>
+                <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.5"/></svg>Verification</span>
+                <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 4h11l-2.5 4L17 12H6"/></svg>Episode</span>
+              </div>
+              <span class="k">Same arguments, units and receipts on every robot</span></div>
+            <div class="e-lab">Environments &amp; embodiments</div>
+            <div class="e-robots">
+              <div class="rb" id="e-r1" style="--rc:var(--c1)"><b>RoboDojo</b>
+                <svg class="rob" viewBox="12 30 136 62" aria-hidden="true"><line class="gl" x1="8" y1="88" x2="152" y2="88"/><rect class="ob" x="72" y="78" width="16" height="10" rx="2"/>
+                  <rect class="bs" x="20" y="80" width="20" height="8" rx="2"/><g class="sw" style="transform-origin:30px 78px"><path class="lk" d="M30 78 L36 48 L62 40 L66 56"/><circle class="jt" cx="36" cy="48" r="3.6"/><circle class="jt" cx="62" cy="40" r="3.4"/><path class="lk" d="M61 58 v8 M71 58 v8"/></g><circle class="jt" cx="30" cy="78" r="4"/>
+                  <g transform="translate(160,0) scale(-1,1)"><rect class="bs" x="20" y="80" width="20" height="8" rx="2"/><g class="sw d2" style="transform-origin:30px 78px"><path class="lk" d="M30 78 L36 48 L62 40 L66 56"/><circle class="jt" cx="36" cy="48" r="3.6"/><circle class="jt" cx="62" cy="40" r="3.4"/><path class="lk" d="M61 58 v8 M71 58 v8"/></g><circle class="jt" cx="30" cy="78" r="4"/></g></svg>
+                <em>ARX X5 · dual arm</em><div class="ft"><span>Adapter</span><span>Isaac Sim</span></div></div>
+              <div class="rb" id="e-r2" style="--rc:var(--c2)"><b>LIBERO</b>
+                <svg class="rob" viewBox="22 24 116 68" aria-hidden="true"><line class="gl" x1="8" y1="88" x2="152" y2="88"/><rect class="ob" x="104" y="80" width="18" height="8" rx="3"/>
+                  <rect class="bs" x="40" y="80" width="28" height="8" rx="2"/><path class="lk" d="M54 80 V56"/><g class="sw" style="transform-origin:54px 54px"><path class="lk" d="M54 54 L92 34 L112 46 L112 60"/><circle class="jt" cx="92" cy="34" r="4"/><circle class="jt" cx="112" cy="46" r="3.4"/><path class="lk" d="M107 62 v8 M117 62 v8"/></g><circle class="jt" cx="54" cy="54" r="4.4"/></svg>
+                <em>Panda · single arm</em><div class="ft"><span>Adapter</span><span>robosuite</span></div></div>
+              <div class="rb" id="e-r3" style="--rc:var(--c3)"><b>RoboWild</b>
+                <svg class="rob" viewBox="8 12 144 86" aria-hidden="true"><line class="gl" x1="8" y1="94" x2="152" y2="94"/>
+                  <rect class="bs" x="48" y="58" width="64" height="26" rx="4"/><circle class="jt" cx="58" cy="88" r="5"/><circle class="jt" cx="102" cy="88" r="5"/><path class="lk" d="M80 58 V24"/><rect class="bs" x="73" y="16" width="14" height="8" rx="2"/>
+                  <g class="sw" style="transform-origin:54px 58px"><path class="lk" d="M54 58 L42 38 L22 44 L20 56"/><circle class="jt" cx="42" cy="38" r="3.4"/><path class="lk" d="M15 58 v7 M25 58 v7"/></g>
+                  <g class="sw d2" style="transform-origin:106px 58px"><path class="lk" d="M106 58 L118 38 L138 44 L140 56"/><circle class="jt" cx="118" cy="38" r="3.4"/><path class="lk" d="M135 58 v7 M145 58 v7"/></g></svg>
+                <em>Mobile ALOHA · mobile dual arm</em><div class="ft"><span>Adapter</span><span>Simulation</span></div></div>
+              <div class="rb" id="e-r4" style="--rc:var(--c4)"><b>Robot</b>
+                <svg class="rob" viewBox="10 34 140 58" aria-hidden="true"><line class="gl" x1="8" y1="88" x2="152" y2="88"/>
+                  <rect class="ob" x="60" y="80" width="7" height="8" rx="1"/><rect class="ob" x="69" y="80" width="7" height="8" rx="1"/><rect class="ob" x="78" y="80" width="7" height="8" rx="1"/><rect class="ob" x="87" y="80" width="7" height="8" rx="1"/>
+                  <rect class="bs" x="16" y="78" width="22" height="10" rx="3"/><g class="sw" style="transform-origin:27px 76px"><path class="lk thick" d="M27 76 L34 46 L58 50"/><circle class="jt" cx="34" cy="46" r="4"/><path class="lk" d="M58 50 L60 62 M55 64 v6 M64 64 v6"/></g><circle class="jt" cx="27" cy="76" r="4.4"/>
+                  <g transform="translate(160,0) scale(-1,1)"><rect class="bs" x="16" y="78" width="22" height="10" rx="3"/><g class="sw d2" style="transform-origin:27px 76px"><path class="lk thick" d="M27 76 L34 46 L58 50"/><circle class="jt" cx="34" cy="46" r="4"/><path class="lk" d="M58 50 L60 62 M55 64 v6 M64 64 v6"/></g><circle class="jt" cx="27" cy="76" r="4.4"/></g></svg>
+                <em>YAM · dual arm</em><div class="ft"><span>Adapter</span><span>Hardware</span></div></div>
+            </div>
+            <div class="e-tasks" id="e-tasks"><div class="th"><b>Task trajectories</b><span>Different goals · same tools</span></div>
+              <div class="tg">
+                <div class="tt" style="--rc:var(--c1)"><span>● RoboDojo</span><b>Make Kong</b>Stand the tiles up and line them into a kong.<ol><li>Locate the tiles</li><li>Hand over mid-air</li><li>Check the face, place</li></ol></div>
+                <div class="tt" style="--rc:var(--c2)"><span>● LIBERO</span><b>Bowl into drawer</b>Put the black bowl in the bottom drawer and close it.<ol><li>Locate bowl and drawer</li><li>Carry it inside</li><li>Push the drawer shut</li></ol></div>
+                <div class="tt" style="--rc:var(--c3)"><span>● RoboWild</span><b>Insert diffuser reeds</b>Insert all four reeds into the bottle.<ol><li>Check the grasp</li><li>Seat each reed</li><li>Release at bottom contact</li></ol></div>
+                <div class="tt" style="--rc:var(--c4)"><span>● Robot</span><b>Mahjong</b>Form a kong, draw, and win.<ol><li>Reorient a tile</li><li>Form the kong</li><li>Draw and reveal</li></ol></div>
+              </div></div>
+            <div class="e-rsi" id="e-rsi">
+              <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 10a11 11 0 0 1 19-2M26 22a11 11 0 0 1-19 2"/><path d="M25 3v5h-5M7 29v-5h5"/><path d="M12 16.5l3 3 6-6"/></svg>
+              <div><b>Harness RSI</b><span>Pre-training · consolidation · post-training revise <i>P</i> and <i>L</i>; the model is never fine-tuned</span></div></div>
+          </div>
+        </div>
+        <figcaption><b>Figure 3 |</b> One tool interface across environments and embodiments. Task trajectories from every robot feed one improvement loop, and the improved harness goes back to every robot. RoboDojo, LIBERO and RoboWild results run in simulation; mahjong is deployed on a robot.<sup class="n">3, 9</sup></figcaption>
+      </figure>
+
+      <h3 id="l-adapt">Adapters, bench profiles and settings</h3>
+      <p>The core (tools, conversation loop, perception, depth client) is the <b>same files</b> on every benchmark. What differs is split into three thin pieces:</p>
+      <ul class="dots">
+        <li><b>Bench profile</b>: the facts a tool may depend on. Table height, how many arms and where their bases are, jaw width, picture size and camera calibration.</li>
+        <li><b>Adapter</b>: about 25 shared operations implemented for one simulator and robot: capture every camera, read joints and gripper, move the end effector or the joints, command the gripper, plan in that benchmark's planning world, and count native control steps against the episode budget. Pixel conversions, the action format and the model-facing arm and camera names stay here. The LIBERO adapter, for example, presents one Panda arm behind the shared two-arm names, so no tool changes.</li>
+        <li><b>Settings</b>, in three layers where the later wins: harness defaults, then the benchmark's settings file, then environment variables. A behavior added for one benchmark ships behind its own switch, so the core behaves the same everywhere unless a settings file says otherwise.</li>
+      </ul>
+      <div class="tw rv">
+        <table class="tbl">
+          <thead><tr><th>Bench profile</th><th><a href="https://robodojo-benchmark.com/leaderboard" target="_blank" rel="noopener">RoboDojo</a></th><th><a href="https://libero-project.github.io" target="_blank" rel="noopener">LIBERO</a></th><th><a href="https://robowild.xlang.ai" target="_blank" rel="noopener">RoboWild</a></th></tr></thead>
+          <tbody>
+            <tr><td>Robot</td><td>two ARX X5 arms</td><td>one Panda arm (shown as the shared arm names)</td><td>Mobile ALOHA, two arms</td></tr>
+            <tr><td>Simulator</td><td>Isaac Sim</td><td>robosuite</td><td>RoboWild scenes</td></tr>
+            <tr><td>Cameras</td><td>head + two wrists, 640 × 480 RGB</td><td>bench cameras with calibration</td><td>RGB only</td></tr>
+            <tr><td>Executor</td><td>native control, cuRobo plans</td><td>OSC controller, cuRobo plans</td><td>native control</td></tr>
+            <tr><td>Settings file</td><td>harness defaults</td><td>its own file (about 50 entries)</td><td>its own file</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small" style="margin-top:8px">Table 1 | What a bench profile and adapter hold for each simulator. Everything above the adapter is shared.<sup class="n">3</sup></p>
+
+      <h3 id="l-motion">Motion layer</h3>
+      <p>Motion is where a harness quietly loses most of its time and many of its objects. The motion layer gives every native tool the same contract: <b>nothing moves until the whole motion is known to be reachable</b>, motions are short and predictable near objects, and every stop comes back with a reason.</p>
+      <figure class="rv">
+        <div class="fig mo">
+          <svg id="mo" viewBox="0 0 640 330" role="img" aria-label="A planar arm runs one pick-and-place: first a dry run traces the whole path without moving, then the arm executes with short steps near the ends, long steps in the middle, slower steps while holding, and millimetre steps on the final approach. A bar chart below shows the length of each control step."></svg>
+          <div class="molg"><span><i style="background:var(--pre)"></i>free motion</span><span><i style="background:var(--warn)"></i>approach: short steps, stops at first touch</span><span><i style="background:var(--g)"></i>holding: slower, straight</span><span><i style="background:transparent;border:1.5px dashed var(--g)"></i>dry run (nothing moves)</span></div>
+        </div>
+        <figcaption><b>Figure 4 |</b> Anatomy of one pick-and-place in the motion layer. Each dot is one native control step; the bars below are the step lengths. Step lengths are drawn to scale from the speed profile (2 cm per control at the ends of a motion, 4 cm in the middle, × 0.75 while holding); geometry is schematic.<sup class="n">4</sup></figcaption>
+      </figure>
+      <div class="rules">
+        <div class="rule"><b>Dry run before motion</b><span>Every macro checks its motions with cuRobo (inverse kinematics and collision-checked plans) before it moves. A tool can compare arms, approach angles or grasp yaws without moving anything, and refuse before the first motion.</span></div>
+        <div class="rule"><b>Arm chosen by dry runs</b><span><code>carry</code> picks the arm whose dry runs reach both the object and the destination. If a place fails at one yaw, the other yaws are tried every 45°.</span></div>
+        <div class="rule"><b>Straight lines first</b><span>Straight Cartesian segments where the line is free; planned paths where it is not. Planned paths can include obstacle boxes measured from depth.</span></div>
+        <div class="rule"><b>Careful carry</b><span>A body held away from its grasp point (a bowl pinched at its rim) is carried up, across in small straight steps and down, keeping the hand's orientation, so it does not swing round the pinch.</span></div>
+        <div class="rule"><b>Contact by tracking lag</b><span><code>advance</code> moves in short steps and stops at the first touch, detected from the gap between commanded and measured motion, then backs off. Side grasps approach in 6 mm steps the same way.</span></div>
+        <div class="rule"><b>Fallbacks, not failures</b><span>A transit lift falls back from 20 to 16 to 13 cm where the higher one is out of reach; an elbow at the end of its travel is turned back alone before the next motion.</span></div>
+        <div class="rule"><b>One speed profile</b><em class="sw">switch</em><span>Short steps near the ends of a motion, long steps in the middle, slower while holding. One profile for every motion, so step budgets are predictable.</span></div>
+        <div class="rule"><b>Reach search</b><em class="sw">switch</em><span>If a pose is out of reach, find the nearest reachable hand orientation within a tolerance; if only another arm configuration reaches, go up, turn at height, come down.</span></div>
+      </div>
+      <p class="small">Switch = behind a feature switch in the released settings, turned on per benchmark.</p>
+
+      <h3 id="l-perc">Perception layer</h3>
+      <p>The perception layer turns three RGB views into answers a tool can act on: where an object is, how large it is and where its top surface sits. It needs <b>no depth sensor</b>. Images, calibration and robot state are captured together in one snapshot, so every 3-D reading uses the camera pose that produced its picture. A pixel <i>(u, v)</i> with estimated depth <i>d</i> is lifted into the world as:</p>
+      <div class="math rv"><i>X</i><sub>world</sub> = <i>R</i> · ( <i>d</i> · <i>K</i><sup>−1</sup> [<i>u</i>, <i>v</i>, 1]<sup>T</sup> ) + <i>t</i></div>
+      <figure class="rv">
+        <div class="fig">
+          <div class="pp" id="pp">
+            <div class="ppst"><span class="n">01</span><div class="ppvis cam"><i></i><i></i><i></i></div><b>Three cameras</b><span>head and both wrists, one snapshot</span></div>
+            <div class="ppst"><span class="n">02</span><div class="ppvis msk"></div><b>Masks</b><span>the object by its words, in every view</span></div>
+            <div class="ppst"><span class="n">03</span><div class="ppvis dep"></div><b>Estimated depth</b><span>metric, from the RGB views</span></div>
+            <div class="ppst"><span class="n">04</span><div class="ppvis fus"></div><b>Fused 3-D body</b><span>points from all views, robot pixels removed</span></div>
+            <div class="ppst"><span class="n">05</span><div class="ppvis chk">✓✓</div><b>Sanity checks</b><span>own-mask gate, top face, crumbs, a second look</span></div>
+            <div class="ppst"><span class="n">06</span><div class="ppvis ans">x y z · size<br>top</div><b>One answer</b><span>position, size and top height</span></div>
+          </div>
+        </div>
+        <figcaption><b>Figure 5 |</b> The pipeline behind <code>locate</code>.<sup class="n">5</sup></figcaption>
+      </figure>
+      <h4 class="k">Depth from colour</h4>
+      <p>A depth service holds the models on a GPU and estimates metric depth for the three cameras from their pictures, intrinsics and extrinsics only: <a href="https://arxiv.org/abs/2511.10647" target="_blank" rel="noopener">Depth Anything 3</a> given the known camera poses, <a href="https://arxiv.org/abs/2305.15404" target="_blank" rel="noopener">RoMa</a> triangulation against the other cameras and the wrist cameras' earlier frames, and the table plane for scale. It never reads simulator depth.<sup class="n">5</sup></p>
+      <h4 class="k">From mask to measurement</h4>
+      <ul class="dots">
+        <li><b>Masks by words.</b> <a href="https://arxiv.org/abs/2511.16719" target="_blank" rel="noopener">SAM 3</a> segments the object from its description in every view. Look words ("white rectangular box") find objects that names miss.</li>
+        <li><b>Footprints on a 2 mm grid.</b> One point per occupied cell, so an oblique camera's view of an object's sides does not outweigh its top. Long footprints are measured along their principal axes; near-square ones take the smallest surrounding rectangle; a few stray cells at a mask's edge are trimmed.</li>
+        <li><b>Shape from masks when depth is thin.</b> Every pixel is a known ray, and objects stand on a known table, so one mask bounds an object's shadow and a second camera settles its height (an upright prism, or a body that hangs from its rim like a bowl).<sup class="n">6</sup></li>
+        <li><b>Robot pixels out.</b> Wrist cameras always see their own fingers and sometimes the other arm; those pixels are removed, and depth tells an object behind the gripper apart from the gripper itself.</li>
+      </ul>
+      <h4 class="k">Rules that make it robust</h4>
+      <div class="fixes">
+        <span>Touching bodies split apart</span><span>Each camera's points kept only on its own mask</span><span>Top-slab centre, not the front face</span>
+        <span>Crumb reads rejected</span><span>Re-look near the given point: more matches, then both wrists</span><span>Never re-pick what was just placed elsewhere</span>
+        <span>Wrist camera when the head misses</span><span>Hands parked before looking</span><span>Low-score masks used only as a best guess</span>
+      </div>
+
+      <h3 id="l-accel">Low-level acceleration</h3>
+      <p>We profiled before optimizing. In model-driven episodes, model calls take <b>46–86%</b> of wall-clock time; the rest is tools. Inside the tools, a scripted timing run (no model) splits like this:<sup class="n">7</sup></p>
+      <figure class="rv">
+        <div class="fig">
+          <div class="stk" id="stk" role="img" aria-label="Tool time split: depth waits 55 percent, half of it queueing; cuRobo inverse kinematics 9.8 percent; planning-world rebuilds 6.3 percent; CPU helpers 3.7 percent; simulation, rendering and the rest 25.2 percent."></div>
+          <div class="stklg" id="stklg"></div>
+          <p class="small" style="margin:12px 0 0">Our own Python geometry is 0.4% of wall-clock, so rewriting it in C++/CUDA could save at most that. A GPU port of these helpers was bit-exact but no faster on a shared GPU; the levers are depth, planning and decisions.</p>
+        </div>
+        <figcaption><b>Figure 6 |</b> Where tool time goes on a scripted timing run of the build-tower task (stage timers inside the depth service and the harness).<sup class="n">7</sup></figcaption>
+      </figure>
+      <p>The depth estimate (about 3 s per frame on one service) dominated, and half of that was <b>queueing</b>: one service answered episodes one at a time. Two changes remove almost all of it from the critical path:</p>
+      <figure class="rv">
+        <div class="fig" id="tl">
+          <div class="seg2" role="group" aria-label="Choose a pipeline"><button type="button" aria-pressed="true" data-v="a">Estimate when asked</button><button type="button" aria-pressed="false" data-v="b">Prefetch + replicas</button></div>
+          <div class="lanes">
+            <div class="lane"><span>Model</span><div class="trk" data-l="m"></div></div>
+            <div class="lane"><span>Tools</span><div class="trk" data-l="t"></div></div>
+            <div class="lane"><span>Depth</span><div class="trk" data-l="d"></div></div>
+            <div class="tlax"><span></span><div><span>0 s</span><span>10</span><span>20</span><span>30</span><span>40</span></div></div>
+          </div>
+        </div>
+        <figcaption><b>Figure 7 |</b> Two model turns, schematic timing. <i>Estimate when asked</i>: a locate waits for its estimate, behind another episode's. <i>Prefetch + replicas</i>: the estimate for the pose a tool ends at starts at once and runs while the model thinks (one estimate in flight per episode; a newer pose replaces an older waiting one), and four service replicas share the GPU, so the next locate finds its depth ready.<sup class="n">7</sup></figcaption>
+      </figure>
+      <div class="levers">
+        <div class="lever"><span class="v">−21%</span><b>Depth service, identical answers</b><span>Four replicas on one GPU, uncompressed transfer, threaded frame composition (−43% of its time) and triangulation on the GPU. Wall-clock −21% on the tower run and −18% across eight task runs, answers bit-identical. On by default; the replica count drops to one when more than five simulators share the GPU, to stay inside memory.</span></div>
+        <div class="lever"><span class="v">−21%</span><b>Speed profile</b><span>On 546 recorded motion calls, the profile needs 21% fewer native control actions with no call newly failing; grasp-point error stays at about 2 mm.</span></div>
+        <div class="lever"><span class="v">−67.6%</span><b>Fewer, shorter decisions</b><span>Consolidation's one call per sub-goal cuts output tokens per shared success from 18,046 to 5,846 and model cost by about 45.5% (Section 5).</span></div>
+        <div class="lever"><span class="v">−10–35%</span><b>No idle holds</b><span>An extra hold of each motion's goal had added 10–35% control steps; the released harness removes it, and approach, descent and retreat take their earlier step counts again.</span></div>
+      </div>
+      <p style="margin-top:16px">All of these are harness-side and work with closed model APIs. Where we serve the model ourselves (PEAR on vLLM), serving-side options such as multi-token prediction are available too, but nothing above depends on them.<sup class="n">7</sup></p>
+
+      <h3 id="l-skill">Native tools</h3>
+      <p>The library exposes <b>38 callable tools</b>, 30 of them checked macros. Filter by group:</p>
+      <figure class="rv" style="margin-top:10px">
+        <div class="fig">
+          <div class="filt" id="filt" role="group" aria-label="Filter tools"></div>
+          <div class="tools" id="tools"></div>
+        </div>
+        <figcaption><b>Table 2 |</b> The callable tool library, from the harness code. Tags: <code>looks only</code> never moves the robot; <code>both arms</code> coordinates two arms; <code>switch</code> is offered behind a feature switch; <code>base</code> comes from the underlying action interface.<sup class="n">3</sup></figcaption>
+      </figure>
+      <p class="byline">Written by Haonan Ge</p>
+    </section>
+
+    <section class="sec" id="pre">
+      <h2>4. Harness Pre-training</h2>
+      <p>Pre-training starts from the without-harness baseline <i>H</i><sub>0</sub> with Opus 5.5 and revises one strategy and routine library across 27 RoboDojo tasks. Each iteration collects task scores, execution traces and tool feedback. For tasks with a performance gap, an external coding-agent reviser compares the shared harness's runs with stronger task-specific reference runs on matched layouts and identifies differences in tool selection, ordering, parameters, measurements and recovery.<sup class="n">8</sup></p>
+      <figure class="rv">
+        <div class="fig loopfig">
+          <svg class="loopsvg" viewBox="0 0 260 240" role="img" aria-label="The pre-training loop: compare executions, merge reusable changes, evaluate shared assets">
+            <circle cx="130" cy="120" r="78" class="ring"/>
+            <g class="orb"><circle cx="130" cy="42" r="6" fill="var(--g)"/></g>
+            <circle cx="130" cy="42" r="16" class="node"/><circle cx="197.5" cy="159" r="16" class="node"/><circle cx="62.5" cy="159" r="16" class="node"/>
+            <text x="130" y="47" text-anchor="middle">1</text><text x="197.5" y="164" text-anchor="middle">2</text><text x="62.5" y="164" text-anchor="middle">3</text>
+            <text x="130" y="116" text-anchor="middle" class="mid">one shared</text><text x="130" y="134" text-anchor="middle" class="mid">harness</text>
+          </svg>
+          <div class="lsteps" id="lsteps">
+            <div class="lst"><span class="n">01</span><b>Compare executions</b><span>Shared-harness runs vs reference runs on the same layouts: calls, parameters, outcomes.</span></div>
+            <div class="lst"><span class="n">02</span><b>Merge reusable changes</b><span>Lessons go into one strategy, routine changes into the library. Task-specific quantities must come from the instruction or observation.</span></div>
+            <div class="lst"><span class="n">03</span><b>Evaluate shared assets</b><span>Targeted checks, then development runs across the whole source suite; suite-wide scores decide what is kept.</span></div>
+          </div>
+        </div>
+        <figcaption><b>Figure 8 |</b> Many tasks, one evolving harness. Strategy checks preserve existing tool references and reject task-specific names.<sup class="n">8</sup></figcaption>
+      </figure>
+      <figure class="rv">
+        <div class="fig">
+<pre class="algo"><span class="kw">Algorithm 1</span>  Shared harness pre-training
+<span class="kw">input</span>  H₀ = (P₀, L₀), frozen controller π, source suite T (27 tasks), reviser R
+<span class="kw">for</span> k = 1, 2, … :
+    D ← run(π, H, T)                       <span class="cm"># scores, traces, tool feedback</span>
+    <span class="kw">for</span> τ ∈ tasks with a gap:
+        Δτ ← R.compare(D[τ], reference[τ])  <span class="cm"># same layouts: tools, order, params, recovery</span>
+    lessons, routine_edits, task_facts ← R.sort(∪ Δτ)
+    P′ ← merge(P, lessons)                   <span class="cm"># one strategy; task facts are not stored</span>
+    L′ ← implement(L, routine_edits)         <span class="cm"># coding agent; calling guidance updated</span>
+    <span class="kw">assert</span> keeps_tool_refs(P′) <span class="kw">and</span> no_task_names(P′)
+    <span class="kw">if</span> targeted_checks(P′, L′) <span class="kw">and</span> suite_score(P′, L′) improves:
+        H ← (P′, L′)
+<span class="kw">return</span> H_pre = H                           <span class="cm"># shared by every source task</span></pre>
+        </div>
+        <figcaption><b>Algorithm 1 |</b> Pre-training, following the paper's description. Model weights are never updated.<sup class="n">8</sup></figcaption>
+      </figure>
+      <figure class="rv">
+        <div class="fig">
+          <div class="grp"><div class="t">Opus 5.5 success by category: without a harness → after pre-training</div>
+            <div class="bars" id="pre-cat"></div></div>
+          <div class="grp" style="margin-bottom:0"><div class="t">Overall, 340 episodes</div>
+            <div class="bars"><div class="bar"><span>Without a harness</span><span class="tr"><i data-w="18.4"></i></span><span class="v">9.1% · 31</span></div>
+              <div class="bar us"><span>Harness pre-training</span><span class="tr"><i data-w="77.9"></i></span><span class="v">38.5% · 131</span></div></div></div>
+        </div>
+        <figcaption><b>Figure 9 |</b> One learned strategy and library across all 34 configurations lifts every category; task score rises from 0.117 to 0.485. Bars scale to 80%.<sup class="n">8</sup></figcaption>
+      </figure>
+    </section>
+
+    <section class="sec" id="con">
+      <h2>5. Harness Consolidation</h2>
+      <p>The pretrained harness works, but the model writes a program every turn, and much of the same logic is regenerated again and again. Consolidation rebuilds the harness around three things: <b>tool packaging</b>, a compact <b>interface</b> and better <b>perception</b>. A coding agent examines the pretrained routines and their execution traces and packages recurring sub-goals into native tools (the paper calls them skills); end-to-end rollouts measure task outcomes and execution cost and decide which tools enter the shared library. The goal is lower execution cost at equal or better success.<sup class="n">10</sup></p>
+
+      <h3 id="c-pack">Tool packaging</h3>
+      <p>Each native tool sequences existing perception and control operations, checks intermediate outcomes and handles local recovery before returning a compact result. The controller selects and parameterizes the native tool; the tool coordinates the underlying operations. Native tools draw on five capability families: <b>perception &amp; geometry</b> (locate, heights), <b>planning</b> (reach, plan_to), <b>manipulation</b> (pick, place), <b>verification</b> (grip and depth checks) and <b>local recovery</b> (nudge, park). They are put together in four ways:</p>
+      <figure class="rv">
+        <div class="fig anim" id="patterns">
+          <div class="pat-tabs" role="tablist" aria-label="Composition patterns">
+            <button type="button" role="tab" aria-selected="true" data-p="0"><b>01</b>Sequential</button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" data-p="1"><b>02</b>Feasibility first</button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" data-p="2"><b>03</b>Feedback-driven retry</button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" data-p="3"><b>04</b>Resumable hand-over</button>
+          </div>
+          <div class="pat" data-p="0" role="tabpanel"><div class="pat-sig">carry(object, target)</div>
+            <div class="flow"><span class="nd" style="--i:0">Locate</span><span class="ar" style="--i:0"></span><span class="nd" style="--i:1">Reach</span><span class="ar" style="--i:1"></span><span class="nd" style="--i:2">Pick</span><span class="ar" style="--i:2"></span><span class="nd" style="--i:3">Place</span><span class="ar" style="--i:3"></span><span class="nd" style="--i:4">Check</span><span class="ar" style="--i:4"></span><span class="nd okk" style="--i:5">ok</span></div></div>
+          <div class="pat" data-p="1" role="tabpanel" hidden><div class="pat-sig">carry(object, target) · which arm?</div>
+            <div class="flow rows"><div class="row"><span class="nd" style="--i:0">Left arm</span><span class="ar" style="--i:0"></span><span class="nd" style="--i:1">reaches object</span><span class="ar" style="--i:1"></span><span class="nd nok" style="--i:2">target out of reach</span></div>
+              <div class="row"><span class="nd" style="--i:3">Right arm</span><span class="ar" style="--i:3"></span><span class="nd" style="--i:4">reaches object</span><span class="ar" style="--i:4"></span><span class="nd" style="--i:5">reaches target</span><span class="ar" style="--i:5"></span><span class="nd okk" style="--i:6">move</span></div></div></div>
+          <div class="pat" data-p="2" role="tabpanel" hidden><div class="pat-sig">carry · measured placement controls the retry</div>
+            <div class="flow"><span class="nd" style="--i:0">Place</span><span class="ar" style="--i:0"></span><span class="nd" style="--i:1">Check</span><span class="ar" style="--i:1"></span><span class="nd wrn" style="--i:2">near miss</span><span class="ar" style="--i:2"></span><span class="nd" style="--i:3">Re-pick</span><span class="ar" style="--i:3"></span><span class="nd" style="--i:4">Place</span><span class="ar" style="--i:4"></span><span class="nd okk" style="--i:5">done</span></div></div>
+          <div class="pat" data-p="3" role="tabpanel" hidden><div class="pat-sig">stand_up · a held tile, two arms</div>
+            <div class="flow"><span class="nd" style="--i:0">Plan + turn</span><span class="ar" style="--i:0"></span><span class="nd" style="--i:1">Save state</span><span class="ar" style="--i:1"></span><span class="nd ask" style="--i:2">Model: keep / flip?</span><span class="ar" style="--i:2"></span><span class="nd" style="--i:3">Receiver grips</span><span class="ar" style="--i:3"></span><span class="nd" style="--i:4">Confirm</span><span class="ar" style="--i:4"></span><span class="nd okk" style="--i:5">Release giver</span></div></div>
+        </div>
+        <figcaption><b>Figure 10 |</b> Four non-exclusive composition patterns: ordered steps behind one call; reach checked at the object and the destination before any motion; a placement check that triggers a bounded re-pick; a tool that pauses for one model decision, then resumes a two-arm hand-over.<sup class="n">10</sup></figcaption>
+      </figure>
+      <figure class="rv">
+        <div class="fig">
+<pre class="algo"><span class="kw">tool</span> carry(object, target, arm = auto):                 <span class="cm"># illustrative</span>
+    o, g ← locate(object), locate(target)                  <span class="cm"># perception layer</span>
+    arms ← [a <span class="kw">for</span> a <span class="kw">in</span> ARMS <span class="kw">if</span> dry_run(a, grasp(o)) <span class="kw">and</span> dry_run(a, place_at(g))]
+    <span class="kw">if</span> arms = ∅: <span class="kw">return</span> refused("no arm reaches object and target")   <span class="cm"># before any motion</span>
+    <span class="kw">repeat</span> up to 2 times:                                  <span class="cm"># bounded local recovery</span>
+        pick(arms[0], o);  place(arms[0], g)
+        e ← check_placement(object, g)                     <span class="cm"># verification</span>
+        <span class="kw">if</span> e.ok: <span class="kw">return</span> ok(error_cm = e.dist)
+        o ← locate(object)                                 <span class="cm"># re-pick a near miss</span>
+    <span class="kw">return</span> failed(error_cm = e.dist)</pre>
+        </div>
+        <figcaption><b>Listing 1 |</b> A native-tool contract: perceive, check feasibility, act, verify, recover locally, and return one compact result. Simplified for reading.</figcaption>
+      </figure>
+
+      <h3 id="c-iface">Interface</h3>
+      <p>Before consolidation the model writes and re-writes programs; after it, the model names a sub-goal and reads a one-line receipt. Decisions become more frequent but much shorter, and nearly all generated text disappears.</p>
+      <figure class="rv">
+        <div class="fig vs">
+          <div class="col"><span class="lab">Pre-training · the model writes</span><div class="lines" aria-hidden="true"><i style="width:94%"></i><i style="width:66%"></i><i style="width:82%"></i><i style="width:58%"></i><i style="width:88%"></i><i style="width:72%"></i><i style="width:61%"></i></div>
+            <div class="big">18,046</div><div class="small">output tokens per shared success</div></div>
+          <div class="col us"><span class="lab">Robota-Harness · the model calls</span><div><span class="callchip">carry(…) → ok</span></div>
+            <div class="big">5,846</div><div class="small">output tokens per shared success</div></div>
+        </div>
+        <figcaption><b>Figure 11 |</b> The interaction contract. Over the 101 layouts both versions solve, decisions per episode rise from 6.35 to 17.99 while output tokens fall by 67.6%.<sup class="n">11</sup></figcaption>
+      </figure>
+      <figure class="rv">
+        <div class="term" id="term" aria-live="off"></div>
+        <figcaption><b>Figure 12 |</b> Three calls and their receipts, typed out. Schematic examples of the format, not a recording.</figcaption>
+      </figure>
+
+      <h3 id="c-perc">Perception</h3>
+      <p>Consolidation strengthened the perception layer of Section 3 end to end: depth estimated from RGB inside <code>locate</code>, multi-camera fusion with each camera's points gated by its own mask, splitting of touching bodies, top-surface centres, rejection of implausible reads, a second look near the requested point, and the wrist cameras when the head camera misses. Native tools that place, stack or insert inherit every one of these for free.<sup class="n">5</sup></p>
+
+      <h3 id="c-case">Case studies</h3>
+      <p><b>Make Kong, 0/10 → 10/10.</b> The pretrained routine stood each tile on the table and regrasped it from above. The consolidated <code>stand_up</code> keeps the first grip until it has found a reachable hand-over, checks orientation through the wrist camera and confirms the receiving grasp before the first hand lets go.<sup class="n">11</sup></p>
+      <figure class="rv">
+        <div class="fig">
+          <div class="steps"><div class="who">Pre-training<small>stand_flat</small></div><div class="st"><b>Table staging</b>Release the upright tile onto the table.</div><div class="st"><b>Regrasp</b>Approach from above; grip across the thickness.</div><div class="st"><b>Placement</b>Carry the upright tile to the target.</div></div>
+          <div class="steps rh"><div class="who">Robota-Harness<small>stand_up</small></div><div class="st"><b>Plan hand-over</b>Keep the first grip; check receiving reach.</div><div class="st"><b>Check orientation</b>Inspect the wrist view; keep or flip.</div><div class="st"><b>Confirm, then place</b>Verify the receiving grip before releasing.</div></div>
+        </div>
+        <figcaption><b>Figure 13 |</b> Tile-reorientation routines before and after consolidation.<sup class="n">11</sup></figcaption>
+      </figure>
+      <p><b>Tic-Tac-Toe, 3/10 → 10/10</b>, gaining seven layouts and losing none; together with Make Kong it accounts for 17 of the 37 additional successes. <b>Stack Bowls, 4/10 → 9/10:</b> the consolidated tool checks grasps, adjusts placement height and corrects nearby misplaced objects.<sup class="n">11</sup></p>
+      <figure class="rv">
+        <div class="vgrid">
+          <figure><video src="assets/kong_r5_L13.mp4" poster="assets/kong_r5_L13_poster.png" controls muted playsinline loop data-auto preload="none"></video><figcaption>Make Kong</figcaption></figure>
+          <figure><video src="assets/ttt_L12.mp4" poster="assets/ttt_L12_poster.png" controls muted playsinline loop data-auto preload="none"></video><figcaption>Tic-Tac-Toe</figcaption></figure>
+          <figure><video src="assets/pear_stack_L14.mp4" poster="assets/pear_stack_L14_poster.png" controls muted playsinline loop data-auto preload="none"></video><figcaption>Stack Blocks with PEAR</figcaption></figure>
+        </div>
+        <figcaption><b>Demo 2 |</b> Replays of our own runs with the unified harness, not episodes of the 340-episode panel.<sup class="n">13</sup></figcaption>
+      </figure>
+
+      <h3 id="c-res">Results</h3>
+      <p>On the same 340 episodes, Robota-Harness solves <b>168</b>, 37 more than the pretrained harness, and task score rises from 0.485 to 0.549. On the 101 layouts both solve, every resource falls:</p>
+      <figure class="rv">
+        <div class="fig">
+          <div class="grp"><div class="t">Per shared success: Robota-Harness as a share of pre-training (full bar = pre-training)</div>
+            <div class="bars">
+              <div class="bar us"><span>End-to-end time</span><span class="tr"><i data-w="67.3"></i></span><span class="v">10.12 → 6.81 min</span></div>
+              <div class="bar us"><span>Model cost</span><span class="tr"><i data-w="54.5"></i></span><span class="v">−45.5%</span></div>
+              <div class="bar us"><span>Output tokens</span><span class="tr"><i data-w="32.4"></i></span><span class="v">−67.6%</span></div>
+              <div class="bar us"><span>Native control steps</span><span class="tr"><i data-w="74.4"></i></span><span class="v">−25.6%</span></div>
+            </div></div>
+          <div class="grp" style="margin-bottom:0"><div class="t">Largest category gains, pre-training → Robota-Harness (percentage points)</div>
+            <div class="bars">
+              <div class="bar us"><span>Long-Horizon</span><span class="tr"><i data-w="100"></i></span><span class="v">+30.0</span></div>
+              <div class="bar us"><span>Open</span><span class="tr"><i data-w="44.3"></i></span><span class="v">+13.3</span></div>
+              <div class="bar us"><span>Memory</span><span class="tr"><i data-w="33.3"></i></span><span class="v">+10.0</span></div>
+              <div class="bar us"><span>Generalization</span><span class="tr"><i data-w="33.3"></i></span><span class="v">+10.0</span></div>
+              <div class="bar us"><span>Precision</span><span class="tr"><i data-w="26.7"></i></span><span class="v">+8.0</span></div>
+            </div></div>
+        </div>
+        <figcaption><b>Figure 14 |</b> Opus 5.5 before and after consolidation; model cost $1.264–1.269 → $0.690 per shared success.<sup class="n">11</sup></figcaption>
+      </figure>
+      <div class="tw rv">
+        <table class="tbl">
+          <thead><tr><th>Opus 5.5, 28 layouts both solve</th><th class="r">Without a harness</th><th class="r">Robota-Harness</th></tr></thead>
+          <tbody>
+            <tr><td>End-to-end time per episode</td><td class="r">12.65 min</td><td class="r us">5.19 min</td></tr>
+            <tr><td>Estimated model cost</td><td class="r">$1.372</td><td class="r us">$0.519</td></tr>
+            <tr><td>Output tokens</td><td class="r">31,310</td><td class="r us">4,055</td></tr>
+            <tr><td>Total tokens</td><td class="r">1,796,099</td><td class="r us">591,060</td></tr>
+            <tr><td>Controller decisions</td><td class="r">42.71</td><td class="r us">14.61</td></tr>
+            <tr><td>Native control steps</td><td class="r">296.04</td><td class="r us">242.11</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small" style="margin-top:8px">Table 3 | Against Opus 5.5 driving the arm directly (PEAR's end-effector interface), on the layouts both solve: 2.44× faster at about 38% of the cost.<sup class="n">11</sup></p>
+      <div class="take"><div class="k">Takeaways</div><ul>
+        <li><b>Packaging, interface and perception move together.</b> Native tools, one call per sub-goal and better perception raised success and cut time, cost, tokens and motion at once.</li>
+        <li><b>More decisions can be cheaper.</b> Decisions rise from 6.35 to 17.99 per episode, but each is short, so model cost still falls by about 45.5%.</li>
+        <li><b>It holds on other models.</b> Astra 6.2: 48.5% → 65.3% and $55.13 → $16.35 per episode. PEAR: 16.8% → 24.4%, with 66.9% fewer tokens on shared successes.</li>
+      </ul></div>
+      <p class="byline">Written by Haonan Ge</p>
+    </section>
+
+    <section class="sec" id="post">
+      <h2>6. Harness Post-training</h2>
+      <p>Post-training starts each new task <i>i</i> from an independent copy of Robota-Harness. In our <a href="https://robowild.xlang.ai" target="_blank" rel="noopener">RoboWild</a> experiments the inherited library stays fixed while a reviser updates only the task's strategy from its own traces and outcomes:</p>
+      <div class="math rv"><i>H</i><sub><i>i</i></sub><sup>(<i>b</i>)</sup> = (<i>P</i><sub><i>i</i></sub><sup>(<i>b</i>)</sup>, <i>L</i><sub>RH</sub>), &nbsp; <i>P</i><sub><i>i</i></sub><sup>(0)</sup> = <i>P</i><sub>RH</sub></div>
+
+      <h3 id="p-wild">RoboWild: ten new tasks</h3>
+      <p><b>Protocol.</b> Ten Mobile ALOHA tasks each receive one run from three starting points: no harness (from scratch), the pretrained harness, and Robota-Harness. Controller and reviser are Opus 5.5 at high reasoning effort, with a 600-step native control limit. Four evaluations of the initialization and of each of 30 updates give 124 development episodes per task. The strategy with the highest development progress is frozen and run four more times, independently, giving 40 final test episodes per starting point.<sup class="n">12</sup></p>
+      <p><b>Progress.</b> A success counts as 1; otherwise progress is the fraction of the native evaluator's terms that turn from false to true over the episode, counting per-object terms individually. The development curve averages, over the ten tasks, the best four-episode progress seen so far:</p>
+      <div class="math rv"><i>Q</i>(<i>r</i>) = (1/10) Σ<sub><i>i</i></sub> max<sub><i>k</i> ≤ <i>r</i></sub> <i>q</i><sub><i>i,k</i></sub>, &nbsp;&nbsp; <i>b</i>(<i>r</i>) = 4(<i>r</i> + 1)</div>
+      <figure class="rv">
+        <div class="tasks10" id="tasks10"></div>
+        <figcaption><b>Figure 15 |</b> The ten RoboWild target tasks. Highlighted: tasks with two final successes from Robota-Harness.<sup class="n">12</sup></figcaption>
+      </figure>
+      <figure class="rv">
+        <div class="fig"><div id="wildchart"></div>
+          <div class="lg"><span><i style="background:var(--muted)"></i>From scratch</span><span><i style="background:var(--pre)"></i>Harness Pre-training</span><span><i style="background:var(--g)"></i>Robota-Harness</span></div></div>
+        <figcaption><b>Figure 16 |</b> Mean best development progress <i>Q</i>(<i>r</i>) against development evaluations per task. Robota-Harness pulls ahead within the first few updates and stays ahead.<sup class="n">12</sup></figcaption>
+      </figure>
+      <div class="tw rv">
+        <table class="tbl">
+          <thead><tr><th>Start</th><th class="r">Best development progress</th><th class="r">Final mean progress</th><th class="r">Final successes</th></tr></thead>
+          <tbody>
+            <tr><td>From scratch</td><td class="r">0.412</td><td class="r">0.293</td><td class="r">1 / 40</td></tr>
+            <tr><td>Harness Pre-training</td><td class="r">0.463</td><td class="r">0.392</td><td class="r">2 / 40</td></tr>
+            <tr><td><b>Robota-Harness</b></td><td class="r us">0.682</td><td class="r us">0.488</td><td class="r us">6 / 40</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small" style="margin-top:8px">Table 4 | Final evaluation after 30 updates: four independent same-scene executions per task.<sup class="n">12</sup></p>
+      <p style="margin-top:20px"><b>One capability across three stages.</b> Pre-training provided <code>advance</code>, which detects contact from the gap between commanded and measured motion. Consolidation packaged bounded motion, contact checks and back-off into a reusable native tool, also used inside compound insertion routines. On Insert Diffuser Reeds, post-training revised grasp checks, the positioning of later reeds and release at the first bottom contact; the selected strategy succeeds in <b>2 of 4</b> final tests, where neither other start succeeds.<sup class="n">12</sup></p>
+      <figure class="rv">
+        <div class="fig flow3">
+          <div class="f3"><span class="n">Pre-training</span><b>Shared primitive</b><span>advance: contact from tracking lag</span></div>
+          <span class="ar"></span>
+          <div class="f3"><span class="n">Consolidation</span><b>Checked, bounded native tool</b><span>short steps, measure lag, stop and back off; returns contact, position, travel</span></div>
+          <span class="ar"></span>
+          <div class="f3 us"><span class="n">Post-training</span><b>Insert Diffuser Reeds</b><span>check grasp, seat the reeds, release at bottom contact · 2/4</span></div>
+        </div>
+        <figcaption><b>Figure 17 |</b> Contact-aware insertion across the three stages. The tool implementation stays fixed during post-training.<sup class="n">12</sup></figcaption>
+      </figure>
+
+      <h3 id="p-real">Deploy on a robot</h3>
+      <p>Task-specific copies of Robota-Harness, post-trained with Opus 5.5, also deploy on a robot. The mahjong demonstration composes four stages into one sequence:</p>
+      <figure class="rv">
+        <div class="fig">
+          <div class="crop band"><video src="assets/hero_kong.mp4" muted playsinline loop preload="metadata" data-auto id="mjv"></video></div>
+          <div class="rsteps" id="rsteps"><div><b>1</b>Reorient a tile</div><div><b>2</b>Form the kong</div><div><b>3</b>Draw a replacement</div><div><b>4</b>Reveal the hand</div></div>
+        </div>
+        <figcaption><b>Demo 3 |</b> Deploy on a robot: mahjong after post-training, from forming the kong to the winning draw. Logo assembly (Demo 1) repeats the same tile placement.<sup class="n">9</sup></figcaption>
+      </figure>
+    </section>
+
+    <section class="sec" id="models">
+      <h2>7. Across models</h2>
+      <p>The harness was learned with Opus 5.5, but nothing in it is tied to that model. Used as is, with no model-specific training, Robota-Harness lifts every model we tried.<sup class="n">14</sup></p>
+      <figure class="rv">
+        <div class="fig">
+          <div class="seg2" role="group" aria-label="Choose a measure" id="dmode"><button type="button" aria-pressed="true" data-m="sr">Success rate</button><button type="button" aria-pressed="false" data-m="cost">Cost per episode</button></div>
+          <div class="dumb" id="dumb"></div>
+        </div>
+        <figcaption><b>Figure 18 |</b> Without a harness (grey) and with Robota-Harness (green), 340 RoboDojo episodes per setting. Cost uses each model's nominal prices; Kimi K3.1 Pro uses Astra's. The official <a href="https://robodojo-benchmark.com/report/gpt-6-astra-eval" target="_blank" rel="noopener">Astra 6.2 evaluation</a> is a reference point.<sup class="n">14</sup></figcaption>
+      </figure>
+      <h3>Astra 6.2</h3>
+      <div class="tw rv">
+        <table class="tbl">
+          <thead><tr><th>Astra 6.2, RoboDojo</th><th class="r">Without a harness</th><th class="r">Robota-Harness</th></tr></thead>
+          <tbody>
+            <tr><td>Success (340 episodes)</td><td class="r">40.0%</td><td class="r us">65.3%</td></tr>
+            <tr><td>Task score</td><td class="r">0.474</td><td class="r us">0.717</td></tr>
+            <tr><td>Model calls per episode</td><td class="r">63.6</td><td class="r us">43.9</td></tr>
+            <tr><td>Input tokens per episode</td><td class="r">4.03 M</td><td class="r us">2.01 M</td></tr>
+            <tr><td>Cost per episode</td><td class="r">$32.68</td><td class="r us">$16.35</td></tr>
+            <tr><td>Minutes per episode</td><td class="r">16.4</td><td class="r us">12.2</td></tr>
+            <tr><td>Cost per success</td><td class="r">$81.71</td><td class="r us">$25.04</td></tr>
+            <tr><td>Minutes per success</td><td class="r">41</td><td class="r us">19</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small" style="margin-top:8px">Table 5 | Biggest category gains: Precision 14/50 → 39/50 and Long-Horizon 17/50 → 40/50. Per-success figures divide totals by successes.<sup class="n">14</sup></p>
+      <h3>PEAR, an open 27B model</h3>
+      <p>Transferred as is, the Opus-pretrained harness lifts <a href="https://arxiv.org/abs/2611.18562" target="_blank" rel="noopener">PEAR</a> from 2.1% to <b>16.8%</b>, above a separately PEAR-optimized harness (14.1%), with successes in all six categories; Stack Blocks reaches 10/10. Consolidation with PEAR feedback raises it to <b>24.4%</b>, improving all six categories, while cutting tokens by 66.9% (1.44M → 0.48M) and native control steps by 30.6% on shared successes. On Press by Number (3/10 → 9/10) the consolidated tool counts presses and homes the opposite arm before retrying; on Align Blocks it pushes with a bar, then returns home.<sup class="n">14</sup></p>
+      <h3>Kimi K3.1 Pro</h3>
+      <p>Direct deployment of Robota-Harness raises Kimi K3.1 Pro from 19/340 (5.6%) to <b>86/340 (25.3%)</b>, and its estimated cost from about $57 to $21 per episode.<sup class="n">14</sup></p>
+      <h3>Another robot: LIBERO</h3>
+      <p>The same tool code runs on a Panda arm through its own adapter on <a href="https://libero-project.github.io" target="_blank" rel="noopener">LIBERO</a>. In a final test on 50 new initial states of LIBERO-Long, Opus 5.5 with the harness succeeds <b>40 times against 28</b> for Opus alone (paired: 17 only with the harness, 5 only alone), at <b>$0.36 vs $2.13</b> per success and a median of 5 vs 33 model calls per episode.<sup class="n">15</sup></p>
+      <p>An open model needs no robot training to benefit. The base Qwen3.8-27B, served locally, succeeds in <b>1 of 48</b> LIBERO episodes on its own and in <b>18 of 48</b> with the harness (ten LIBERO-Goal and two LIBERO-Long tasks, initial states 31–34; paired: 18 only with the harness, 1 only alone), with a median of 5.5 vs 26 model calls per episode.<sup class="n">15</sup></p>
+      <figure class="rv">
+        <div class="pair">
+          <figure style="margin:0"><video src="assets/libero/final/ours_t3_r10.mp4" controls muted playsinline loop data-auto preload="none"></video><figcaption>Opus 5.5 + harness · success</figcaption></figure>
+          <figure style="margin:0"><video src="assets/libero/final/opus_t3_r10.mp4" controls muted playsinline loop data-auto preload="none"></video><figcaption>Opus 5.5 alone · failure</figcaption></figure>
+        </div>
+        <figcaption><b>Demo 4 |</b> LIBERO-Long: put the black bowl in the bottom drawer and close it. Opus alone 0/5, with the harness 4/5 on this task.<sup class="n">15</sup></figcaption>
+      </figure>
+      <div class="take"><div class="k">Takeaways</div><ul>
+        <li><b>Execution knowledge travels.</b> One Opus-trained harness lifts five controllers, from frontier to open, with no model-specific revision.</li>
+        <li><b>Better and cheaper together.</b> Astra 6.2 succeeds more while spending half as much per episode.</li>
+      </ul></div>
+      <p class="byline">Written by Haonan Ge</p>
+    </section>
+
+    <section class="sec" id="related">
+      <h2>8. Related work</h2>
+      <p><b>Harness design for robot-use agents.</b> Lai et al. study the interfaces between language models, policy code and robot control at scale, with per-task program evolution, shared tool banks and reusable skill cards <a href="#r4">[4]</a>. Robota-RSI optimizes one persistent harness from many source tasks, consolidates its routines into native tools and uses the result to initialize each target task.</p>
+      <p><b>Reusable programs and skills.</b> SayCan grounds language plans in skill feasibility <a href="#r5">[5]</a>; Code as Policies composes perception and control APIs in programs <a href="#r6">[6]</a>; Voyager grows a skill library through a curriculum <a href="#r7">[7]</a>; ASPIRE distills validated repairs into transferable skills <a href="#r8">[8]</a>; RPG revises a shared prompt and skill library from practice tasks <a href="#r9">[9]</a>. We study how a shared harness transfers across model backbones and supports task-specific adaptation after consolidation.</p>
+      <p><b>Search over agent programs.</b> ADAS <a href="#r10">[10]</a>, GEPA <a href="#r11">[11]</a>, the Darwin Gödel Machine <a href="#r12">[12]</a>, Eureka <a href="#r13">[13]</a>, EmbodiedEvo <a href="#r14">[14]</a> and EmbodiedRSI <a href="#r15">[15]</a> improve agents, prompts, rewards or skills from execution feedback. Robota-RSI applies execution-guided revision to a shared robot harness, evaluated across the source suite. <b>Model training for robot use:</b> PEAR trains a reasoning model in simulation to use robots <a href="#r1">[1]</a>; our PEAR results show how a shared harness complements learned controller capabilities.</p>
+    </section>
+
+    <section class="sec" id="end">
+      <h2>9. Conclusion</h2>
+      <p>Robota-RSI accumulates robot execution knowledge in one harness while the model stays fixed. Pre-training builds shared capabilities; consolidation packages them into the native tools, interface and perception of Robota-Harness; post-training adapts their use to each new task. Underneath, a layered core keeps motion safe and predictable, measures the scene from colour alone, and keeps its own overhead small. The same harness serves as a deployable system for several models and as a strong starting point for new tasks, in simulation and when deployed on a robot.</p>
+      <p><a href="index.html">← Back to Robota-RSI</a></p>
+    </section>
+
+    <section class="sec cite" id="cite">
+      <h2>Citation</h2>
+<pre>@article{robota-rsi-2026,
+  title  = {Robota-RSI: Toward Unified Harness Pre-Training, Consolidation,
+            and Post-Training for Robot-Use Agents},
+  author = {Liu*, Yunze and Wang*, Jing and Cao*, Jin and Ge*, Haonan and
+            He, Wenkun and Zhang, Zhuoyang and Niu, Dantong and Liu, Yunong and
+            Dong, Zhen and Zhu, Yuke and Fan, Linxi and Han, Song and Cai, Han},
+  year   = {2026}
+}</pre>
+      <p style="margin:8px 0 0;font-size:13px;color:#7c7c7c">* Equal contribution.</p>
+      <h3 id="refs">References</h3>
+      <ol class="refs">
+        <li id="r1">J. Tang et al. Training reasoning models in simulation to natively use real robots (PEAR). 2026. <a href="https://arxiv.org/abs/2611.18562" target="_blank" rel="noopener">arXiv:2611.18562</a></li>
+        <li id="r2">RoboDojo simulation leaderboard. 2026. <a href="https://robodojo-benchmark.com/leaderboard" target="_blank" rel="noopener">robodojo-benchmark.com/leaderboard</a></li>
+        <li id="r3">GPT-6 Astra evaluation on RoboDojo. 2026. <a href="https://robodojo-benchmark.com/report/gpt-6-astra-eval" target="_blank" rel="noopener">robodojo-benchmark.com/report/gpt-6-astra-eval</a></li>
+        <li id="r4">Y. Lai et al. Toward agentic robotics: a large-scale study of harness design for robot-use agents. 2026. <a href="https://arxiv.org/abs/2611.34778" target="_blank" rel="noopener">arXiv:2611.34778</a></li>
+        <li id="r5">M. Ahn et al. Do as I can, not as I say: grounding language in robotic affordances. 2022. <a href="https://arxiv.org/abs/2204.01691" target="_blank" rel="noopener">arXiv:2204.01691</a></li>
+        <li id="r6">J. Liang et al. Code as policies: language model programs for embodied control. 2022. <a href="https://arxiv.org/abs/2209.07753" target="_blank" rel="noopener">arXiv:2209.07753</a></li>
+        <li id="r7">G. Wang et al. Voyager: an open-ended embodied agent with large language models. 2023. <a href="https://arxiv.org/abs/2305.16291" target="_blank" rel="noopener">arXiv:2305.16291</a></li>
+        <li id="r8">R. Lu et al. ASPIRE: agentic skills discovery for robotics. 2026. <a href="https://arxiv.org/abs/2607.00272" target="_blank" rel="noopener">arXiv:2607.00272</a></li>
+        <li id="r9">Y.-J. Wang et al. Reconstruct, practice, go real: guided self-improvement for embodied agents. 2026. <a href="https://arxiv.org/abs/2610.02204" target="_blank" rel="noopener">arXiv:2610.02204</a></li>
+        <li id="r10">S. Hu, C. Lu, J. Clune. Automated design of agentic systems. 2024. <a href="https://arxiv.org/abs/2408.08435" target="_blank" rel="noopener">arXiv:2408.08435</a></li>
+        <li id="r11">L. A. Agrawal et al. GEPA: reflective prompt evolution can outperform reinforcement learning. 2025. <a href="https://arxiv.org/abs/2507.19457" target="_blank" rel="noopener">arXiv:2507.19457</a></li>
+        <li id="r12">J. Zhang et al. Darwin Gödel Machine: open-ended evolution of self-improving agents. 2025. <a href="https://arxiv.org/abs/2505.22954" target="_blank" rel="noopener">arXiv:2505.22954</a></li>
+        <li id="r13">Y. J. Ma et al. Eureka: human-level reward design via coding large language models. 2023. <a href="https://arxiv.org/abs/2310.12931" target="_blank" rel="noopener">arXiv:2310.12931</a></li>
+        <li id="r14">W. Li et al. EmbodiedEvo: self-evolving coding agent for physical intelligence. 2026. <a href="https://arxiv.org/abs/2610.18867" target="_blank" rel="noopener">arXiv:2610.18867</a></li>
+        <li id="r15">P. Song et al. EmbodiedRSI: active continual robot learning through hypothesis-guided co-evolution. 2026. <a href="https://arxiv.org/abs/2610.10498" target="_blank" rel="noopener">arXiv:2610.10498</a></li>
+      </ol>
+      <h3>Benchmarks and components</h3>
+      <ol class="refs" start="16">
+        <li id="r16">RoboWild: can frontier models generalize to robot use in the wild? 2026. <a href="https://robowild.xlang.ai" target="_blank" rel="noopener">robowild.xlang.ai</a></li>
+        <li id="r17">B. Liu et al. LIBERO: benchmarking knowledge transfer for lifelong robot learning. 2023. <a href="https://arxiv.org/abs/2306.03310" target="_blank" rel="noopener">arXiv:2306.03310</a> · <a href="https://libero-project.github.io" target="_blank" rel="noopener">project</a></li>
+        <li id="r18">N. Carion et al. SAM 3: segment anything with concepts. 2025. <a href="https://arxiv.org/abs/2511.16719" target="_blank" rel="noopener">arXiv:2511.16719</a></li>
+        <li id="r19">Depth Anything 3: recovering the visual space from any views. 2025. <a href="https://arxiv.org/abs/2511.10647" target="_blank" rel="noopener">arXiv:2511.10647</a></li>
+        <li id="r20">J. Edstedt et al. RoMa: robust dense feature matching. 2024. <a href="https://arxiv.org/abs/2305.15404" target="_blank" rel="noopener">arXiv:2305.15404</a></li>
+        <li id="r21">cuRobo: GPU-accelerated robot motion generation. <a href="https://curobo.org" target="_blank" rel="noopener">curobo.org</a></li>
+        <li id="r22">PyRUA-Lean: colour-only RoboDojo perception we build on (Apache-2.0). <a href="https://github.com/DAGroup-PKU/PyRUA-Lean" target="_blank" rel="noopener">github.com/DAGroup-PKU/PyRUA-Lean</a></li>
+      </ol>
+    </section>
+  </article>
+
+  <aside class="side" aria-label="Sources">
+    <ol>
+      <li>Robota-RSI paper, abstract, Figure 1, Table 1. RoboDojo: 27 tasks plus 7 randomized variants = 34 configurations, 10 episodes each.</li>
+      <li>Paper §2.1, §2.4, §3.</li>
+      <li>Our released harness: one core, one adapter and settings file per benchmark; tool list from the harness code.</li>
+      <li>Harness motion code; speed profile from our motion-layer work (feature switch in the release).</li>
+      <li>Depth service (Depth Anything 3 + RoMa, codewm) and our depth client; paper §3 for inputs.</li>
+      <li>Shape-from-masks measurement adapted from PyRUA-Lean [22].</li>
+      <li>Our timing runs, Dec 1–2, 2026; speed-profile replay, Dec 2, 2026.</li>
+      <li>Paper §2.2, Figure 2, §4.1, Table 1; categories from Table 11 and Figure 14.</li>
+      <li>Paper §4.4, Figures 9 and 17.</li>
+      <li>Paper §2.3 and Figure 3.</li>
+      <li>Paper §4.2, Tables 2, 12 and 14, Figures 4 and 12, Appendix C.3.</li>
+      <li>Paper §2.4, §3, §4.3, Tables 3, 8, 9, 10, Figures 6–8, Appendix B. Curve points are read off Figure 6.</li>
+      <li>Replays of our own runs with the unified harness.</li>
+      <li>Paper §4.5–4.6, Tables 4–6, 15–16, Appendix C.4, §6. Astra nominal prices USD 8 / 40 per million input / output tokens.</li>
+      <li>Our LIBERO-Long final test, December 2026; not part of the paper. Base Qwen3.8-27B on LIBERO: paper Table 5.</li>
+    </ol>
+  </aside>
+</div>
+
+<script>
+(function(){
+var REDUCE=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+var NS="http://www.w3.org/2000/svg";
+function inView(el,cb,th){if(!el)return;if(!("IntersectionObserver" in window)){cb();return;}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){cb();io.disconnect();}});},{threshold:th||.25});io.observe(el);}
+function visWatch(el,cb){if(!el||!("IntersectionObserver" in window)){cb(true);return;}new IntersectionObserver(function(es){es.forEach(function(e){cb(e.isIntersecting);});},{threshold:.05}).observe(el);}
+
+var rvs=[].slice.call(document.querySelectorAll(".rv"));
+if("IntersectionObserver" in window&&!REDUCE){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.12});rvs.forEach(function(e){io.observe(e);});}
+else rvs.forEach(function(e){e.classList.add("in");});
+function countUp(el){var txt=el.textContent,m=txt.match(/\d[\d,]*(\.\d+)?/);if(!m||REDUCE)return;var raw=m[0],dec=m[1]?m[1].length-1:0,tgt=parseFloat(raw.replace(/,/g,"")),pre=txt.slice(0,m.index),post=txt.slice(m.index+raw.length),t0=null;
+  function f(now){if(t0===null)t0=now;var k=Math.max(0,Math.min(1,(now-t0)/1200)),e=1-Math.pow(1-k,3);el.textContent=pre+(tgt*e).toFixed(dec)+post;if(k<1)requestAnimationFrame(f);}requestAnimationFrame(f);}
+[].slice.call(document.querySelectorAll(".cnt")).forEach(function(el){inView(el,function(){countUp(el);},.6);});
+function growBars(root){[].slice.call(root.querySelectorAll(".tr i[data-w]")).forEach(function(i,k){setTimeout(function(){i.style.width=i.getAttribute("data-w")+"%";},REDUCE?0:k*90);});}
+
+(function(){var C=[["Open",23.3,46.7],["Generalization",8.6,35.7],["Generalization (random)",5.7,37.1],["Precision",0,22.0],["Long-Horizon",0,24.0],["Memory",17.5,72.5]];
+  var el=document.getElementById("pre-cat");if(!el)return;
+  el.innerHTML=C.map(function(c){return '<div class="bar us"><span>'+c[0]+'</span><span class="tr"><i data-w="'+(c[2]/80*100).toFixed(1)+'"></i><i data-w="'+(c[1]/80*100).toFixed(1)+'" style="background:var(--pre)"></i></span><span class="v">'+c[1].toFixed(1)+' → '+c[2].toFixed(1)+'%</span></div>';}).join("");})();
+[].slice.call(document.querySelectorAll(".bars")).forEach(function(b){inView(b,function(){growBars(b);},.3);});
+
+(function(){var links=[].slice.call(document.querySelectorAll(".toc a"));if(!("IntersectionObserver" in window))return;var map={};links.forEach(function(a){map[a.getAttribute("href").slice(1)]=a;});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.remove("on");});var a=map[e.target.id];if(a)a.classList.add("on");}});},{rootMargin:"-20% 0px -70% 0px"});
+  Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});})();
+
+[].slice.call(document.querySelectorAll("video[data-auto]")).forEach(function(v){if(REDUCE)return;
+  visWatch(v,function(on){if(on){var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();});});
+
+(function(){var bs=[].slice.call(document.querySelectorAll("#ov .ovb")),ls=[].slice.call(document.querySelectorAll("#ov .link i"));if(!bs.length||REDUCE)return;var k=0;
+  function step(){bs.forEach(function(b,j){b.classList.toggle("lit",j===k);});ls.forEach(function(l,j){if(j===k&&l.animate){l.animate([{left:"0%",opacity:1},{left:"100%",opacity:1}],{duration:900,easing:"ease-in-out"});}});k=(k+1)%3;}
+  inView(document.getElementById("ov"),function(){step();setInterval(step,1600);});})();
+
+function relBox(el,root){var r=el.getBoundingClientRect(),o=root.getBoundingClientRect();return {l:r.left-o.left,t:r.top-o.top,r:r.right-o.left,b:r.bottom-o.top,cx:(r.left+r.right)/2-o.left,cy:(r.top+r.bottom)/2-o.top};}
+function mkPath(svg,d,cls,id,stroke){var p=document.createElementNS(NS,"path");p.setAttribute("d",d);p.setAttribute("class",cls);if(id)p.setAttribute("data-w",id);if(stroke)p.style.stroke=stroke;svg.appendChild(p);return p;}
+
+(function(){var root=document.getElementById("arch"),svg=document.getElementById("archw");if(!root)return;
+  function $(id){return document.getElementById(id);}
+  var wires={};
+  function draw(){while(svg.firstChild)svg.removeChild(svg.firstChild);wires={};
+    if(getComputedStyle(svg).display==="none")return;
+    var W=root.clientWidth,H=root.clientHeight;svg.setAttribute("viewBox","0 0 "+W+" "+H);
+    function B(id){return relBox($(id),root);}
+    function side(a,b,id){var A=B(a),C=B(b),y=(Math.max(A.t,C.t)+Math.min(A.b,C.b))/2;wires[id]=mkPath(svg,"M"+A.r+","+y+" H"+C.l,"wire",id);}
+    function down(a,b,id,xa,xb){var A=B(a),C=B(b),x1=xa!=null?xa:A.cx,x2=xb!=null?xb:C.cx,ym=(A.b+C.t)/2;wires[id]=mkPath(svg,"M"+x1+","+A.b+" V"+ym+" H"+x2+" V"+C.t,"wire",id);}
+    side("a-ctx","a-model","cm");down("a-model","a-loop","ml");side("a-loop","a-disp","ld");side("a-disp","a-list","dl");
+    var D=B("a-disp");down("a-disp","a-skills","ds",D.cx,D.cx);
+    var P=B("a-perc"),M=B("a-motion");down("a-skills","a-perc","sp",P.cx,P.cx);down("a-skills","a-motion","sm",M.cx,M.cx);
+    side("a-perc","a-depth","pd");
+    var R=B("a-rd"),Li=B("a-lib"),Rw=B("a-rw"),yb=(P.b+R.t)/2;
+    wires.bp=mkPath(svg,"M"+P.cx+","+P.b+" V"+yb,"wire","bp");wires.bm=mkPath(svg,"M"+M.cx+","+M.b+" V"+yb,"wire","bm");
+    wires.bus=mkPath(svg,"M"+Math.min(R.cx,P.cx)+","+yb+" H"+Math.max(Rw.cx,M.cx),"wire","bus");
+    wires.br=mkPath(svg,"M"+R.cx+","+yb+" V"+R.t,"wire","br");wires.bl=mkPath(svg,"M"+Li.cx+","+yb+" V"+Li.t,"wire","bl");wires.bw=mkPath(svg,"M"+Rw.cx+","+yb+" V"+Rw.t,"wire","bw");
+    apply(cur);}
+  var STEPS=[
+    {b:["a-ctx","a-model"],w:["cm"],t:"The model reads the official task text, the shared strategy and the last receipt, then calls <code>carry(object=\"red block\", target=\"blue plate\")</code>."},
+    {b:["a-model","a-loop","a-disp","a-list"],w:["ml","ld","dl"],t:"The turn loop parses the call; the macro runner checks the arguments against the tool's schema and starts <code>carry</code>."},
+    {b:["a-disp","a-skills"],w:["ds"],t:"<code>carry</code>: locate both objects, keep the arm whose dry runs reach both, pick, place, check the placement, re-pick once on a near miss."},
+    {b:["a-skills","a-perc","a-depth","a-rd"],w:["sp","pd","bp","bus","br"],t:"<code>locate</code>: masks by words in three cameras of the RoboDojo adapter; the depth for this pose was estimated while the model was thinking, so a fused 3-D body comes back at once."},
+    {b:["a-skills","a-motion","a-rd"],w:["sm","bm","bus","br"],t:"Motion: cuRobo dry runs, then straight segments with short steps near contact; the adapter turns them into native control of the two ARX X5 arms."},
+    {b:["a-skills","a-disp","a-model"],w:["ds","ml"],up:1,t:"Receipt, back up: <code>ok · left arm · placed 0.6 cm from target · 41 steps</code>. The model reads one line, not the trace."}];
+  var cur=0,timer=null,playing=!REDUCE,tno=$("tno"),ttx=$("ttx"),btn=$("tplay");
+  function apply(i){var s=STEPS[i];[].slice.call(root.querySelectorAll(".abox")).forEach(function(b){b.classList.toggle("lit",s.b.indexOf(b.id)>=0);});
+    Object.keys(wires).forEach(function(k){var on=s.w.indexOf(k)>=0;wires[k].classList.toggle("hot",on);wires[k].classList.toggle("up",on&&!!s.up);});
+    tno.textContent=(i+1)+" / "+STEPS.length;ttx.innerHTML=s.t;}
+  function go(i){cur=(i+STEPS.length)%STEPS.length;apply(cur);}
+  function tick(){go(cur+1);}
+  function play(on){playing=on;btn.textContent=on?"Pause":"Play";clearInterval(timer);if(on)timer=setInterval(tick,3600);}
+  btn.addEventListener("click",function(){play(!playing);});
+  $("tnext").addEventListener("click",function(){play(false);go(cur+1);});
+  $("tprev").addEventListener("click",function(){play(false);go(cur-1);});
+  draw();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+  if("ResizeObserver" in window)new ResizeObserver(function(){draw();}).observe(root);else window.addEventListener("resize",draw);
+  btn.textContent=REDUCE?"Play":"Pause";
+  if(!REDUCE)inView(root,function(){play(true);},.2);})();
+
+(function(){var root=document.getElementById("emb"),svg=document.getElementById("embw");if(!root)return;
+  function draw(){while(svg.firstChild)svg.removeChild(svg.firstChild);if(getComputedStyle(svg).display==="none")return;
+    var W=root.clientWidth,H=root.clientHeight;svg.setAttribute("viewBox","0 0 "+W+" "+H);
+    function B(id){return relBox(document.getElementById(id),root);}
+    var A=B("e-agent"),I=B("e-if"),T=B("e-tasks"),R=B("e-rsi");
+    mkPath(svg,"M"+A.cx+","+A.b+" V"+I.t,"ewire flow").style.stroke="var(--wire)";
+    var cols=["var(--c1)","var(--c2)","var(--c3)","var(--c4)"];
+    ["e-r1","e-r2","e-r3","e-r4"].forEach(function(id,k){var Rb=B(id),x1=I.cx,y1=I.b,x2=Rb.cx,y2=Rb.t,dy=(y2-y1)*.6;
+      mkPath(svg,"M"+x1+","+y1+" C"+x1+","+(y1+dy)+" "+x2+","+(y2-dy)+" "+x2+","+y2,"ewire flow",null,cols[k]);
+      mkPath(svg,"M"+x2+","+Rb.b+" V"+T.t,"ewire flow",null,cols[k]);});
+    mkPath(svg,"M"+T.cx+","+T.b+" V"+R.t,"ewire flow").style.stroke="var(--wire)";
+    var x0=8,loop=mkPath(svg,"M"+R.l+","+R.cy+" H"+x0+" V"+I.cy+" H"+(I.l-6),"ewire flow",null,"var(--g)");loop.style.strokeWidth="2";
+    var ah=document.createElementNS(NS,"path");ah.setAttribute("d","M"+(I.l-12)+","+(I.cy-5)+" L"+(I.l-3)+","+I.cy+" L"+(I.l-12)+","+(I.cy+5)+"z");ah.setAttribute("fill","var(--g)");svg.appendChild(ah);
+    var tx=document.createElementNS(NS,"text"),ym=(R.cy+I.cy)/2;tx.setAttribute("x","0");tx.setAttribute("y","0");tx.setAttribute("transform","translate("+(x0-3)+","+ym+") rotate(-90)");tx.setAttribute("text-anchor","middle");tx.setAttribute("font-size","11");tx.setAttribute("fill","var(--g-text)");tx.setAttribute("style","paint-order:stroke;stroke:var(--card);stroke-width:5px");tx.textContent="improved harness, back to every robot";svg.appendChild(tx);}
+  draw();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+  if("ResizeObserver" in window)new ResizeObserver(function(){draw();}).observe(root);else window.addEventListener("resize",draw);})();
+
+(function(){var svg=document.getElementById("mo");if(!svg)return;
+  var SH=[320,150],L1=125,L2=115,TIP=26,TABLE=212;
+  function el(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);(parent||svg).appendChild(e);return e;}
+  function ik(x,y){var wx=x,wy=y-TIP,dx=wx-SH[0],dy=wy-SH[1],d=Math.min(Math.hypot(dx,dy),L1+L2-1),c=(d*d-L1*L1-L2*L2)/(2*L1*L2);c=Math.max(-1,Math.min(1,c));
+    var best=null;[1,-1].forEach(function(s){var q2=s*Math.acos(c),q1=Math.atan2(dy,dx)-Math.atan2(L2*Math.sin(q2),L1+L2*Math.cos(q2)),ex=SH[0]+L1*Math.cos(q1),ey=SH[1]+L1*Math.sin(q1);if(!best||ey<best.ey)best={ex:ex,ey:ey};});
+    return {ex:best.ex,ey:best.ey,wx:wx,wy:wy};}
+  var WP=[[300,96],[190,128],[190,194],[190,118],[455,118],[455,186],[455,118]];
+  var PH=[{a:0,b:1,k:"free",l:"Move: long steps mid-way, short at the ends"},{a:1,b:2,k:"touch",l:"Approach: 6 mm steps, stop at first touch"},{grip:1,l:"Grip, then a test lift"},
+          {a:2,b:3,k:"hold",l:"Carry: holding, × 0.75, straight"},{a:3,b:4,k:"hold",l:"Carry: holding, × 0.75, straight"},{a:4,b:5,k:"hold",l:"Set down on the plate"},{rel:1,l:"Release, then check the placement"},{a:5,b:6,k:"free",l:"Rise and report: ok"}];
+  var CTRL=[];PH.forEach(function(p){if(p.grip||p.rel){for(var g=0;g<4;g++)CTRL.push({x:WP[p.grip?2:5][0],y:WP[p.grip?2:5][1],k:p.grip?"grip":"rel",len:0,l:p.l});return;}
+    var A=WP[p.a],Bp=WP[p.b],D=Math.hypot(Bp[0]-A[0],Bp[1]-A[1]),u=0;
+    while(u<D-0.01){var r=D-u,base=p.k==="touch"?3:((Math.min(u,r)<26)?6:12)*(p.k==="hold"?0.75:1),st=Math.min(base,r);u+=st;CTRL.push({x:A[0]+(Bp[0]-A[0])*u/D,y:A[1]+(Bp[1]-A[1])*u/D,k:p.k,len:st,l:p.l});}});
+  var COL={free:"var(--pre)",touch:"var(--warn)",hold:"var(--g)",grip:"var(--ink-2)",rel:"var(--ink-2)"};
+  el("line",{x1:40,x2:600,y1:TABLE,y2:TABLE,"class":"tbl-line"});
+  el("rect",{x:300,y:150,width:40,height:TABLE-150,rx:4,"class":"ped"});
+  var plate=el("rect",{x:425,y:204,width:60,height:6,rx:2,"class":"plate"});
+  var ghost=el("path",{d:"M"+WP[0][0]+","+WP[0][1]+CTRL.map(function(c){return " L"+c.x.toFixed(1)+","+c.y.toFixed(1);}).join(""),"class":"ghost"});
+  var trail=el("g",{});
+  var blk=el("rect",{width:26,height:26,rx:3,"class":"blk"});
+  var l1=el("line",{"class":"arm"}),l2=el("line",{"class":"arm2"}),hand=el("line",{"class":"fing"}),f1=el("line",{"class":"fing"}),f2=el("line",{"class":"fing"});
+  el("circle",{cx:SH[0],cy:SH[1],r:7,"class":"jnt"});var je=el("circle",{r:6,"class":"jnt"}),jw=el("circle",{r:5,"class":"jnt"});
+  var lab=el("text",{x:40,y:28,"class":"lab"}),lab2=el("text",{x:40,y:46,"class":"lab2"});
+  var CY=318,CH=58,CX0=40,CW=560,n=CTRL.length,bw=CW/n;
+  el("line",{x1:CX0,x2:CX0+CW,y1:CY,y2:CY,stroke:"var(--line)"});
+  el("text",{x:CX0,y:CY-CH-8,"class":"lab2"}).textContent="step length per native control";
+  var bars=CTRL.map(function(c,i){var h=c.len?c.len*4.2:2;return el("rect",{x:(CX0+i*bw).toFixed(2),y:(CY-h).toFixed(2),width:Math.max(1,bw-1).toFixed(2),height:h.toFixed(2),fill:COL[c.k],"class":"bar",opacity:.25});});
+  var block={x:190,y:TABLE-13},held=false,off=[0,0];
+  function pose(tip,open){var s=ik(tip[0],tip[1]);l1.setAttribute("x1",SH[0]);l1.setAttribute("y1",SH[1]);l1.setAttribute("x2",s.ex);l1.setAttribute("y2",s.ey);
+    l2.setAttribute("x1",s.ex);l2.setAttribute("y1",s.ey);l2.setAttribute("x2",s.wx);l2.setAttribute("y2",s.wy);
+    je.setAttribute("cx",s.ex);je.setAttribute("cy",s.ey);jw.setAttribute("cx",s.wx);jw.setAttribute("cy",s.wy);
+    hand.setAttribute("x1",s.wx);hand.setAttribute("y1",s.wy);hand.setAttribute("x2",s.wx);hand.setAttribute("y2",s.wy+10);
+    var w=open?17:14;f1.setAttribute("x1",s.wx-w);f1.setAttribute("x2",s.wx-w);f2.setAttribute("x1",s.wx+w);f2.setAttribute("x2",s.wx+w);
+    [f1,f2].forEach(function(f){f.setAttribute("y1",s.wy+10);f.setAttribute("y2",s.wy+TIP+4);});}
+  function drawBlock(){blk.setAttribute("x",(block.x-13).toFixed(1));blk.setAttribute("y",(block.y-13).toFixed(1));}
+  function reset(){while(trail.firstChild)trail.removeChild(trail.firstChild);block={x:190,y:TABLE-13};held=false;drawBlock();pose(WP[0],true);bars.forEach(function(b){b.setAttribute("opacity",.25);});
+    var L=ghost.getTotalLength();ghost.style.strokeDasharray=L+" "+L;ghost.style.strokeDashoffset=L;ghost.style.transition="none";}
+  var i=0,timer=null,running=false,visible=false;
+  function stepTo(k){var c=CTRL[k];if(c.k==="grip"&&!held){held=true;off=[block.x-c.x,block.y-c.y];}
+    if(c.k==="rel"&&held){held=false;}
+    var open=!held&&c.k!=="grip";if(c.k==="grip")open=false;if(c.k==="rel")open=true;
+    if(held){block.x=c.x+off[0];block.y=c.y+off[1];}drawBlock();pose([c.x,c.y],open);
+    if(c.len)el("circle",{cx:c.x.toFixed(1),cy:c.y.toFixed(1),r:2.3,fill:COL[c.k]},trail);
+    bars.forEach(function(b,j){b.setAttribute("opacity",j<k?.8:(j===k?1:.25));});
+    lab.textContent=c.l;lab2.textContent="control "+(k+1)+" of "+n;}
+  function run(){if(running)return;running=true;reset();lab.textContent="Inverse kinematics + dry run of the whole path";lab2.textContent="checked with cuRobo first; nothing moves yet";
+    requestAnimationFrame(function(){ghost.style.transition="stroke-dashoffset 1.5s ease-in-out";ghost.style.strokeDashoffset=0;});
+    i=0;timer=setTimeout(function next(){if(!visible){running=false;return;}stepTo(i);i++;if(i<n)timer=setTimeout(next,52);else timer=setTimeout(function(){running=false;if(visible)run();},2200);},1900);}
+  if(REDUCE){reset();ghost.style.strokeDashoffset=0;for(var k=0;k<n;k++)stepTo(k);lab.textContent="One pick-and-place, all controls shown";return;}
+  reset();stepTo(0);
+  visWatch(svg,function(on){visible=on;if(on)run();});})();
+
+(function(){var st=[].slice.call(document.querySelectorAll("#pp .ppst"));if(!st.length)return;var k=0;
+  function step(){st.forEach(function(s,j){s.classList.toggle("on",j===k);});k=(k+1)%st.length;}
+  if(REDUCE){st.forEach(function(s){s.classList.add("on");});return;}inView(document.getElementById("pp"),function(){step();setInterval(step,1300);});})();
+
+(function(){var S=[["Depth: queue",27.5,"var(--c2)"],["Depth: estimate",27.5,"color-mix(in srgb,var(--c2) 60%,var(--card))"],["cuRobo IK",9.8,"var(--c4)"],["Planning world",6.3,"color-mix(in srgb,var(--c4) 55%,var(--card))"],["CPU helpers",3.7,"var(--g)"],["Simulation, rendering, rest",25.2,"var(--none)"]];
+  var bar=document.getElementById("stk"),lg=document.getElementById("stklg");if(!bar)return;
+  bar.innerHTML=S.map(function(s){return '<i style="background:'+s[2]+'" data-w="'+s[1]+'" title="'+s[0]+' '+s[1]+'%"></i>';}).join("");
+  lg.innerHTML=S.map(function(s){return '<span><i style="background:'+s[2]+'"></i>'+s[0]+' · '+s[1]+'%</span>';}).join("");
+  inView(bar,function(){[].slice.call(bar.children).forEach(function(i,k){setTimeout(function(){i.style.width=i.getAttribute("data-w")+"%";},REDUCE?0:k*140);});},.4);})();
+
+(function(){var root=document.getElementById("tl");if(!root)return;var T=40;
+  var V={a:{m:[[0,8,"think"],[20,28,"think"]],t:[[8,14,"locate waits","w"],[14,20,"carry: motion"],[28,31,"locate waits","w"],[31,37,"carry: motion"]],d:[[8,11,"queue","q"],[11,14,"est."],[28,31,"est."]]},
+         b:{m:[[0,8,"think"],[14.3,22.3,"think"]],t:[[8,8.3,""],[8.3,14.3,"carry: motion"],[22.3,22.6,""],[22.6,28.6,"carry: motion"]],d:[[0,3,"est."],[14.3,17.3,"est."]]}};
+  var trks={};[].slice.call(root.querySelectorAll(".trk")).forEach(function(t){trks[t.getAttribute("data-l")]=t;});
+  function show(v){Object.keys(trks).forEach(function(l){var t=trks[l];t.innerHTML="";(V[v][l]||[]).forEach(function(s){var i=document.createElement("i");i.className=(s[3]||(l==="m"?"m":l==="d"?"d":"t"));i.style.left=(s[0]/T*100)+"%";i.textContent=s[2];i.title=s[2]?s[2]+": "+s[0]+"–"+s[1]+" s":"locate: depth already there";t.appendChild(i);
+      var w=Math.max(.6,(s[1]-s[0])/T*100);if(REDUCE)i.style.width=w+"%";else{i.style.transitionDelay=(s[0]/T*1.6)+"s";requestAnimationFrame(function(){requestAnimationFrame(function(){i.style.width=w+"%";});});}});});}
+  var btns=[].slice.call(root.querySelectorAll(".seg2 button"));btns.forEach(function(b){b.addEventListener("click",function(){btns.forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});show(b.getAttribute("data-v"));});});
+  inView(root,function(){var on=root.querySelector('.seg2 button[aria-pressed="true"]');show(on?on.getAttribute("data-v"):"a");},.3);})();
+
+(function(){var T=[["See","locate","Find an object by its words and measure it in 3-D.",["looks only","base"]],["See","locate_all","Every match of one kind, numbered and measured.",["looks only"]],["See","observe","Fresh pictures from the head and both wrists.",["looks only","base"]],["See","back_project","A pixel in a picture, as a point on the table.",["looks only","base"]],["See","heights","Surface height at up to six table points.",["looks only"]],["See","grid_cells","Cell centres of a board, tray or rack.",["looks only"]],["See","row_end","Where the next piece stands flush at a row's end.",["looks only"]],["See","row_views","Both wrist cameras brought before a row to read it.",["both arms"]],["Watch & wait","watch_order","Watch a demonstrator and record the order, by place.",["both arms"]],["Watch & wait","wait_for_change","Wait until the picture changes and settles.",["no calls spent"]],["Watch & wait","await_turn","Give the turn to the other side and wait for its move.",["both arms"]],["Grasp & carry","pick","Take one object from above, with a test lift.",[]],["Grasp & carry","place","Set the held object down on a point or on another object.",["checked"]],["Grasp & carry","grasp","A grasp for the shape: side, wall, upright, end or level.",[]],["Grasp & carry","carry","A whole pick-and-place in one call; the arm is chosen by dry runs.",["checked"]],["Grasp & carry","carry_both","A long board carried level by both hands.",["both arms","switch"]],["Grasp & carry","drop_in","Let the held object go into a box, basket or bin.",[]],["Grasp & carry","insert","Seat a held part in a hole, slot or socket.",[]],["Grasp & carry","pour","Pour from a held cup, tilting in checked stages.",[]],["Grasp & carry","stand_up","Stand a flat piece on its end.",[]],["Grasp & carry","tip_over","Topple a standing piece flat, away from the hand.",[]],["Grasp & carry","catch","Take an object riding a conveyor as it passes.",["switch"]],["Push & press","push","Slide things along a straight line.",[]],["Push & press","push_to","Push an item too wide for the jaw to its place.",[]],["Push & press","push_bar","Both hands push a bar to line objects up.",["both arms"]],["Push & press","press","Press a button or key with a straight stroke.",[]],["Push & press","nudge","A short straight correction of one hand.",[]],["Push & press","advance","Move straight until the first contact.",[]],["Coordinate","parallel","Two single-arm tools at once, one per arm.",["both arms","switch"]],["Coordinate","park","Hands out of the camera's view before looking.",[]],["Coordinate","wrap_up","End pose: grippers open, arms home.",["both arms"]],["Move","move_ee","Move the hand to a pose.",["base"]],["Move","plan_to","A planned, collision-checked motion.",["base"]],["Move","act","Low-level arm and gripper actions.",["base"]],["Move","home","Send an arm back home.",["base"]],["Move","reach","Find a hand pose that reaches a point.",["looks only"]],["Move","done","End the episode.",["base"]],["Self-calibrate","measure_hand","The robot measures its own gripper by touch.",["switch"]]];
+  var G=["All"];T.forEach(function(t){if(G.indexOf(t[0])<0)G.push(t[0]);});
+  var f=document.getElementById("filt"),box=document.getElementById("tools");if(!f)return;
+  box.innerHTML=T.map(function(t){return '<div class="tool" data-g="'+t[0]+'"><b>'+t[1]+'</b><span>'+t[2]+'</span>'+(t[3].length?'<em>'+t[3].join(" · ")+'</em>':'')+'</div>';}).join("");
+  f.innerHTML=G.map(function(g,i){return '<button type="button" aria-pressed="'+(i?"false":"true")+'" data-g="'+g+'">'+g+(i?"":" · "+T.length)+'</button>';}).join("");
+  [].slice.call(f.querySelectorAll("button")).forEach(function(b){b.addEventListener("click",function(){var g=b.getAttribute("data-g");[].slice.call(f.querySelectorAll("button")).forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});
+    [].slice.call(box.querySelectorAll(".tool")).forEach(function(t){t.classList.toggle("hide",g!=="All"&&t.getAttribute("data-g")!==g);});});});})();
+
+(function(){var st=[].slice.call(document.querySelectorAll("#lsteps .lst")),nd=[].slice.call(document.querySelectorAll(".loopsvg .node"));if(!st.length)return;var k=0;
+  function step(){st.forEach(function(s,j){s.classList.toggle("on",j===k);});nd.forEach(function(n,j){n.classList.toggle("on",j===k);});k=(k+1)%3;}
+  step();if(!REDUCE)inView(document.getElementById("lsteps"),function(){setInterval(step,2000);});})();
+
+(function(){var root=document.getElementById("patterns");if(!root)return;var tabs=[].slice.call(root.querySelectorAll("[role=tab]")),pans=[].slice.call(root.querySelectorAll(".pat")),cur=0,auto=null;
+  function show(i){cur=i;tabs.forEach(function(b,j){b.setAttribute("aria-selected",j===i?"true":"false");b.tabIndex=j===i?0:-1;});
+    pans.forEach(function(p,j){p.hidden=j!==i;p.classList.remove("play");if(j===i){void p.offsetWidth;p.classList.add("play");}});}
+  tabs.forEach(function(b,j){b.addEventListener("click",function(){clearInterval(auto);show(j);});});
+  if(REDUCE){root.classList.remove("anim");show(0);return;}
+  inView(root,function(){show(0);auto=setInterval(function(){show((cur+1)%4);},4200);});})();
+
+(function(){var el=document.getElementById("term");if(!el)return;
+  var EX=[['carry(object="red block", target="blue plate")','ok · left arm · placed 0.6 cm from target · 41 steps'],
+          ['press(target="button 3", times=2)','ok · 2 presses confirmed · arm home'],
+          ['stand_up(object="tile", arm="right")','paused · wrist view attached · keep or flip?']];
+  var k=0,html="";
+  function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+  function render(cur){el.innerHTML=html+cur+'<span class="caret"></span>';}
+  function typeLine(prefix,txt,cls,done){var i=0;(function t(){render(prefix+'<span class="'+cls+'">'+esc(txt.slice(0,i))+'</span>');if(i<txt.length){i++;setTimeout(t,18);}else{html+=prefix+'<span class="'+cls+'">'+esc(txt)+'</span><br>';done();}})();}
+  function next(){if(k===EX.length){setTimeout(function(){html="";k=0;next();},2600);return;}var e=EX[k++];
+    typeLine('<span class="who">model › </span>',e[0],"",function(){setTimeout(function(){typeLine('<span class="who">tool  ‹ </span>',e[1],"rc",function(){html+='<span class="dim">·</span><br>';setTimeout(next,700);});},400);});}
+  if(REDUCE){EX.forEach(function(e){html+='<span class="who">model › </span>'+esc(e[0])+'<br><span class="who">tool  ‹ </span><span class="rc">'+esc(e[1])+'</span><br>';});el.innerHTML=html;return;}
+  inView(el,next);})();
+
+(function(){var T=[["01-01","Hang Keychain","Hang the keychain on the wall holder."],["04-02","Organize Screwdrivers","Insert six screwdrivers into the pegboard, ordered by size."],
+  ["10-03","Assemble Standees","Assemble two mouse standees and stand them in front of the dock."],["13-02","Insert Diffuser Reeds","Insert all four reeds into the diffuser bottle.",1],
+  ["21-04","Move Board-Game Piece","Roll the die and move the yellow piece by the number rolled.",1],["22-10","Cover Cake Stand","Place the dome on the cake stand."],
+  ["27-06","Insert Bookmark","Insert the bookmark with its end visible, then close the notebook."],["29-06","Rinse Carrot","Rinse the carrot in the sink.",1],
+  ["36-03","Pack Eggs","Collect the eggs into the carton and latch the lid."],["37-01","Sort Poker Chips","Stack chips by value and order the stacks from smallest to largest."]];
+  var el=document.getElementById("tasks10");if(!el)return;
+  el.innerHTML=T.map(function(t){return '<div class="tk'+(t[3]?' star':'')+'"><span class="id">'+t[0]+'</span><b>'+t[1]+'</b>'+t[2]+(t[3]?'<span class="sx">2/4 final</span>':'')+'</div>';}).join("");})();
+
+(function(){var el=document.getElementById("wildchart");if(!el)return;
+  var X=[];for(var q=0;q<31;q++)X.push(4*(q+1));
+  var S=[["From scratch","var(--muted)","6 5",[0.167,0.176,0.218,0.233,0.3,0.311,0.314,0.334,0.334,0.335,0.355,0.363,0.363,0.363,0.363,0.366,0.366,0.391,0.394,0.394,0.394,0.402,0.402,0.404,0.404,0.412,0.412,0.412,0.412,0.412,0.412]],
+         ["Harness Pre-training","var(--pre)","",[0.129,0.195,0.307,0.328,0.328,0.337,0.337,0.347,0.373,0.377,0.383,0.403,0.403,0.416,0.436,0.441,0.45,0.458,0.458,0.458,0.458,0.458,0.458,0.46,0.46,0.46,0.46,0.46,0.463,0.463,0.463]],
+         ["Robota-Harness","var(--g)","",[0.166,0.264,0.414,0.46,0.489,0.502,0.519,0.519,0.519,0.519,0.521,0.521,0.55,0.55,0.567,0.63,0.63,0.63,0.633,0.641,0.641,0.643,0.643,0.643,0.665,0.665,0.665,0.665,0.682,0.682,0.682]]];
+  var KEEP=[0,1,2,3,4,6,9,12,15,18,21,24,27,30];
+  var W=640,H=300,L=40,Rm=60,T=10,Bm=38,sx=function(x){return L+(W-L-Rm)*(x-4)/120;},sy=function(y){return T+(H-T-Bm)*(1-y/.75);};
+  function smooth(P){var n=P.length,d=[],m=[],i;for(i=0;i<n-1;i++)d[i]=(P[i+1][1]-P[i][1])/(P[i+1][0]-P[i][0]);m[0]=d[0];m[n-1]=d[n-2];for(i=1;i<n-1;i++)m[i]=d[i-1]*d[i]<=0?0:(d[i-1]+d[i])/2;
+    for(i=0;i<n-1;i++){if(d[i]===0){m[i]=m[i+1]=0;continue;}var a=m[i]/d[i],b=m[i+1]/d[i],qq=a*a+b*b;if(qq>9){var t=3/Math.sqrt(qq);m[i]=t*a*d[i];m[i+1]=t*b*d[i];}}
+    var p="M"+P[0][0].toFixed(1)+","+P[0][1].toFixed(1);for(i=0;i<n-1;i++){var h=(P[i+1][0]-P[i][0])/3;p+=" C"+(P[i][0]+h).toFixed(1)+","+(P[i][1]+m[i]*h).toFixed(1)+" "+(P[i+1][0]-h).toFixed(1)+","+(P[i+1][1]-m[i+1]*h).toFixed(1)+" "+P[i+1][0].toFixed(1)+","+P[i+1][1].toFixed(1);}return p;}
+  var s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Mean best development progress over 124 evaluations per task: from scratch 0.412, from Harness Pre-training 0.463, from Robota-Harness 0.682">';
+  [0,.2,.4,.6].forEach(function(y){s+='<line x1="'+L+'" x2="'+(W-Rm)+'" y1="'+sy(y)+'" y2="'+sy(y)+'" stroke="var(--line)"/><text x="'+(L-8)+'" y="'+(sy(y)+4)+'" text-anchor="end" font-size="11" fill="var(--muted)">'+y.toFixed(1)+'</text>';});
+  [4,28,52,76,100,124].forEach(function(x){s+='<text x="'+sx(x)+'" y="'+(H-Bm+18)+'" text-anchor="middle" font-size="11" fill="var(--muted)">'+x+'</text>';});
+  s+='<text x="'+((L+W-Rm)/2)+'" y="'+(H-4)+'" text-anchor="middle" font-size="11" fill="var(--muted)">development evaluations per task</text>';
+  S.forEach(function(w){var v=w[3];s+='<path class="crv" d="'+smooth(KEEP.map(function(i){return [sx(X[i]),sy(v[i])];}))+'" fill="none" stroke="'+w[1]+'" stroke-width="'+(w[0]==="Robota-Harness"?3:2)+'" stroke-linecap="round" stroke-linejoin="round" data-dash="'+w[2]+'"/>';
+    [0,6,12,18,24,30].forEach(function(i){s+='<circle class="cdot" cx="'+sx(X[i])+'" cy="'+sy(v[i])+'" r="3.5" fill="'+w[1]+'" stroke="var(--card)" stroke-width="2"><title>'+w[0]+', '+X[i]+' evaluations: '+v[i].toFixed(3)+'</title></circle>';});
+    s+='<text class="cdot" x="'+(sx(124)+8)+'" y="'+(sy(v[30])+4)+'" font-size="12" fill="var(--ink-2)">'+v[30].toFixed(3)+'</text>';});
+  el.innerHTML=s+'</svg>';
+  var paths=[].slice.call(el.querySelectorAll(".crv")),dots=[].slice.call(el.querySelectorAll(".cdot"));
+  function finalDash(p){var d=p.getAttribute("data-dash");if(d)p.setAttribute("stroke-dasharray",d);else p.removeAttribute("stroke-dasharray");p.style.strokeDashoffset="";p.style.strokeDasharray="";}
+  if(REDUCE){paths.forEach(finalDash);return;}
+  paths.forEach(function(p){var L2=p.getTotalLength();p.style.strokeDasharray=L2+" "+L2;p.style.strokeDashoffset=L2;});dots.forEach(function(d){d.style.opacity=0;});
+  inView(el,function(){paths.forEach(function(p,k){p.style.transition="stroke-dashoffset 1.8s cubic-bezier(.2,.7,.2,1) "+(k*.15)+"s";p.style.strokeDashoffset=0;setTimeout(function(){p.style.transition="none";finalDash(p);},2300+k*150);});
+    dots.forEach(function(d){d.style.transition="opacity .5s 1.6s";d.style.opacity=1;});},.3);})();
+
+(function(){var v=document.getElementById("mjv"),st=[].slice.call(document.querySelectorAll("#rsteps div"));if(!v||!st.length)return;
+  v.addEventListener("timeupdate",function(){var t=v.currentTime,k=t<26?1:2;st.forEach(function(s,j){s.classList.toggle("on",j===k);});});})();
+
+(function(){var D=[["Opus 5.5",9.1,49.4,null,null],["Astra 6.2",40.0,65.3,32.68,16.35],["Kimi K3.1 Pro",5.6,25.3,57,21],["PEAR (27B)",2.1,24.4,null,null]];
+  var el=document.getElementById("dumb"),btns=[].slice.call(document.querySelectorAll("#dmode button"));if(!el)return;
+  el.innerHTML=D.map(function(d){return '<div class="db"><span>'+d[0]+'</span><span class="line"><i class="seg"></i><i class="a"></i><i class="b2"></i></span><span class="v"></span></div>';}).join("");
+  var rows=[].slice.call(el.querySelectorAll(".db"));
+  function money(x){return "$"+(x%1?x.toFixed(2):x);}
+  function draw(m){rows.forEach(function(r,i){var d=D[i],a,b,lab,show=true;
+      if(m==="sr"){a=d[1];b=d[2];lab='<span>'+d[1].toFixed(1)+' →</span> '+d[2].toFixed(1)+'%';}
+      else{if(d[3]===null){show=false;}else{a=d[3]/60*100;b=d[4]/60*100;lab='<span>'+money(d[3])+' →</span> '+money(d[4]);}}
+      r.style.opacity=show?1:.25;var lo=show?Math.min(a,b):0,hi=show?Math.max(a,b):0;
+      r.querySelector(".seg").style.left=lo+"%";r.querySelector(".seg").style.width=(hi-lo)+"%";
+      r.querySelector(".a").style.left=(show?a:0)+"%";r.querySelector(".b2").style.left=(show?b:0)+"%";r.querySelector(".v").innerHTML=show?lab:'<span>not reported</span>';});}
+  btns.forEach(function(b){b.addEventListener("click",function(){btns.forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});draw(b.getAttribute("data-m"));});});
+  rows.forEach(function(r){r.querySelector(".a").style.left="0%";r.querySelector(".b2").style.left="0%";r.querySelector(".seg").style.width="0";});
+  inView(el,function(){setTimeout(function(){draw("sr");},REDUCE?0:150);},.3);})();
+})();
+</script>
+</body>
+</html>
