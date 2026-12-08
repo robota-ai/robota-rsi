@@ -412,7 +412,7 @@ figcaption{font-size:13px;line-height:1.55;margin-top:10px}
 .sk4{gap:12px}.sk4 code{font-size:12px;line-height:1.6}
 .trace{gap:12px}.trace .tx{font-size:13px}.tctl button{min-height:36px;min-width:36px}
 .legend{gap:8px 16px;font-size:12px;line-height:1.5}
-.vgrid{gap:20px}.vgrid .crop{aspect-ratio:16/9}.vgrid video{width:100%;height:100%;object-fit:contain}.vgrid figcaption{font-size:13px;line-height:1.55;margin-top:10px}
+.vgrid{gap:20px}.vgrid .crop{aspect-ratio:2/1}.vgrid video{width:100%;height:100%;object-fit:contain}.vgrid figcaption{font-size:13px;line-height:1.55;margin-top:10px}
 .cite pre{font-size:12px;line-height:1.65;padding:20px;scrollbar-width:thin}
 @media (min-width:641px) and (max-width:900px){
  .ov{grid-template-columns:1fr 18px 1fr 18px 1fr}.link{display:block}.ovstats{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -455,6 +455,20 @@ figcaption{font-size:13px;line-height:1.55;margin-top:10px}
 }
 @media (max-width:360px){.shell,.hero,.layout{padding-left:16px;padding-right:16px}h1{font-size:31px}.tldr{padding:18px}.tldr h2{font-size:20px}.fig{padding:13px}.fig.tw{padding:7px}.pat-tabs button{font-size:11.5px;padding:8px}.ovb{padding:14px}.ovs{grid-template-columns:1fr auto;gap:8px}.ovs .k{font-size:11.5px}.ovs .v{font-size:20px}}
 </style>
+<meta property="og:title" content="Robota-RSI: Evolving a Shared Harness">
+<meta property="og:description" content="How shared pre-training, consolidation and task-specific post-training turn tools into reusable robot skills.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://robota-ai.github.io/robota-rsi/blog.html">
+<meta property="og:image" content="https://robota-ai.github.io/robota-rsi/assets/social-blog.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Robota-RSI shared pre-training, consolidation and task-specific post-training, with a robot demonstration">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Robota-RSI: Evolving a Shared Harness">
+<meta name="twitter:description" content="How shared pre-training, consolidation and task-specific post-training turn tools into reusable robot skills.">
+<meta name="twitter:image" content="https://robota-ai.github.io/robota-rsi/assets/social-blog.png">
+<meta name="twitter:image:alt" content="Robota-RSI shared harness lifecycle and robot demonstration">
 </head>
 <body>
 <header class="top">
@@ -662,8 +676,8 @@ figcaption{font-size:13px;line-height:1.55;margin-top:10px}
       <h3 id="p-real">Real-to-sim-to-real deployment</h3>
       <p>We reconstruct the dual-arm YAM cell in simulation and use Robota-RSI to post-train an independent copy for each task with Opus 5.5 at maximum reasoning effort. The adapted copies transfer directly to the robot. Robot failures return to simulation before the next run.</p>
       <div class="vgrid">
-        <figure><div class="crop band"><video src="assets/hero_kong.mp4" controls muted playsinline loop preload="metadata" data-auto></video></div><figcaption><b>Mahjong Kong.</b> Reorient tiles, form a kong and draw a replacement tile.</figcaption></figure>
-        <figure><div class="crop logomain"><video src="assets/hero_logo.mp4" controls muted playsinline loop preload="metadata" data-auto></video></div><figcaption><b>Logo Assembly.</b> Repeated tile placement forms the target pattern.</figcaption></figure>
+        <figure><div class="crop band"><video data-src="assets/kong-demo.mp4" poster="assets/kong-demo-poster.webp" controls muted playsinline loop preload="none" data-auto></video></div><figcaption><b>Mahjong Kong.</b> Reorient tiles, form a kong and draw a replacement tile.</figcaption></figure>
+        <figure><div class="crop logomain"><video data-src="assets/logo-demo.mp4" poster="assets/logo-demo-poster.webp" controls muted playsinline loop preload="none" data-auto></video></div><figcaption><b>Logo Assembly.</b> Repeated tile placement forms the target pattern.</figcaption></figure>
       </div>
     </section>
     <section class="sec" id="models">
@@ -715,6 +729,7 @@ figcaption{font-size:13px;line-height:1.55;margin-top:10px}
     </section>
   </article>
 </div>
+<script src="media.js"></script>
 <script>
 (function(){
 var REDUCE=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -735,8 +750,7 @@ function growBars(root){[].slice.call(root.querySelectorAll(".tr i[data-w]")).fo
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.remove("on");});var a=map[e.target.id];if(a)a.classList.add("on");}});},{rootMargin:"-20% 0px -70% 0px"});
   Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});})();
 
-[].slice.call(document.querySelectorAll("video[data-auto]")).forEach(function(v){if(REDUCE)return;
-  visWatch(v,function(on){if(on){var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();});});
+
 
 (function(){var bs=[].slice.call(document.querySelectorAll("#ov .ovb")),ls=[].slice.call(document.querySelectorAll("#ov .link i"));if(!bs.length||REDUCE)return;var k=0;
   function step(){bs.forEach(function(b,j){b.classList.toggle("lit",j===k);});ls.forEach(function(l,j){if(j===k&&l.animate){l.animate([{left:"0%",opacity:1},{left:"100%",opacity:1}],{duration:900,easing:"ease-in-out"});}});k=(k+1)%3;}

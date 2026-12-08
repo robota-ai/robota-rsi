@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="icon" type="image/png" href="assets/robota-ai-icon.png"><link rel="apple-touch-icon" href="assets/robota-ai-icon.png">
-<title>Robota-RSI</title>
+<title>Robota-RSI · Shared Robot Harnesses</title>
 <link rel="canonical" href="https://robota-ai.github.io/robota-rsi/">
 <meta name="citation_title" content="Robota-RSI: Toward Unified Harness Pre-Training, Consolidation, and Post-Training for Robot-Use Agents">
 <meta name="citation_author" content="Yunze Liu">
@@ -19,18 +19,12 @@
 <meta name="citation_publication_date" content="2026/12/08">
 <meta name="citation_institution" content="NVIDIA">
 <meta name="citation_pdf_url" content="https://robota-ai.github.io/robota-rsi/assets/robota-rsi-report.pdf">
-<meta property="og:title" content="Robota-RSI: Toward Unified Harness Pre-Training, Consolidation, and Post-Training for Robot-Use Agents">
-<meta property="og:description" content="Robota-RSI evolves a shared harness through pre-training, consolidation and task-specific post-training.">
-<meta property="og:url" content="https://robota-ai.github.io/robota-rsi/">
-<meta property="og:type" content="website">
-
 <meta name="description" content="Robota-RSI evolves shared robot-use harnesses through pre-training, consolidation and task-specific post-training.">
 <link rel="icon" type="image/png" href="assets/robota-ai-icon.png">
 <link rel="apple-touch-icon" href="assets/robota-ai-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700&display=swap&text=%E6%9D%B1%E8%90%AC%E4%B8%80%E4%B8%AD">
 <style>
 :root{
   --bg:#F9F7F2; --band:#F0EDE5; --card:#FFFFFF; --ink:#151515; --ink-2:#3A3A3A; --muted:#6B6A66; --line:#E3DFD5;
@@ -1058,37 +1052,47 @@ footer .cite{max-width:900px;margin-inline:auto}
 
 </style>
 
+<link rel="stylesheet" href="home.css">
+<meta property="og:title" content="Robota-RSI: Shared Robot Harnesses">
+<meta property="og:description" content="Robota-RSI evolves a shared harness through pre-training, consolidation and task-specific post-training.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://robota-ai.github.io/robota-rsi/">
+<meta property="og:image" content="https://robota-ai.github.io/robota-rsi/assets/social-preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Robota-RSI shared pre-training, consolidation and task-specific post-training, with a robot demonstration">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Robota-RSI: Shared Robot Harnesses">
+<meta name="twitter:description" content="Robota-RSI evolves a shared harness through pre-training, consolidation and task-specific post-training.">
+<meta name="twitter:image" content="https://robota-ai.github.io/robota-rsi/assets/social-preview.png">
+<meta name="twitter:image:alt" content="Robota-RSI shared harness lifecycle and robot demonstration">
 </head><body>
-<div class="nav-wrap nav">
-  <div class="bar">
-    <div class="brandrow"><img class="org-logo" src="assets/nvidia-combine-color.svg" alt="NVIDIA" onerror="this.parentNode.classList.add('nologo');this.remove()"><a class="logo" href="#top">Robota-RSI</a></div>
-    <div class="pills">
-      <a class="pill" href="assets/robota-rsi-report.pdf" target="_blank" rel="noopener">Tech Report</a>
-      <a class="pill" href="tools.html">Tools</a>
-      <a class="pill" href="blog.html">Blog</a>
-    </div>
-  </div>
-</div>
-
+<a class="skip-link" href="#content">Skip to content</a>
+<nav class="nav-wrap nav" aria-label="Main navigation"><div class="bar">
+<div class="brandrow"><img class="org-logo" src="assets/nvidia-combine-color.svg" alt="NVIDIA"><a class="logo" href="#top">Robota-RSI</a></div>
+<div class="section-links"><a href="#pipeline">Method</a><a href="#results">Results</a><a href="#robot">Demos</a></div>
+<div class="pills"><a class="pill fill" href="assets/robota-rsi-report.pdf" target="_blank" rel="noopener">Tech Report</a><a class="pill" href="tools.html">Tools</a><a class="pill" href="blog.html">Blog</a></div>
+</div></nav>
 <header class="hero" id="top">
   <div class="wrap">
     <div class="hstage" id="hstage">
       <div class="hdeck">
         <div class="hface front" data-i="0">
-          <div class="hmain"><video class="hv" src="assets/hero_logo2.mp4" muted playsinline preload="auto" aria-label="Two robot arms tile the NVIDIA logo"></video>
-            <div class="htitle"><h1>Robota-RSI</h1><p class="tag">Towards a unified, efficient harness.</p></div></div>
-          <div class="hpeek" aria-hidden="true"><span>Logo Assembly</span></div>
+          <div class="hmain"><video class="hv" data-media-manual data-src="assets/kong-demo.mp4" poster="assets/kong-demo-poster.webp" muted playsinline preload="none" aria-label="Two robot arms form a kong and draw a replacement tile"></video>
+            <div class="htitle"><h1>Robota-RSI</h1><p class="tag">One harness. Shared across tasks.</p></div></div>
+          <div class="hpeek" aria-hidden="true"><span>Mahjong Kong</span></div>
         </div>
         <div class="hface side" data-i="1">
-          <div class="hmain"><video class="hv" src="assets/hero_kong2.mp4" muted playsinline preload="metadata" aria-label="Two robot arms form a kong and draw a replacement tile"></video>
-            <div class="htitle" aria-hidden="true"><p class="h1x">Robota-RSI</p><p class="tag">Towards a unified, efficient harness.</p></div></div>
-          <div class="hpeek" aria-hidden="true"><span>Mahjong Kong</span></div>
+          <div class="hmain"><video class="hv" data-media-manual data-src="assets/logo-demo.mp4" poster="assets/logo-demo-poster.webp" muted playsinline preload="none" aria-label="Two robot arms tile the NVIDIA logo"></video>
+            <div class="htitle" aria-hidden="true"><p class="h1x">Robota-RSI</p><p class="tag">One harness. Shared across tasks.</p></div></div>
+          <div class="hpeek" aria-hidden="true"><span>Logo Assembly</span></div>
         </div>
       </div>
     </div>
     <div class="hnav" role="tablist" aria-label="Demos">
-      <button class="hd" type="button" role="tab" aria-selected="true"><span class="pf"></span><span class="t">Logo Assembly</span></button>
-      <button class="hd" type="button" role="tab" aria-selected="false" tabindex="-1"><span class="pf"></span><span class="t">Mahjong Kong</span></button>
+      <button class="hd" type="button" role="tab" aria-selected="true"><span class="pf"></span><span class="t">Mahjong Kong</span></button>
+      <button class="hd" type="button" role="tab" aria-selected="false" tabindex="-1"><span class="pf"></span><span class="t">Logo Assembly</span></button>
       <button class="hpz" type="button" aria-label="Pause demos"></button>
     </div>
     <div class="hauth">
@@ -1099,25 +1103,17 @@ footer .cite{max-width:900px;margin-inline:auto}
     </div>
     <div class="hlow">
       <div>
-        <p class="lede"><b>One shared harness, evolved by Robota-RSI.</b></p>
+        <p class="lede"><b>One shared harness, evolved by <span style="white-space:nowrap">Robota-RSI.</span></b></p>
       </div>
-      <div class="cta"><a class="pill fill" href="#results">See results</a><a class="pill ghost" href="#how">How it works</a><a class="pill ghost" href="#demos">Watch runs</a></div>
+      <div class="cta"><a class="pill fill" href="#results">See results</a><a class="pill ghost" href="#pipeline">How it works</a><a class="pill ghost" href="#robot">Watch runs</a></div>
     </div>
   </div>
 </header>
-
+<main id="content">
 <section class="tldr" id="tldr">
   <div class="wrap">
-    <div class="tl-head rv"><span class="tl-k">Overview</span><p><b>Robota-RSI improves the harness around a fixed model.</b> A coding agent learns one shared strategy and tool library across RoboDojo tasks. Consolidation packages recurring tool sequences into checked skills, producing <b>Robota-Harness</b>. The shared harness supports transfer to other model backbones and platforms. Post-training adapts a separate copy to each new task while retaining its skills.</p></div>
-    <div class="uni tl-uni rv">
-      <div class="uni-fig"><svg id="unisvg" viewBox="0 0 640 420" role="img" aria-label="RoboDojo task configurations in six groups, every one connected to the same single harness"></svg><div class="uni-legend"><span>Open</span><span>Generalization</span><span>Generalization (random)</span><span>Precision</span><span>Long-Horizon</span><span>Memory</span></div></div>
-      <div class="uni-big uvis">
-        <div class="ub urow"><span class="uk">Shared on RoboDojo</span><span class="uv">Each harness setting uses one strategy and executable library across all 34 configurations.</span></div>
-        <div class="ub urow" style="--d:.15s"><span class="uk">Tested platforms</span><div class="icons"><span class="ic" style="--rc:#6A9F1C"><svg class="rob" viewBox="12 30 136 62" aria-hidden="true"><line class="gl" x1="8" y1="88" x2="152" y2="88"/><rect class="ob" x="72" y="78" width="16" height="10" rx="2"/><rect class="bs" x="20" y="80" width="20" height="8" rx="2"/><g class="sw" style="transform-origin:30px 78px"><path class="lk" d="M30 78 L36 48 L62 40 L66 56"/><circle class="jt" cx="36" cy="48" r="3.6"/><path class="lk" d="M61 58 v8 M71 58 v8"/></g><circle class="jt" cx="30" cy="78" r="4"/><g transform="translate(160,0) scale(-1,1)"><rect class="bs" x="20" y="80" width="20" height="8" rx="2"/><g class="sw d2" style="transform-origin:30px 78px"><path class="lk" d="M30 78 L36 48 L62 40 L66 56"/><circle class="jt" cx="36" cy="48" r="3.6"/><path class="lk" d="M61 58 v8 M71 58 v8"/></g><circle class="jt" cx="30" cy="78" r="4"/></g></svg>RoboDojo</span><span class="ic" style="--rc:#5B7FA6"><svg class="rob" viewBox="22 24 116 68" aria-hidden="true"><line class="gl" x1="8" y1="88" x2="152" y2="88"/><rect class="ob" x="104" y="80" width="18" height="8" rx="3"/><rect class="bs" x="40" y="80" width="28" height="8" rx="2"/><path class="lk" d="M54 80 V56"/><g class="sw" style="transform-origin:54px 54px"><path class="lk" d="M54 54 L92 34 L112 46 L112 60"/><circle class="jt" cx="92" cy="34" r="4"/><path class="lk" d="M107 62 v8 M117 62 v8"/></g><circle class="jt" cx="54" cy="54" r="4.4"/></svg>LIBERO</span><span class="ic" style="--rc:#2F9384"><svg class="rob" viewBox="8 12 144 86" aria-hidden="true"><line class="gl" x1="8" y1="94" x2="152" y2="94"/><rect class="bs" x="48" y="58" width="64" height="26" rx="4"/><circle class="jt" cx="58" cy="88" r="5"/><circle class="jt" cx="102" cy="88" r="5"/><path class="lk" d="M80 58 V24"/><rect class="bs" x="73" y="16" width="14" height="8" rx="2"/><g class="sw" style="transform-origin:54px 58px"><path class="lk" d="M54 58 L42 38 L22 44 L20 56"/><path class="lk" d="M15 58 v7 M25 58 v7"/></g><g class="sw d2" style="transform-origin:106px 58px"><path class="lk" d="M106 58 L118 38 L138 44 L140 56"/><path class="lk" d="M135 58 v7 M145 58 v7"/></g></svg>RoboWild</span><span class="ic" style="--rc:#B8742F"><svg class="rob" viewBox="10 34 140 58" aria-hidden="true"><line class="gl" x1="8" y1="88" x2="152" y2="88"/><rect class="ob" x="60" y="80" width="7" height="8" rx="1"/><rect class="ob" x="69" y="80" width="7" height="8" rx="1"/><rect class="ob" x="78" y="80" width="7" height="8" rx="1"/><rect class="ob" x="87" y="80" width="7" height="8" rx="1"/><rect class="bs" x="16" y="78" width="22" height="10" rx="3"/><g class="sw" style="transform-origin:27px 76px"><path class="lk thick" d="M27 76 L34 46 L58 50"/><path class="lk" d="M58 50 L60 62 M55 64 v6 M64 64 v6"/></g><circle class="jt" cx="27" cy="76" r="4.4"/><g transform="translate(160,0) scale(-1,1)"><rect class="bs" x="16" y="78" width="22" height="10" rx="3"/><g class="sw d2" style="transform-origin:27px 76px"><path class="lk thick" d="M27 76 L34 46 L58 50"/><path class="lk" d="M58 50 L60 62 M55 64 v6 M64 64 v6"/></g><circle class="jt" cx="27" cy="76" r="4.4"/></g></svg>Robot</span></div></div>
-        <div class="ub urow" style="--d:.3s"><span class="uk">Tested models</span><div class="icons" style="grid-template-columns:repeat(5,minmax(0,1fr))"><span class="ic"><svg class="chipi" viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="11" width="26" height="26" rx="5"/><path d="M18 5v6M24 5v6M30 5v6M18 37v6M24 37v6M30 37v6M5 18h6M5 24h6M5 30h6M37 18h6M37 24h6M37 30h6"/><text x="24" y="29" text-anchor="middle">O</text></svg>Opus 5.5</span><span class="ic"><svg class="chipi" viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="11" width="26" height="26" rx="5"/><path d="M18 5v6M24 5v6M30 5v6M18 37v6M24 37v6M30 37v6M5 18h6M5 24h6M5 30h6M37 18h6M37 24h6M37 30h6"/><text x="24" y="29" text-anchor="middle">A</text></svg>GPT-6.2 Astra</span><span class="ic"><svg class="chipi" viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="11" width="26" height="26" rx="5"/><path d="M18 5v6M24 5v6M30 5v6M18 37v6M24 37v6M30 37v6M5 18h6M5 24h6M5 30h6M37 18h6M37 24h6M37 30h6"/><text x="24" y="29" text-anchor="middle">K</text></svg>Kimi K3.1 Pro</span><span class="ic"><svg class="chipi" viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="11" width="26" height="26" rx="5"/><path d="M18 5v6M24 5v6M30 5v6M18 37v6M24 37v6M30 37v6M5 18h6M5 24h6M5 30h6M37 18h6M37 24h6M37 30h6"/><text x="24" y="29" text-anchor="middle">P</text></svg>PEAR</span><span class="ic"><svg class="chipi" viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="11" width="26" height="26" rx="5"/><path d="M18 5v6M24 5v6M30 5v6M18 37v6M24 37v6M30 37v6M5 18h6M5 24h6M5 30h6M37 18h6M37 24h6M37 30h6"/><text x="24" y="29" text-anchor="middle">Q</text></svg>Qwen3.8-27B</span></div></div>
-        <div class="ub urow" style="--d:.45s"><span class="uk">Adapt to a new task</span><span class="uv">Post-training updates an independent strategy over the inherited tool library.</span></div>
-      </div>
-    </div>
+    <div class="tl-head rv"><span class="tl-k">Overview</span><p><b>Robota-RSI evolves the harness around a fixed model.</b> Execution feedback improves shared instructions and tools. Pre-training and consolidation produce <b>Robota-Harness</b>, which transfers across backbones and provides a starting point for task-specific post-training.</p></div>
+    <div class="overview-focus rv"><div class="overview-map"><svg id="unisvg" viewBox="0 0 640 420" role="img" aria-label="All 34 RoboDojo configurations share one strategy and tool library"></svg></div><div class="overview-copy"><h2>Learn once.<br>Share across tasks.</h2><p>Pre-training evolves one strategy and executable library across RoboDojo. Task instructions and observations guide how the same harness acts.</p><p>New tasks start from this shared library and receive their own post-trained strategy.</p></div></div>
     <div class="stats">
       <div class="stat rv"><div class="sv"><span class="cnt">49.4</span>%</div><div class="sl">Opus 5.5 + Robota-Harness<small>RoboDojo success, up from 9.1% without harness</small></div></div>
       <div class="stat rv" style="--d:.08s"><div class="sv"><span class="cnt">65.3</span>%</div><div class="sl">GPT-6.2 Astra + Robota-Harness<small>Direct transfer from Opus 5.5, up from 40.0%</small></div></div>
@@ -1125,62 +1121,7 @@ footer .cite{max-width:900px;margin-inline:auto}
       <div class="stat rv" style="--d:.24s"><div class="sv"><span class="cnt">1.49</span>×</div><div class="sl">Faster after consolidation<small>Opus 5.5, on 101 jointly successful layouts</small></div></div>
     </div>
   </div>
-</section>
-
-<section class="wallband" id="wall">
-  <div id="filmwall" class="paused" aria-hidden="true"></div>
-  <div class="filmshade" aria-hidden="true"></div>
-  <div class="wrap"><h2>Shared skills.<br>Across tasks.</h2></div>
-</section>
-
-<section class="band" id="highlights">
-  <div class="wrap">
-    <div class="rail-head rv">
-      <h2>What Robota-Harness changes.</h2>
-      <div class="rail-ctl"><button type="button" id="rail-prev" aria-label="Previous highlight">‹</button><button type="button" id="rail-next" aria-label="Next highlight">›</button></div>
-    </div>
-    <div class="rail" id="rail" tabindex="0" aria-label="Robota-Harness highlights">
-      <article class="hl rv">
-        <h3>Opus 5.5 success:<br>9.1% → 49.4%.</h3>
-        <div class="vis"><div class="vs"><div><span class="bign g cnt">168</span><small>with Robota-Harness</small></div><div><span class="bign dim cnt">31</span><small>Opus 5.5, no harness</small></div></div></div>
-        <p class="foot">Successful episodes out of 340, same 34 configurations.</p>
-      </article>
-      <article class="hl rv" style="--d:.08s">
-        <h3>Shorter outputs.<br>18,046 → 5,846 tokens.</h3>
-        <div class="vis lav"><canvas class="la" data-la="plates" data-fb="18,046 → 5,846" role="img" aria-label="Animation: a stack of 18 plates for 18,046 output tokens before consolidation, then a stack of 6 green plates for 5,846 with Robota-Harness."></canvas><div class="lao"></div></div>
-        <p class="foot">Mean output tokens on the 101 layouts both learned harnesses solve.</p>
-      </article>
-      <article class="hl rv" style="--d:.12s">
-        <h3>1.49× faster.<br>45.5% lower model cost.</h3>
-        <div class="vis lav"><canvas class="la" data-la="race" data-fb="6.81 vs 10.12 min" role="img" aria-label="Animation: two runners on parallel tracks; the green one, Robota-Harness, finishes in 6.81 minutes, the grey one, before consolidation, in 10.12."></canvas><div class="lao"></div></div>
-        <p class="foot">On 101 jointly successful layouts, time falls from 10.12 to 6.81 minutes and model cost from $1.266 to $0.690.</p>
-      </article>
-      <article class="hl rv" style="--d:.16s">
-        <h3>Tic-Tac-Toe: 3/10 → 10/10.<br>Make Kong: 0/10 → 10/10.</h3>
-        <div class="vis"><video src="assets/ttt_L12.mp4" poster="assets/ttt_L12_poster.png" controls muted playsinline loop data-auto preload="none" aria-label="Replay: tic-tac-toe"></video></div>
-        <p class="foot">Together they account for 17 of the 37 extra successes.</p>
-      </article>
-      <article class="hl rv" style="--d:.24s">
-        <h3>An open 27B model:<br>2.1% → 24.4%.</h3>
-        <div class="vis"><video src="assets/pear_stack_L14.mp4" poster="assets/pear_stack_L14_poster.png" controls muted playsinline loop data-auto preload="none" aria-label="Replay: PEAR stacks blocks"></video></div>
-        <p class="foot">PEAR + Robota-Harness reaches 24.4% success across 34 configurations after consolidation with PEAR feedback.</p>
-      </article>
-      <article class="hl rv" style="--d:.32s">
-        <h3>A better start<br>for new tasks.</h3>
-        <div class="vis"><div class="vs long"><div><span class="bign g cnt">0.488</span><small>from Robota-Harness</small></div><div><span class="bign dim cnt">0.293</span><small>from scratch</small></div></div></div>
-        <p class="foot">Mean final progress on 10 RoboWild tasks after 30 post-training updates each.</p>
-      </article>
-      <article class="hl rv" style="--d:.4s">
-        <h3>GPT-6.2 Astra:<br>40.0% → 65.3%.</h3>
-        <div class="vis"><div class="vs long"><div><span class="bign g">65.3%</span><small>with Robota-Harness</small></div><div><span class="bign dim">40.0%</span><small>GPT-6.2 Astra, no harness</small></div></div></div>
-        <p class="foot">The Opus-consolidated harness transfers directly. Each setting uses 340 episodes.</p>
-      </article>
-    </div>
-    <div class="dots-nav" id="rail-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  </div>
-</section>
-
-<section id="pipeline">
+</section><section id="pipeline">
   <div class="wrap">
     <div class="s-head center rv">
       <h2>A harness, trained like a model.</h2>
@@ -1193,7 +1134,7 @@ footer .cite{max-width:900px;margin-inline:auto}
       <article class="stagecard rv" data-i="0">
         <div class="sc-top"><span class="sc-n">01</span><span class="sc-an">Like model pre-training</span></div>
         <h3>Pre-training</h3>
-        <p>One strategy and library learn across 27 RoboDojo tasks.</p>
+        <p>Compare executions, merge reusable changes and evaluate one shared candidate across RoboDojo.</p>
         <svg class="rsi" viewBox="0 0 240 150" role="img" aria-label="The RSI step: propose an edit, evaluate the shared candidate, accept it or keep the parent">
           <circle cx="120" cy="75" r="52" class="ring"/>
           <g class="orb"><circle cx="120" cy="23" r="6" class="dot"/></g>
@@ -1203,7 +1144,7 @@ footer .cite{max-width:900px;margin-inline:auto}
           <text x="54" y="122" text-anchor="middle">accept / keep</text>
           <text x="120" y="79" text-anchor="middle" class="mid">RSI step</text>
         </svg>
-        <div class="sc-res"><b>131</b>/340 with Opus 5.5<small>up from 31 without harness</small></div>
+        <div class="stage-output"><span>Output</span><b>One shared harness</b></div>
       </article>
       <div class="pipe-arrow" aria-hidden="true"><svg viewBox="0 0 60 20"><path d="M2 10 H52" class="flow"/><path d="M46 4 L54 10 L46 16" class="head"/></svg></div>
       <article class="stagecard rv" data-i="1" style="--d:.1s">
@@ -1214,189 +1155,70 @@ footer .cite{max-width:900px;margin-inline:auto}
           <div class="code"><i style="width:92%"></i><i style="width:70%"></i><i style="width:84%"></i><i style="width:58%"></i><i style="width:76%"></i><i style="width:64%"></i></div>
           <div class="callchip">carry(…) → ok</div>
         </div>
-        <div class="sc-res"><b>168</b>/340, up from 131 · 1.49× faster<small>38.5% → 49.4% success. Model cost falls 45.5% on jointly successful layouts.</small></div>
+        <div class="stage-output"><span>Output</span><b>Robota-Harness</b></div>
       </article>
       <div class="pipe-arrow" aria-hidden="true"><svg viewBox="0 0 60 20"><path d="M2 10 H52" class="flow"/><path d="M46 4 L54 10 L46 16" class="head"/></svg></div>
       <article class="stagecard rv" data-i="2" style="--d:.2s">
         <div class="sc-top"><span class="sc-n">03</span><span class="sc-an">Like post-training</span></div>
         <h3>Post-training</h3>
         <p>A separate copy adapts its strategy to each new RoboWild task.</p>
-        <div class="tasks t3" role="img" aria-label="RoboWild final progress after 30 post-training updates: from scratch 0.293, from Harness Pre-training 0.392, from Robota-Harness 0.488">
-          <div><span>from scratch</span><i><b class="grow-x" style="width:60%"></b></i></div>
-          <div><span>from Pre-training</span><i><b class="grow-x" style="width:80.3%"></b></i></div>
-          <div class="us"><span>from Robota-Harness</span><i><b class="grow-x" style="width:100%"></b></i></div>
-        </div>
-        <div class="sc-res"><b>0.488</b> on 10 RoboWild tasks<small>vs 0.392 from Pre-training and 0.293 from scratch, after 30 updates each</small></div>
+        <div class="adapt-branches" aria-label="One shared library, separate task strategies"><span>Shared tool library</span><div><b>Task A</b><b>Task B</b><b>Task C</b></div></div>
+        <div class="stage-output"><span>Output</span><b>A strategy for each new task</b></div>
       </article>
     </div>
-    <div class="pipe-foot rv">
-      <div><b>Across backbones:</b> the Opus-pretrained harness transfers unchanged to PEAR and GPT-6.2 Astra. Consolidation raises their success further to 24.4% and 65.3%.</div>
-      <div><b>Explore the stages.</b> <a href="#pretrain">01 Pre-training</a> · <a href="#how">02 Consolidation</a> · <a href="#robowild">03 Post-training</a></div>
-    </div>
+    <div class="method-links"><a href="blog.html#pre">Read the training process <span aria-hidden="true">↗</span></a><a href="tools.html">Explore the tools and skills <span aria-hidden="true">↗</span></a></div>
   </div>
-</section>
-
-<section id="pretrain">
+</section><section class="band" id="inheritance"><div class="wrap">
+  <div class="s-head rv"><span class="eyebrow">From a shared tool to a new task</span><h2>One capability, carried forward.</h2><p class="lede">Contact-aware motion connects all three stages.</p></div>
+  <div class="inheritance-grid">
+    <article class="inherit-card rv"><div class="inherit-stage"><span>01</span> Pre-training</div>
+      <div class="inherit-visual"><svg viewBox="0 0 320 184" role="img" aria-label="The advance tool detects contact when measured motion falls short of commanded motion">
+      <defs><marker id="motion-head" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M0 0 L5 3 L0 6" fill="none" stroke="currentColor" stroke-width="1.4"/></marker></defs>
+      <path d="M42 145H278" class="surface"/><path d="M144 30V64 M120 64H168 M120 64V88 M168 64V88" class="gripper"/><rect x="135" y="81" width="18" height="63" rx="4" class="reed"/>
+      <path d="M85 53V139" class="move-arrow" marker-end="url(#motion-head)"/><path d="M204 53V110" class="move-arrow measured" marker-end="url(#motion-head)"/>
+      <path d="M197 118H211 M204 118V140 M197 140H211" class="contact-gap"/><circle cx="144" cy="145" r="7" class="contact-dot"/>
+      <text x="85" y="168" text-anchor="middle">commanded</text><text x="221" y="168" text-anchor="middle">measured</text><text x="225" y="133" class="gap-label">gap</text></svg></div>
+      <h3>Detect contact.</h3><p>The shared <code>advance</code> tool detects contact from the gap between commanded and measured motion.</p>
+    </article>
+    <article class="inherit-card rv"><div class="inherit-stage"><span>02</span> Consolidation</div>
+      <div class="inherit-visual skill-flow" role="img" aria-label="A reusable skill combines bounded motion, contact checks and backoff"><span>Bounded motion</span><i aria-hidden="true">↓</i><span>Check contact</span><i aria-hidden="true">↓</i><span class="skill-final">Stop and back off</span></div>
+      <h3>Package a checked skill.</h3><p>Consolidation combines bounded motion, contact checks and backoff into a reusable skill.</p>
+    </article>
+    <article class="inherit-card rv"><div class="inherit-stage"><span>03</span> Post-training</div>
+      <div class="inherit-visual task-target"><img src="assets/inheritance-target.webp" width="800" height="450" loading="lazy" decoding="async" alt="Target arrangement for Insert Diffuser Reeds, with reeds seated in a bottle"><span>Target arrangement</span></div>
+      <h3>Adapt to a new task.</h3><p>For Insert Diffuser Reeds, post-training adjusts grasp checks, positioning and release while keeping the inherited tool fixed.</p>
+    </article>
+  </div>
+  <div class="method-links"><a href="blog.html#post">Read the case study <span aria-hidden="true">↗</span></a><a href="assets/robota-rsi-report.pdf#page=14">Figure 11 in the Tech Report <span aria-hidden="true">↗</span></a></div>
+</div></section>
+<section class="band" id="results">
   <div class="wrap">
-    <div class="s-head center rv">
-      <span class="stage-badge"><span class="sn">1</span>Harness Pre-training</span>
-      <h2>Source tasks improve<br>one shared harness.</h2>
-      <p class="lede">27 RoboDojo tasks, one shared strategy and routine library. The model's weights stay fixed.</p>
-    </div>
-    <div class="cflow c3 rv" role="list" aria-label="Pre-training in three steps">
-      <div class="cf" role="listitem"><div class="cf-vis v-cmp" aria-hidden="true"><span class="k">shared</span><i style="--w:80%"></i><span class="k">reference</span><i class="g" style="--w:62%"></i></div><span class="cf-n">01</span><b>Compare executions</b><small>same layouts, find the gap</small></div>
-      <span class="cf-ar" aria-hidden="true"></span>
-      <div class="cf" role="listitem"><div class="cf-vis v-mg" aria-hidden="true"><span class="ok2">lesson</span><span class="ok2">routine</span><span class="no2">task fact</span></div><span class="cf-n">02</span><b>Merge reusable changes</b><small>no task names</small></div>
-      <span class="cf-ar" aria-hidden="true"></span>
-      <div class="cf" role="listitem"><div class="cf-vis v-bn" aria-hidden="true"><i></i><i></i><i></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i></i><i></i><i></i><i></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i></i><i></i><i></i></div><span class="cf-n">03</span><b>Evaluate on all tasks</b><small>keep what helps the suite</small></div>
-    </div>
-    <div class="ptres rv">
-      <div><span class="dim">31</span><span class="to">→</span><b class="cnt">131</b></div>
-      <p>successes of 340 with Opus 5.5 (9.1% → 38.5%), one learned strategy and library for all 34 configurations</p>
+    <div class="s-head center rv"><h2>Results on RoboDojo.</h2><p class="lede">340 episodes per setting. One shared strategy and library across 34 RoboDojo configurations.</p></div>
+    <div class="rprose rv"><p>The pretrained harness transfers directly from Opus 5.5 to PEAR and GPT-6.2 Astra. Astra also uses the Opus-consolidated Robota-Harness unchanged. PEAR uses its own feedback during consolidation.</p></div>
+    <div class="tw rv" tabindex="0" role="region" aria-label="RoboDojo results"><table id="rtab"><thead><tr><th>Model</th><th>Harness setting</th><th class="r">Success</th><th class="r">Task score</th></tr></thead><tbody>
+      <tr><td>Opus 5.5</td><td>Without harness</td><td class="r">9.1%</td><td class="r">0.117</td></tr>
+      <tr><td>Opus 5.5</td><td>Harness Pre-training</td><td class="r">38.5%</td><td class="r">0.485</td></tr>
+      <tr class="ours"><td>Opus 5.5</td><td>Robota-Harness</td><td class="r">49.4%</td><td class="r">0.549</td></tr>
+      <tr><td>GPT-6.2 Astra</td><td>Without harness</td><td class="r">40.0%</td><td class="r">0.474</td></tr>
+      <tr><td>GPT-6.2 Astra</td><td>Harness Pre-training</td><td class="r">48.5%</td><td class="r">0.563</td></tr>
+      <tr class="ours"><td>GPT-6.2 Astra</td><td>Robota-Harness</td><td class="r">65.3%</td><td class="r">0.717</td></tr>
+      <tr><td>PEAR</td><td>Without harness</td><td class="r">2.1%</td><td class="r">0.030</td></tr>
+      <tr><td>PEAR</td><td>Harness Pre-training</td><td class="r">16.8%</td><td class="r">0.212</td></tr>
+      <tr class="ours"><td>PEAR</td><td>Robota-Harness</td><td class="r">24.4%</td><td class="r">0.286</td></tr>
+    </tbody></table></div>
+    <p class="result-note">Kimi K3.1 Pro also improves from <b>5.6% to 25.3%</b> with the Opus-consolidated harness.</p>
+    <p class="small" style="margin-top:16px"><a href="assets/robota-rsi-report.pdf#page=10">Report Tables 1 and 2</a> and <a href="assets/robota-rsi-report.pdf#page=15">Table 4</a>.</p>
+    <div class="cost-summary" id="consolidation">
+      <div class="subhead"><h3>Consolidation reduces execution cost.</h3><p>Opus 5.5, averaged over 101 layouts solved by both learned harnesses.</p></div>
+      <div class="cost-cards">
+        <div><span class="cost-value">1.49×</span><h4>Faster execution</h4><p>10.12 → 6.81 minutes</p></div>
+        <div><span class="cost-value">45.5%</span><h4>Lower model cost</h4><p>$1.266 → $0.690</p></div>
+        <div><span class="cost-value">67.6%</span><h4>Fewer output tokens</h4><p>18,046 → 5,846</p></div>
+      </div>
+      <a class="text-link" href="blog.html#con">Read the consolidation analysis <span aria-hidden="true">↗</span></a>
     </div>
   </div>
-</section>
-
-<section id="how">
-  <div class="wrap">
-    <div class="s-head center rv">
-      <span class="stage-badge"><span class="sn">2</span>Harness Consolidation</span>
-      <h2>Checked skills.<br>Compact calls.</h2>
-      <p class="lede">The controller selects a skill. The skill executes its tool sequence, checks progress and returns a compact result.</p>
-    </div>
-    <div class="toolstage zoomin">
-      <div class="stagecol">
-        <div class="stage3d" id="stage3d">
-          <canvas id="arm" role="img" aria-label="Animation: two robot arms run the tools carry, press and stand_up, each through locate, dry-run check, action and verification."></canvas>
-          <div class="ov3d" id="ov3d" aria-hidden="true"></div>
-        </div>
-        <div class="tline" aria-hidden="true"><div class="tl-bar"><i id="tl-fill"></i><b id="tl-knob"></b></div><div class="tl-lab" id="tl-lab"></div></div>
-      </div>
-      <div class="tp">
-        <div class="tp-head"><span class="live" aria-hidden="true"></span><b>Tool call</b><span class="n" id="tp-n">1 / 3</span></div>
-        <div class="tp-call"><span class="who">model › </span><code id="tp-code"></code><span class="caret" aria-hidden="true"></span></div>
-        <ol class="tp-st" id="tp-st"></ol>
-        <div class="tp-res" id="tp-res"><span class="who">tool ‹ </span><code></code></div>
-        <div class="tp-tabs" role="group" aria-label="Choose a tool">
-          <button type="button" id="tool-carry" data-k="carry" aria-pressed="true">carry</button>
-          <button type="button" id="tool-press" data-k="press" aria-pressed="false">press</button>
-          <button type="button" id="tool-stand" data-k="stand" aria-pressed="false">stand_up</button>
-        </div>
-        <p class="small">Schematic, not a recording.</p>
-      </div>
-    </div>
-    <div class="two">
-      <div class="panel rv"><h3>Compact tool calls</h3><p>Mean output tokens fall from 18,046 to 5,846 on the 101 jointly successful Opus 5.5 layouts.</p></div>
-      <div class="panel rv" style="--d:.1s"><h3>Compound routines with checks</h3><p>Skills handle checks and bounded recovery locally.</p><a class="pill fill" href="tools.html" style="justify-self:start">Explore the tool families →</a><div class="chips"><span class="chip">carry</span><span class="chip">grasp</span><span class="chip">place</span><span class="chip">stand_up</span><span class="chip">press</span><span class="chip">push_bar</span><span class="chip">heights</span><span class="chip">locate</span><span class="chip">home</span></div></div>
-    </div>
-    <div class="panel rv" style="margin-top:20px">
-      <h3>Take a closer look: Make Kong, 0/10 → 10/10</h3>
-      <p>From table staging and regrasping to a checked two-arm hand-over.</p>
-      <div class="routine"><div class="who">Pre-training<small>stand_flat</small></div><div class="st"><b>Table staging</b>Turn the tile upright, release it onto the table.</div><div class="st"><b>Regrasp</b>Approach from above, close across the thickness.</div><div class="st"><b>Placement</b>Carry the upright tile, set it at the target.</div></div>
-      <div class="routine rh"><div class="who">Robota-Harness<small>stand_up</small></div><div class="st"><b>Plan hand-over</b>Check reachability, turn the held tile upright.</div><div class="st"><b>Check orientation</b>Look through the wrist camera, keep or flip.</div><div class="st"><b>Confirm, then place</b>Verify the receiving grip, release the first arm, place.</div></div>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="consolidate-how">
-  <div class="wrap">
-    <div class="s-head center rv">
-      <span class="stage-badge"><span class="sn">2.1</span>From tool sequences to skills</span>
-      <h2>How consolidation works.</h2>
-      <p class="lede">A coding agent packages recurring sequences, exposes them as native tools, and refines them using simulator tests and rollout feedback.</p>
-    </div>
-
-    <div class="cflow c3 rv" role="list" aria-label="Consolidation: tool packaging, interface, perception">
-      <div class="cf" role="listitem"><div class="cf-vis v-pk" aria-hidden="true"><span class="t">locate</span><span class="t">reach</span><span class="t">pick</span><span class="t">place</span><span class="t">check</span><span class="sk">carry</span></div><span class="cf-n">01</span><b>Tool packaging</b><small>routines → native tools</small></div>
-      <span class="cf-ar" aria-hidden="true"></span>
-      <div class="cf" role="listitem"><div class="cf-vis v-sh" aria-hidden="true"><div class="code"><i style="width:92%"></i><i style="width:70%"></i><i style="width:84%"></i><i style="width:58%"></i></div><div class="callchip">carry(…) → ok</div></div><span class="cf-n">02</span><b>Interface</b><small>short calls with structured arguments</small></div>
-      <span class="cf-ar" aria-hidden="true"></span>
-      <div class="cf" role="listitem"><div class="cf-vis" aria-hidden="true"><svg viewBox="0 0 240 100" style="width:100%;height:100%"><rect x="20" y="22" width="80" height="54" rx="8" fill="var(--g-soft)" stroke="var(--g)"/><path d="M36 49l8 8 16-19M66 49l8 8 16-19" stroke="var(--g-text)" stroke-width="3" fill="none"/><path d="M111 49h24m-6-6 6 6-6 6" stroke="var(--muted)" stroke-width="2" fill="none"/><rect x="145" y="22" width="75" height="54" rx="8" fill="var(--card)" stroke="var(--line)"/><path d="M156 64l13-15 12 6 26-21" stroke="var(--g)" stroke-width="3" fill="none"/></svg></div><span class="cf-n">03</span><b>Refinement</b><small>microbenchmarks and end-to-end rollouts</small></div>
-    </div>
-    <div class="center rv" style="margin-top:22px"><a class="pill fill" href="blog.html">Read the blog →</a></div>
-
-    <div class="families rv">
-      <span class="fam-k">Five tool families</span>
-      <span class="fam"><b>Perception &amp; geometry</b>locate · heights</span>
-      <span class="fam"><b>Planning</b>reach · plan_to</span>
-      <span class="fam"><b>Manipulation</b>pick · place</span>
-      <span class="fam"><b>Verification</b>grip &amp; depth checks</span>
-      <span class="fam"><b>Local recovery</b>nudge · park</span>
-    </div>
-
-    <div class="patterns rv" id="patterns">
-      <div class="pat-head">
-        <h3>Four ways a native tool is put together</h3>
-        <div class="pat-tabs" role="tablist" aria-label="Composition patterns">
-          <button type="button" role="tab" aria-selected="true" data-p="0"><b>01</b>Sequential</button>
-          <button type="button" role="tab" aria-selected="false" tabindex="-1" data-p="1"><b>02</b>Feasibility first</button>
-          <button type="button" role="tab" aria-selected="false" tabindex="-1" data-p="2"><b>03</b>Feedback-driven retry</button>
-          <button type="button" role="tab" aria-selected="false" tabindex="-1" data-p="3"><b>04</b>Resumable hand-over</button>
-        </div>
-      </div>
-      <div class="pat-body">
-        <div class="pat on" data-p="0" role="tabpanel">
-          <div class="pat-sig">carry(object, target)</div>
-          <div class="flow"><span class="nd" style="--i:0">Locate</span><span class="ar" style="--i:0"></span><span class="nd" style="--i:1">Reach</span><span class="ar" style="--i:1"></span><span class="nd" style="--i:2">Pick</span><span class="ar" style="--i:2"></span><span class="nd" style="--i:3">Place</span><span class="ar" style="--i:3"></span><span class="nd" style="--i:4">Check</span><span class="ar" style="--i:4"></span><span class="nd nd-ok" style="--i:5">ok</span></div>
-          <p>One sub-goal in, one status out.</p>
-        </div>
-        <div class="pat" data-p="1" role="tabpanel" hidden>
-          <div class="pat-sig">carry(object, target) · which arm?</div>
-          <div class="flow two-rows">
-            <div class="row"><span class="nd" style="--i:0">Left arm</span><span class="ar" style="--i:0"></span><span class="nd" style="--i:1">reaches object</span><span class="ar" style="--i:1"></span><span class="nd nd-no" style="--i:2">target out of reach</span></div>
-            <div class="row"><span class="nd" style="--i:3">Right arm</span><span class="ar" style="--i:3"></span><span class="nd" style="--i:4">reaches object</span><span class="ar" style="--i:4"></span><span class="nd" style="--i:5">reaches target</span><span class="ar" style="--i:5"></span><span class="nd nd-ok" style="--i:6">move</span></div>
-          </div>
-          <p>Reach checked before any motion.</p>
-        </div>
-        <div class="pat" data-p="2" role="tabpanel" hidden>
-          <div class="pat-sig">carry · measured placement controls the retry</div>
-          <div class="flow"><span class="nd" style="--i:0">Place</span><span class="ar" style="--i:0"></span><span class="nd" style="--i:1">Check</span><span class="ar" style="--i:1"></span><span class="nd nd-warn" style="--i:2">near miss</span><span class="ar back" style="--i:2"></span><span class="nd" style="--i:3">Re-pick</span><span class="ar" style="--i:3"></span><span class="nd" style="--i:4">Place</span><span class="ar" style="--i:4"></span><span class="nd nd-ok" style="--i:5">done</span></div>
-          <p>Placement feedback triggers bounded correction.</p>
-        </div>
-        <div class="pat" data-p="3" role="tabpanel" hidden>
-          <div class="pat-sig">stand_up · a held tile, two arms</div>
-          <div class="flow"><span class="nd" style="--i:0">Plan + turn</span><span class="ar" style="--i:0"></span><span class="nd" style="--i:1">Save state</span><span class="ar" style="--i:1"></span><span class="nd nd-ask" style="--i:2">Model checks wrist image: keep / flip</span><span class="ar" style="--i:2"></span><span class="nd" style="--i:3">Receiver grips</span><span class="ar" style="--i:3"></span><span class="nd" style="--i:4">Confirm grasp</span><span class="ar" style="--i:4"></span><span class="nd nd-ok" style="--i:5">Release giver</span></div>
-          <p>Pause for one model decision, then resume. Make Kong: 0/10 → 10/10.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="gains">
-      <div class="gain rv"><div class="g-k">Opus 5.5</div><div class="g-v"><span class="dim">38.5%</span><span class="to">→</span><b>49.4%</b></div><p>1.49× faster and 45.5% lower model cost on 101 jointly successful layouts</p></div>
-      <div class="gain rv" style="--d:.08s"><div class="g-k">GPT-6.2 Astra</div><div class="g-v"><span class="dim">48.5%</span><span class="to">→</span><b>65.3%</b></div><p>Both harnesses transfer directly from Opus 5.5.</p></div>
-      <div class="gain rv" style="--d:.16s"><div class="g-k">PEAR</div><div class="g-v"><span class="dim">16.8%</span><span class="to">→</span><b>24.4%</b></div><p>Consolidation with PEAR feedback. 66.9% fewer tokens on 32 jointly successful layouts.</p></div>
-    </div>
-    <p class="small center rv" style="margin-top:12px">Success before and after consolidation. Each setting uses 340 RoboDojo episodes.</p>
-  </div>
-</section>
-
-<section class="black" id="consolidation">
-  <div class="wrap">
-    <div class="s-head center rv">
-      <span class="stage-badge"><span class="sn">2.2</span>Execution cost</span>
-      <h2>Higher success.<br>Lower execution cost.</h2>
-      <p class="lede">On Opus 5.5, consolidation raises success from <b>38.5% to 49.4%</b>. On the 101 jointly successful layouts, mean completion time and model cost also fall.</p>
-    </div>
-    <div class="chartcard rv">
-      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline">
-        <h3>Change in success by task category</h3>
-        <div class="legend">Consolidation gain, percentage points</div>
-      </div>
-      <div class="gbars" id="gbars"></div>
-      <p class="small" style="margin-top:16px">340 episodes per version.</p>
-    </div>
-    <div class="ratio-head rv"><div>Common successes (101 layouts)</div><div class="us">Robota-Harness</div><div>Harness Pre-training</div></div>
-    <div class="ratios">
-      <div class="ratio rv"><div><div class="k cnt">1.49×</div><p>faster end to end</p></div><div class="v us"><span class="cnt">6.81</span> min</div><div class="v them">10.12 min</div></div>
-      <div class="ratio rv"><div><div class="k"><span class="cnt">45.5</span>%</div><p>lower model cost</p></div><div class="v us">$0.690</div><div class="v them">$1.266</div></div>
-      <div class="ratio rv"><div><div class="k cnt">67.6%</div><p>fewer output tokens</p></div><div class="v us cnt">5,846</div><div class="v them">18,046</div></div>
-      <div class="ratio rv"><div><div class="k cnt">25.6%</div><p>fewer native control steps</p></div><div class="v us cnt">374.19</div><div class="v them">503.25</div></div>
-    </div>
-    <p class="small" style="margin-top:18px">Controller decisions increase from 6.35 to 17.99 per matched episode, while shorter outputs reduce model cost. Total tokens rise from 597K to 783K.</p>
-  </div>
-</section>
-
-<section class="black" id="robowild">
+</section><section class="black" id="robowild">
   <div class="wrap">
     <div class="s-head center rv">
       <span class="stage-badge"><span class="sn">3</span>Harness Post-training</span>
@@ -1410,206 +1232,61 @@ footer .cite{max-width:900px;margin-inline:auto}
           <div class="legend"><span><i style="background:#6b6b6b"></i>From scratch</span><span><i style="background:var(--s-pre)"></i>Harness Pre-training</span><span><i style="background:var(--fb-g)"></i>Robota-Harness</span></div>
         </div>
         <div id="wildchart" style="margin-top:14px"></div>
-        <p class="small" style="margin-top:10px">Final test after 30 updates: <b style="color:var(--fb-ink)">0.488</b> vs 0.392 vs 0.293 mean progress. Native success is 6/40 vs 2/40 vs 1/40.</p>
+
       </div>
-      <div class="chartcard rv" style="display:grid;gap:14px;align-content:start;--d:.1s">
-        <h3>Where it pays off</h3>
-        <div class="tw"><table>
-          <thead><tr><th>Task</th><th class="r">Scratch</th><th class="r">Robota-Harness</th></tr></thead>
-          <tbody>
-            <tr><td>Insert Diffuser Reeds</td><td class="r">0.094</td><td class="r us">0.703 · 2/4</td></tr>
-            <tr><td>Rinse Carrot</td><td class="r">0.167</td><td class="r us">0.833 · 2/4</td></tr>
-            <tr><td>Assemble Standees</td><td class="r">0.139</td><td class="r us">0.500</td></tr>
-            <tr><td>Move Board-Game Piece</td><td class="r">0.833</td><td class="r us">0.917 · 2/4</td></tr>
-            <tr class="tot"><td>All ten tasks</td><td class="r">0.293 · 1/40</td><td class="r">0.488 · 6/40</td></tr>
-          </tbody>
-        </table></div>
-        <p class="small">Final progress · successes in four independent runs per task. Insert Diffuser Reeds uses the inherited contact-aware insertion tool.</p>
-      </div>
-    </div>
-    <div class="realseq rv">
-      <div><h3>Deploy on a robot.</h3><p>Task-specific copies of Robota-Harness play mahjong and tile a logo with two arms.</p></div>
-      <ol class="rsteps" style="grid-template-columns:repeat(2,minmax(0,1fr))"><li><b>1</b>Mahjong Kong</li><li><b>2</b>Logo Assembly</li></ol>
-      <a class="pill ghost" href="#robot">How the two demos work</a>
+      <div class="chartcard rv final-test"><h3>Final test after 30 updates</h3><p>Mean progress on ten tasks, with four test runs per task.</p><div class="tw"><table><thead><tr><th>Starting point</th><th class="r">Progress</th><th class="r">Successes</th></tr></thead><tbody><tr><td>From scratch</td><td class="r">0.293</td><td class="r">1/40</td></tr><tr><td>Harness Pre-training</td><td class="r">0.392</td><td class="r">2/40</td></tr><tr class="tot"><td>Robota-Harness</td><td class="r">0.488</td><td class="r">6/40</td></tr></tbody></table></div><a class="text-link" href="blog.html#post">Read the post-training analysis <span aria-hidden="true">↗</span></a></div>
     </div>
   </div>
-</section>
-
-<section id="robot">
+</section><section id="after">
   <div class="wrap">
-    <div class="s-head center rv">
-      <h2>Two demos on a robot.</h2>
-      <p class="lede">We reconstruct the dual-arm YAM cell through real-to-sim and post-train a separate copy of Robota-Harness for each task in simulation using Opus 5.5. The adapted copies then transfer to the robot.</p>
-    </div>
-    <div class="demo rv" style="text-align:left">
-      <video src="assets/hero_logo.mp4" controls muted playsinline loop data-auto preload="metadata" aria-label="Two robot arms turn tiles green side up and tile the NVIDIA logo"></video>
-      <div class="meta">
-        <h3>Logo Assembly</h3>
-        <div class="facts"><span>Dual-arm YAM</span><span>Task-specific post-training</span></div>
-        <p>The robot repeatedly places tiles to assemble the target logo pattern.</p>
-        <ol class="rd-steps"><li>Pick a tile</li><li>Turn it green side up</li><li>Place it in its cell</li><li>Move on to the next cell</li></ol>
-      </div>
-    </div>
-    <div class="demo rv" style="text-align:left">
-      <video src="assets/hero_kong.mp4" controls muted playsinline loop data-auto preload="metadata" aria-label="Two robot arms form a kong and draw a replacement tile"></video>
-      <div class="meta">
-        <h3>Mahjong Kong</h3>
-        <div class="facts"><span>Dual-arm YAM</span><span>Task-specific post-training</span></div>
-        <p>The robot reorients tiles, forms a kong and draws a replacement tile.</p>
-        <ol class="rd-steps"><li>Reorient a tile</li><li>Form the kong</li><li>Draw a replacement</li><li>Complete the sequence</li></ol>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="transfer" class="band">
-  <div class="wrap">
-    <div class="s-head center rv">
-      <span class="stage-badge"><span class="sn">4</span>Transfer across models</span>
-      <h2>Shared skills transfer.</h2>
-      <p class="lede">The strategy and library learned with Opus 5.5 support other backbones. A platform adapter also connects them to LIBERO.</p>
-    </div>
-    <div class="xfer four">
-      <article class="xcard rv">
-        <div class="xc-top"><span class="xc-k">GPT-6.2 Astra</span><span class="xc-w">Used as is</span></div>
-        <div class="xc-big"><span class="g">65.3%</span><small>from 40.0%</small></div>
-        <p>The Opus-pretrained harness reaches 48.5%. Direct transfer of the consolidated Robota-Harness reaches 65.3%.</p>
-        <div class="xbars two" role="img" aria-label="GPT-6.2 Astra success on RoboDojo, 340 episodes each: no harness 40.0%, Robota-Harness 65.3%">
-          <div class="xb none"><b class="grow-y" style="height:61.3%"></b><span>40.0%</span><em>no harness</em></div>
-          <div class="xb us"><b class="grow-y" style="height:100%;--d:.12s"></b><span>65.3%</span><em>Robota-Harness</em></div>
-        </div>
-        <p class="small">RoboDojo, 340 episodes each.</p>
-      </article>
-      <article class="xcard rv" style="--d:.08s">
-        <div class="xc-top"><span class="xc-k">PEAR</span><span class="xc-w">Open 27B model</span></div>
-        <div class="xc-big"><span class="g">24.4%</span><small>from 2.1%</small></div>
-        <p>Direct transfer of the Opus-pretrained harness reaches 16.8%. Consolidation with PEAR feedback raises success to 24.4%.</p>
-        <div class="xbars three" role="img" aria-label="PEAR success on 340 episodes: without harness 2.1%, pretrained transfer 16.8%, Robota-Harness 24.4%">
-          <div class="xb none"><b class="grow-y" style="height:8.6%"></b><span>2.1%</span><em>no harness</em></div>
-          <div class="xb us"><b class="grow-y" style="height:68.9%;--d:.2s"></b><span>16.8%</span><em>transferred</em></div>
-          <div class="xb us"><b class="grow-y" style="height:100%;--d:.3s"></b><span>24.4%</span><em>Robota-Harness</em></div>
-        </div>
-        <p class="small">RoboDojo, 340 episodes each.</p>
-      </article>
-      <article class="xcard rv" style="--d:.16s">
-        <div class="xc-top"><span class="xc-k">Kimi K3.1 Pro</span><span class="xc-w">Used as is</span></div>
-        <div class="xc-big"><span class="g">25.3%</span><small>from 5.6%</small></div>
-        <p>Direct deployment of the Opus-consolidated Robota-Harness raises success from 19/340 to 86/340.</p>
-        <div class="xbars two" role="img" aria-label="Kimi K3.1 Pro success on RoboDojo, 340 episodes each: no harness 5.6%, Robota-Harness 25.3%">
-          <div class="xb none"><b class="grow-y" style="height:22.1%"></b><span>5.6%</span><em>no harness</em></div>
-          <div class="xb us"><b class="grow-y" style="height:100%;--d:.12s"></b><span>25.3%</span><em>Robota-Harness</em></div>
-        </div>
-        <p class="small">RoboDojo, 340 episodes each.</p>
-      </article>
-      <article class="xcard rv" style="--d:.24s">
-        <div class="xc-top"><span class="xc-k">LIBERO</span><span class="xc-w">New robot</span></div>
-        <div class="xc-big"><span class="g">40/50</span><small>vs 28/50 for Opus alone</small></div>
-        <p>A new adapter, profile and tool settings connect the shared strategy and native tools to a Panda arm. Base Qwen3.8-27B also improves from 1/48 to 18/48.</p>
-        <div class="xbars" role="img" aria-label="LIBERO success: Opus 5.5 alone 28 of 50, Opus with the harness 40 of 50; base Qwen3.8-27B alone 1 of 48, with the harness 18 of 48">
-          <div class="xb none"><b class="grow-y" style="height:70%"></b><span>56%</span><em>Opus alone</em></div>
-          <div class="xb us"><b class="grow-y" style="height:100%;--d:.1s"></b><span>80%</span><em>Opus + harness</em></div>
-          <div class="xb none"><b class="grow-y" style="height:2.6%;--d:.2s"></b><span>2%</span><em>Qwen alone</em></div>
-          <div class="xb us"><b class="grow-y" style="height:46.9%;--d:.3s"></b><span>38%</span><em>Qwen + harness</em></div>
-        </div>
-        <p class="small">Opus: 50 new initial states. Qwen: 48 paired episodes.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="after">
-  <div class="wrap">
-    <div class="s-head center rv"><h2>Transfer to LIBERO.</h2><p class="lede">The same strategy and native tools drive a single-arm Panda through a platform adapter.</p></div>
-    <h3 class="rv" style="font-size:28px">Opus 5.5 on LIBERO-Long</h3>
-    <p class="small rv" style="margin-top:6px;max-width:80ch">Ten tasks with five unseen initial states each, giving 50 paired episodes per setting.</p>
-    <div class="tiles">
-      <div class="tile rv"><div class="bign g"><span class="cnt">40</span> <span style="color:var(--s-pre)">/ 28</span></div><p>successful episodes out of 50 with Robota-Harness and without harness.</p></div>
-      <div class="tile rv" style="--d:.08s"><div class="bign g">$0.29 <span style="color:var(--s-pre)">/ $1.19</span></div><p>mean model cost per episode with Robota-Harness and without harness.</p></div>
-      <div class="tile rv" style="--d:.16s"><div class="bign g" id="libtime">5 <span style="color:var(--s-pre)">/ 33</span></div><p id="libtime-p">median model calls with Robota-Harness and without harness.</p></div>
-    </div>
+    <div class="s-head center rv"><h2>Transfer to LIBERO.</h2><p class="lede">A platform adapter and adjusted tool settings let the same strategy and native tools drive a single-arm Panda.</p></div>
+    <div class="platform-summary rv"><div><span class="eyebrow">Opus 5.5</span><div class="platform-value">56% <span>→</span> <b>80%</b></div><p>28/50 → 40/50 successes<br>10 LIBERO-Long tasks</p></div><div><span class="eyebrow">Base Qwen3.8-27B</span><div class="platform-value">2% <span>→</span> <b>38%</b></div><p>1/48 → 18/48 successes<br>10 LIBERO-Goal + 2 LIBERO-Long tasks</p></div></div>
+    <p class="platform-note">On Opus 5.5, mean model cost falls from $1.19 to $0.29 per episode and median model calls from 33 to 5.</p>
+    <details class="run-details"><summary>Watch paired LIBERO runs</summary><div class="run-content">
     <div class="pairbar" role="group" aria-label="Choose a LIBERO task">
       <button type="button" class="pill" id="pb-t3" data-k="t3" aria-pressed="true">Drawer task</button>
       <button type="button" class="pill" id="pb-t9" data-k="t9" aria-pressed="false">Microwave task</button>
     </div>
     <p id="pair-note" style="color:var(--ink-2);margin-bottom:12px;max-width:80ch"></p>
     <div class="pair rv">
-      <figure><video id="pv-ours" controls muted playsinline loop data-auto preload="metadata"></video><figcaption>Opus 5.5 + harness <span id="pc-ours"></span></figcaption></figure>
-      <figure><video id="pv-opus" controls muted playsinline loop data-auto preload="metadata"></video><figcaption>Opus 5.5 alone <span id="pc-opus"></span></figcaption></figure>
+      <figure><video data-media id="pv-ours" controls muted playsinline loop data-auto preload="none"></video><figcaption>Opus 5.5 + harness <span id="pc-ours"></span></figcaption></figure>
+      <figure><video data-media id="pv-opus" controls muted playsinline loop data-auto preload="none"></video><figcaption>Opus 5.5 alone <span id="pc-opus"></span></figcaption></figure>
     </div>
     <p class="small" style="margin-top:12px;max-width:90ch">LIBERO execution examples with head and wrist camera views.</p>
 
+    </div></details>
+    <a class="text-link" href="blog.html#models">Read the transfer analysis <span aria-hidden="true">↗</span></a>
   </div>
-</section>
-
-<section id="pear">
+</section><section id="robot">
   <div class="wrap">
     <div class="s-head center rv">
-      <h2>PEAR + Robota-Harness.<br>24.4% success.</h2>
-      <p class="lede">The Opus-pretrained strategy and library transfer directly to PEAR. Consolidation with PEAR feedback then produces the final <b>24.4%</b> result.</p>
+      <h2>Two demos on a robot.</h2>
+      <p class="lede">We reconstruct the dual-arm YAM cell through real-to-sim and post-train a separate copy of Robota-Harness for each task in simulation using Opus 5.5. The adapted copies then transfer to the robot.</p>
     </div>
-    <div class="chartcard light rv">
-      <div class="vbars" role="img" aria-label="PEAR success on 340 episodes: without harness 2.1%, Opus transfer 16.8%, Robota-Harness 24.4%">
-        <div class="vbar none"><div class="val">2.1%<small>7 / 340</small></div><div class="col"><span class="grow-y" style="height:8.6%"></span></div><div class="lab">Without harness</div></div>
-        <div class="vbar"><div class="val">16.8%<small>57 / 340</small></div><div class="col"><span class="grow-y" style="height:68.9%;--d:.2s"></span></div><div class="lab">Opus harness, transferred</div></div>
-        <div class="vbar rh"><div class="val"><span class="cnt">24.4</span>%<small>83 / 340</small></div><div class="col"><span class="grow-y" style="height:100%;--d:.3s"></span></div><div class="lab">Robota-Harness</div></div>
+    <div class="robot-grid">
+    <div class="demo rv" style="text-align:left">
+      <video data-src="assets/kong-demo.mp4" poster="assets/kong-demo-poster.webp" controls muted playsinline loop data-auto preload="none" aria-label="Two robot arms form a kong and draw a replacement tile"></video>
+      <div class="meta">
+        <h3>Mahjong Kong</h3>
+        <div class="facts"><span>Dual-arm YAM</span><span>Task-specific post-training</span></div>
+        <p>The robot reorients tiles, forms a kong and draws a replacement tile.</p>
+
       </div>
     </div>
-    <div class="tiles">
-      <div class="tile rv"><div class="bign g cnt">66.9%</div><p>fewer total tokens on 32 jointly successful layouts. Mean tokens fall from 1.440M to 0.476M.</p></div>
-      <div class="tile rv" style="--d:.08s"><div class="bign g cnt">30.6%</div><p>fewer native control steps on the same layouts, from 422.1 to 293.0.</p></div>
-      <div class="tile rv" style="--d:.16s"><div class="bign g">0.212 → 0.286</div><p>Mean task score before and after consolidation.</p></div>
-    </div>
-  </div>
-</section>
+    <div class="demo rv" style="text-align:left">
+      <video data-src="assets/logo-demo.mp4" poster="assets/logo-demo-poster.webp" controls muted playsinline loop data-auto preload="none" aria-label="Two robot arms turn tiles green side up and tile the NVIDIA logo"></video>
+      <div class="meta">
+        <h3>Logo Assembly</h3>
+        <div class="facts"><span>Dual-arm YAM</span><span>Task-specific post-training</span></div>
+        <p>The robot repeatedly places tiles to assemble the target logo pattern.</p>
 
-<section id="direct">
-  <div class="wrap">
-    <div class="s-head center rv">
-      <h2>Side by side.</h2>
-      <p class="lede">Consolidation shifts execution from generated programs to native skills. The schematic compares the report’s mean resources on jointly successful layouts.</p>
-    </div>
-    <div class="cmp rv" id="cmp">
-      <figure class="cmp-side"><div class="cmp-stage"><canvas id="cmpL" role="img" aria-label="Schematic arm controlled the comparison way"></canvas><div class="cmp-hud" id="hudL"></div><span class="cmp-st" id="stL"></span></div>
-        <figcaption><b id="capL">Harness Pre-training</b> <span id="subL">Opus 5.5, generated programs</span></figcaption></figure>
-      <figure class="cmp-side us"><div class="cmp-stage"><canvas id="cmpR" role="img" aria-label="Schematic arm controlled through Robota-Harness"></canvas><div class="cmp-hud" id="hudR"></div><span class="cmp-st" id="stR"></span></div>
-        <figcaption><b>Robota-Harness</b> <span id="subR">Opus 5.5, checked sub-goals</span></figcaption></figure>
-    </div>
-    <div class="cmp-foot rv"><p id="cmp-say"></p><button type="button" class="roundbtn" id="cmp-play" aria-label="Pause the comparison">❚❚</button></div>
-    <p class="small" id="cmp-note" style="margin-bottom:44px"></p>
-    <div class="sbs rv">
-      <div class="cols"><div><h3>Opus 5.5</h3><small>Without harness</small></div><div><h3>Opus 5.5 + Robota-Harness</h3><small>Shared across RoboDojo</small></div></div>
-      <div class="r"><div class="lab">Success, 340 episodes</div><div class="vals"><div>9.1%<small>31 episodes</small></div><div class="us">49.4%<small>168 episodes</small></div></div></div>
-      <div class="r"><div class="lab">Task score</div><div class="vals"><div>0.117</div><div class="us">0.549</div></div></div>
-      <div class="sub">Mean resources on the 28 layouts both systems solve</div>
-      <div class="r"><div class="lab">End-to-end time</div><div class="vals"><div>12.65 min</div><div class="us">5.19 min</div></div></div>
-      <div class="r"><div class="lab">Estimated model cost</div><div class="vals"><div>$1.372</div><div class="us">$0.519</div></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="demos">
-  <div class="wrap center">
-    <div class="trio rv" role="img" aria-label="Successful episodes out of 340 with Opus 5.5: Robota-Harness 168, Harness Pre-training 131, no harness 31">
-      <div class="t3 us"><span class="tn cnt">168</span><span class="tb"><i style="--w:49.4%"></i></span><span class="tl">Robota-Harness</span></div>
-      <div class="t3"><span class="tn cnt">131</span><span class="tb"><i style="--w:38.5%"></i></span><span class="tl">Harness Pre-training</span></div>
-      <div class="t3 dim"><span class="tn cnt">31</span><span class="tb"><i style="--w:9.1%"></i></span><span class="tl">No harness</span></div>
-    </div>
-    <p class="lede rv" style="margin-top:26px;max-width:52ch">Successful episodes out of 340, Opus 5.5 on the same 34 configurations. Bars fill to 340.</p>
-    <div class="gridcard rv" style="text-align:left">
-      <div class="gc-head">
-        <div><div class="gc-n"><span id="gc-n">168</span><small> / 340</small></div><div class="gc-l" id="gc-l">Opus 5.5 + Robota-Harness</div></div>
-        <div class="seg" role="group" aria-label="Choose a system">
-          <button type="button" id="gs-0" data-k="0" aria-pressed="false">No harness</button>
-          <button type="button" id="gs-1" data-k="1" aria-pressed="false">Pre-training</button>
-          <button type="button" id="gs-2" data-k="2" aria-pressed="true">Robota-Harness</button>
-        </div>
       </div>
-      <div class="gc-stage"><canvas id="succgrid" role="img" aria-label="340 cubes show aggregate outcomes. Successes are 31 without harness, 131 before consolidation and 168 with Robota-Harness."></canvas><div class="lao" id="gc-ov"></div><div class="gc-tip" id="gc-tip"></div></div>
-      <p class="small">Aggregate successful episodes across 34 configurations. Each green cube represents one success.</p>
     </div>
-    <div style="margin-top:56px" class="rv"><h3 style="font-size:32px">See a few runs.</h3></div>
-    <div class="demo zoomin" style="text-align:left">
-      <video id="demo-v" controls muted playsinline loop data-auto preload="metadata"></video>
+    </div>
+  </div>
+</section><section class="band" id="demos"><div class="wrap"><div class="s-head rv"><h2>RoboDojo runs.</h2><p class="lede">The shared tools in action across tasks and backbones.</p></div>
+    <div class="demo" style="text-align:left">
+      <video data-media id="demo-v" controls muted playsinline loop data-auto preload="none"></video>
       <div class="meta"><h3 id="demo-t"></h3><div class="facts" id="demo-f"></div><p id="demo-d" style="color:var(--ink-2);font-size:16px"></p><div class="strip" id="demo-s"></div><p class="small">RoboDojo execution examples.</p></div>
     </div>
     <div class="thumbs rv" role="group" aria-label="Choose a demo" style="margin-top:18px">
@@ -1618,40 +1295,13 @@ footer .cite{max-width:900px;margin-inline:auto}
       <button type="button" id="d-pear" data-k="pear" aria-pressed="false"><img src="assets/pear_stack_L14_poster.png" alt="">PEAR stacks blocks</button>
     </div>
   </div>
-</section>
-
-<section class="band" id="results">
-  <div class="wrap">
-    <div class="s-head center rv"><h2>Results on RoboDojo.</h2><p class="lede">One shared strategy and library across 34 configurations for each harness setting.</p></div>
-    <div class="rprose rv"><p>The evaluation covers 27 tasks and seven randomized variants, with ten episodes per configuration. Success measures completed episodes. Task score also credits partial progress.</p><p>Without harness, each model uses PEAR’s prompt and end-effector action interface. The pretrained harness transfers directly from Opus 5.5 to PEAR and GPT-6.2 Astra. PEAR’s final Robota-Harness uses PEAR feedback during consolidation. GPT-6.2 Astra uses the Opus-consolidated harness directly.</p></div>
-    <div class="tw rv"><table id="rtab"><thead><tr><th>Model</th><th>Harness setting</th><th class="r">Success</th><th class="r">Task score</th></tr></thead><tbody>
-      <tr><td>Opus 5.5</td><td>Without harness</td><td class="r">9.1%</td><td class="r">0.117</td></tr>
-      <tr><td>Opus 5.5</td><td>Harness Pre-training</td><td class="r">38.5%</td><td class="r">0.485</td></tr>
-      <tr class="ours"><td>Opus 5.5</td><td>Robota-Harness</td><td class="r">49.4%</td><td class="r">0.549</td></tr>
-      <tr><td>GPT-6.2 Astra</td><td>Without harness</td><td class="r">40.0%</td><td class="r">0.474</td></tr>
-      <tr><td>GPT-6.2 Astra</td><td>Harness Pre-training</td><td class="r">48.5%</td><td class="r">0.563</td></tr>
-      <tr class="ours"><td>GPT-6.2 Astra</td><td>Robota-Harness</td><td class="r">65.3%</td><td class="r">0.717</td></tr>
-      <tr><td>PEAR</td><td>Without harness</td><td class="r">2.1%</td><td class="r">0.030</td></tr>
-      <tr><td>PEAR</td><td>Harness Pre-training</td><td class="r">16.8%</td><td class="r">0.212</td></tr>
-      <tr class="ours"><td>PEAR</td><td>Robota-Harness</td><td class="r">24.4%</td><td class="r">0.286</td></tr>
-    </tbody></table></div>
-    <p class="small" style="margin-top:16px"><a href="assets/robota-rsi-report.pdf#page=10">Report Tables 1 and 2</a> and <a href="assets/robota-rsi-report.pdf#page=15">Table 4</a>.</p>
-  </div>
-</section>
-
-<section class="band" id="faq"><div class="wrap"><div class="faq">
+</section><section class="band" id="faq"><div class="wrap"><div class="faq">
   <div class="faq-top rv"><h2>About the method.</h2><button type="button" class="pill" id="expand">Expand all</button></div>
-  <details><summary>How are Robota-RSI and Robota-Harness related?</summary><div class="a"><p>Robota-RSI is the framework that evolves harness instructions and tools using execution feedback. Shared pre-training and consolidation produce Robota-Harness. Post-training adapts copies of that harness to downstream tasks.</p></div></details>
-  <details><summary>What is shared across tasks?</summary><div class="a"><p>For each RoboDojo harness setting, all 34 configurations use one strategy and executable library. Task instructions and observations guide execution. On RoboWild, each task receives its own post-trained strategy while retaining the inherited tools.</p></div></details>
   <details><summary>What does the controller observe?</summary><div class="a"><p>Task text, RGB images, estimated depth and robot state. The without-harness baselines use PEAR’s original prompt and end-effector action interface with three RGB views and proprioception.</p></div></details>
-  <details><summary>How does consolidation reduce execution cost?</summary><div class="a"><p>Skills handle recurring tool sequences, checks and bounded recovery locally. On the 101 jointly successful Opus 5.5 layouts, mean output tokens fall from 18,046 to 5,846 even though controller decisions increase. Estimated model cost falls by 45.5%.</p></div></details>
   <details><summary>How were the RoboDojo configurations selected?</summary><div class="a"><p>The report retains 27 of 42 tasks after reviewing their physical settings. Seven randomized variants bring the panel to 34 configurations. Evaluation uses the original assets, physics and scoring.</p></div></details>
   <details><summary>How do the results relate to the official leaderboard?</summary><div class="a"><p>The system results come from our local evaluations. Report Table 1 also compares official Agent Track rates averaged over the same 34 configurations.</p></div></details>
-  <details><summary>Which backbones and platforms were evaluated?</summary><div class="a"><p>RoboDojo evaluations use Opus 5.5, GPT-6.2 Astra, PEAR and Kimi K3.1 Pro. LIBERO transfer uses Opus 5.5 and base Qwen3.8-27B. Opus 5.5 also performs task-specific post-training for RoboWild and the YAM robot demonstrations.</p></div></details>
-  <details><summary>What do the animations show?</summary><div class="a"><p>The animations illustrate tool execution and reported aggregate results. The videos show recorded executions.</p></div></details>
 </div></div></section>
-
-
+</main>
 <footer class="center">
   <div class="wrap">
     <img class="org-logo" src="assets/nvidia-combine-color.svg" alt="NVIDIA" onerror="this.remove()" style="height:56px;border:0;padding:0;margin:0 auto 18px">
@@ -1672,451 +1322,6 @@ footer .cite{max-width:900px;margin-inline:auto}
 }</pre></div>
   </div>
 </footer>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="r3d.js"></script>
-<script>
-(function(){
-  var hero=document.getElementById("top");if(!hero)return;
-  var REDUCE=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var tabs=[].slice.call(hero.querySelectorAll(".hd")),pz=hero.querySelector(".hpz"),cards=[].slice.call(hero.querySelectorAll(".hface"));
-  function c01(x){return x<0?0:x>1?1:x;}
-  var D=cards.map(function(el,i){return {vid:el.querySelector("video"),still:i===0?66:20,played:false};});
-  var cur=0,paused=false,run=false,raf=0,busy=false;
-  function play(v){var p=v.play();if(p&&p.catch)p.catch(function(){});}
-  function toStill(d){var v=d.vid,t=d.still;if(v.duration)t=Math.min(t,v.duration-.1);try{v.currentTime=t;}catch(e){}}
-  D.forEach(function(d,i){var v=d.vid;if(!v)return;v.loop=false;v.muted=true;
-    v.addEventListener("loadedmetadata",function(){v.playbackRate=1;if((REDUCE||i!==cur)&&!d.played)toStill(d);});
-    v.addEventListener("ended",function(){if(i!==cur||paused||REDUCE)return;go((cur+1)%D.length);});});
-  function label(){tabs.forEach(function(b,j){b.setAttribute("aria-selected",j===cur?"true":"false");b.tabIndex=j===cur?0:-1;
-      var f=b.querySelector(".pf");if(f)f.style.width=j===cur&&REDUCE?"100%":"0%";});
-    cards.forEach(function(c,j){c.classList.toggle("front",j===cur);c.classList.toggle("side",j!==cur);c.setAttribute("aria-hidden",j===cur?"false":"true");});}
-  function show(i){var oi=cur;if(i!==cur){D[oi].vid.pause();cards[i].classList.add("in");cards[oi].classList.add("out");
-      setTimeout(function(){cards[i].classList.remove("in");cards[oi].classList.remove("out");},1000);}
-    cur=i;var d=D[i],v=d.vid;label();if(v.preload!=="auto")v.preload="auto";d.played=!REDUCE;
-    if(REDUCE)toStill(d);else{try{v.currentTime=0;}catch(e){}if(run&&!paused)play(v);}}
-  function go(i){if(busy)return;busy=true;hero.classList.add("hswap");show(i);setTimeout(function(){hero.classList.remove("hswap");busy=false;},700);}
-  function frame(){raf=0;if(!run)return;var v=D[cur].vid,f=tabs[cur]&&tabs[cur].querySelector(".pf");
-    if(f&&v.duration)f.style.width=(c01(v.currentTime/v.duration)*100).toFixed(2)+"%";raf=requestAnimationFrame(frame);}
-  function setRun(on){if(REDUCE)on=false;if(on===run)return;run=on;var v=D[cur].vid;
-    if(on){if(!paused&&!v.ended)play(v);if(!raf)raf=requestAnimationFrame(frame);}else v.pause();}
-  function pick(j){paused=false;if(pz){pz.classList.remove("paused");pz.setAttribute("aria-label","Pause demos");}
-    if(j===cur){var v=D[j].vid;try{v.currentTime=0;}catch(e){}if(run)play(v);return;}go(j);}
-  if(pz)pz.addEventListener("click",function(){paused=!paused;pz.classList.toggle("paused",paused);pz.setAttribute("aria-label",paused?"Play demos":"Pause demos");
-    var v=D[cur].vid;if(paused)v.pause();else if(v.ended)go((cur+1)%D.length);else if(run)play(v);});
-  tabs.forEach(function(b,j){b.addEventListener("click",function(){pick(j);});
-    b.addEventListener("keydown",function(e){if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;e.preventDefault();var k=(j+(e.key==="ArrowRight"?1:D.length-1))%D.length;tabs[k].focus();pick(k);});});
-  cards.forEach(function(c,j){c.addEventListener("click",function(){if(j!==cur)pick(j);});});
-  function onScreen(){var r=hero.getBoundingClientRect(),h=window.innerHeight||document.documentElement.clientHeight||0;return r.height>0&&r.bottom>0&&(h===0||r.top<h);}
-  function check(){setRun(onScreen()&&!document.hidden);}
-  label();if(REDUCE)D.forEach(function(d){if(d.vid.readyState>=1)toStill(d);});
-  if("IntersectionObserver" in window)new IntersectionObserver(check,{threshold:[0,.05]}).observe(hero);
-  document.addEventListener("visibilitychange",check);window.addEventListener("scroll",check,{passive:true});window.addEventListener("load",check);
-  setInterval(check,1000);setRun(!document.hidden);
-})();
-</script>
-<script>
-(function(){
-  var REDUCE=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var HOOKS={};
-
-  function countUp(el){
-    var txt=el.getAttribute("data-final")||el.textContent;el.setAttribute("data-final",txt);
-    var m=txt.match(/\d[\d,]*(\.\d+)?/);if(!m)return;
-    var raw=m[0],dec=m[1]?m[1].length-1:0,comma=raw.indexOf(",")>=0,target=parseFloat(raw.replace(/,/g,""));
-    var pre=txt.slice(0,m.index),post=txt.slice(m.index+raw.length);
-    function fmt(v){var s=v.toFixed(dec);if(comma){var p=s.split(".");s=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,",")+(p[1]?"."+p[1]:"");}return pre+s+post;}
-    var t0=performance.now(),D=1300;
-    function tick(now){var k=Math.max(0,Math.min(1,(now-t0)/D)),e=1-Math.pow(1-k,3);el.textContent=fmt(target*e);if(k<1)requestAnimationFrame(tick);else el.textContent=txt;}
-    requestAnimationFrame(tick);
-  }
-
-  var io=null;
-  if(!REDUCE&&"IntersectionObserver" in window){
-    document.documentElement.classList.add("anim");
-    io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;el.classList.add("in");io.unobserve(el);
-      var cs=el.querySelectorAll(".cnt");if(el.classList.contains("cnt"))countUp(el);cs.forEach(countUp);
-      var h=el.getAttribute("data-hook");if(h&&HOOKS[h])HOOKS[h]();});},{threshold:.14,rootMargin:"0px 0px -6% 0px"});
-  }
-  function observe(root){if(!io)return;(root||document).querySelectorAll(".rv:not(.in)").forEach(function(el){io.observe(el);});}
-
-  var rail=document.getElementById("rail"),dotRoot=document.getElementById("rail-dots"),prev=document.getElementById("rail-prev"),next=document.getElementById("rail-next"),snapPoints=[];
-  function railPosition(){var x=rail.scrollLeft,nearest=0;snapPoints.forEach(function(p,i){if(Math.abs(p-x)<Math.abs(snapPoints[nearest]-x))nearest=i;});return nearest;}
-  function paintRail(){var active=railPosition(),max=rail.scrollWidth-rail.clientWidth;prev.disabled=rail.scrollLeft<2;next.disabled=rail.scrollLeft>max-2;dotRoot.querySelectorAll("i").forEach(function(d,i){d.classList.toggle("on",i===active);});}
-  function sizeRail(){var cards=rail.querySelectorAll(".hl"),max=rail.scrollWidth-rail.clientWidth,origin=cards[0].offsetLeft;snapPoints=[];cards.forEach(function(c){var x=Math.min(max,c.offsetLeft-origin);if(!snapPoints.length||Math.abs(x-snapPoints[snapPoints.length-1])>2)snapPoints.push(x);});dotRoot.innerHTML=snapPoints.map(function(){return "<i></i>";}).join("");paintRail();}
-  function moveRail(direction){var i=Math.max(0,Math.min(snapPoints.length-1,railPosition()+direction));rail.scrollTo({left:snapPoints[i],behavior:REDUCE?"instant":"smooth"});}
-  prev.addEventListener("click",function(){moveRail(-1);});next.addEventListener("click",function(){moveRail(1);});
-  rail.addEventListener("scroll",paintRail,{passive:true});
-  rail.addEventListener("keydown",function(e){if(e.target!==rail)return;if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();moveRail(e.key==="ArrowLeft"?-1:1);}});
-  window.addEventListener("resize",sizeRail);sizeRail();
-
-  var G=[["Open",13.3],["Generalization",10.0],["Generalization (random)",-1.4],["Precision",8.0],["Long-Horizon",30.0],["Memory",10.0]];
-  document.getElementById("gbars").innerHTML=G.map(function(r,i){
-    var negative=r[1]<0, size=Math.abs(r[1])/30*80;
-    return '<div class="gbar"><div class="lab">'+r[0]+'</div><div class="tr"><div class="row"><span class="b rh grow-x" style="width:'+size+'%;background:'+(negative?'var(--down)':'var(--fb-g)')+';--d:'+(i*.07)+'s"></span><span>'+(negative?'−':'+')+Math.abs(r[1]).toFixed(1)+' pp</span></div></div></div>';
-  }).join("");
-
-  var D={
-    ttt:{t:"Play Tic Tac Toe",v:"assets/ttt_L12.mp4",p:"assets/ttt_L12_poster.png",f:["Opus 5.5","Robota-Harness"],
-      d:"Shared tools localize, pick and place the pieces.",
-      s:["locate","pick","place","home","wait","pick","place","home","wait","pick","place","home","wait","pick","place","home","wait","pick","place"]},
-    kong:{t:"Make Kong",v:"assets/kong_r5_L13.mp4",p:"assets/kong_r5_L13_poster.png",f:["Opus 5.5","Robota-Harness"],
-      d:"Wait for the discard, read the row, tip three tiles face up, then stand a fourth with stand_up: a mid-air hand-over between the arms, paused once for the model to check the print.",
-      s:["wait","row_views","tip_over","tip_over","tip_over","home","pick","stand_up","stand_up"]},
-    pear:{t:"Stack Blocks with PEAR",v:"assets/pear_stack_L14.mp4",p:"assets/pear_stack_L14_poster.png",f:["PEAR","Robota-Harness"],
-      d:"PEAR uses shared manipulation tools to stack blocks.",
-      s:["pick","place","pick","place","place","pick","pick","home","pick","place","home"]}
-  };
-  var dv=document.getElementById("demo-v");
-  function setDemo(k,first){var x=D[k];
-    function apply(){dv.src=x.v;dv.poster=x.p;dv.classList.remove("fade");
-      document.getElementById("demo-t").textContent=x.t;
-      document.getElementById("demo-f").innerHTML=x.f.map(function(s){return "<span>"+s+"</span>";}).join("");
-      document.getElementById("demo-d").textContent=x.d;
-      document.getElementById("demo-s").innerHTML=x.s.map(function(s){return '<span class="'+(/^(pick|place|tip_over|stand_up)$/.test(s)?"k":"")+'">'+s+"</span>";}).join("");}
-    if(first||REDUCE)apply();else{dv.classList.add("fade");setTimeout(apply,220);}
-    document.querySelectorAll('[id^="d-"]').forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-k")===k?"true":"false");});}
-  document.querySelectorAll('[id^="d-"]').forEach(function(b){b.addEventListener("click",function(){setDemo(b.getAttribute("data-k"));});});
-  setDemo("ttt",true);
-
-  var GR=["Open","Generalization","Generalization (random)","Precision","Long-Horizon","Memory"];
-  var OP=[[0, "Align blocks"], [0, "Classify objects by language"], [0, "Pick from conveyor by image"], [0, "Solve equation"], [0, "Stack blocks by language"], [0, "Store tools in toolbox"], [1, "Arrange largest number"], [1, "Hang mugs"], [1, "Make toast"], [1, "Pack objects into box"], [1, "Sort nesting dolls by size"], [1, "Stack blocks"], [1, "Stack bowls"], [2, "Arrange largest number"], [2, "Hang mugs"], [2, "Make toast"], [2, "Pack objects into box"], [2, "Sort nesting dolls by size"], [2, "Stack blocks"], [2, "Stack bowls"], [3, "Build tower"], [3, "Fasten screws"], [3, "Insert tubes"], [3, "Play xylophone"], [3, "Pour balls into vase"], [4, "Classify objects"], [4, "Make kong"], [4, "Organize table"], [4, "Play stacking toy"], [4, "Play tic tac toe"], [5, "Imitate sorting sequence"], [5, "Match and pick from conveyor"], [5, "Press by number"], [5, "Swap blocks"]];
-
-  (function(){var svg=document.getElementById("unisvg");if(!svg)return;
-    var cx=320,cy=210,R=158,PT=[],slots=OP.length+GR.length,step=2*Math.PI/slots,out="",slot=0,gi=-1,labels=[];
-    out+='<circle class="orbit" cx="'+cx+'" cy="'+cy+'" r="74"/><circle class="hubring" cx="'+cx+'" cy="'+cy+'" r="58"/><circle class="hubring b" cx="'+cx+'" cy="'+cy+'" r="58"/>';
-    OP.forEach(function(r,i){if(r[0]!==gi){if(gi>=0)slot++;gi=r[0];labels.push({g:gi,a0:slot});}
-      var a=-Math.PI/2+slot*step,x=cx+R*Math.cos(a),y=cy+R*Math.sin(a),x0=cx+60*Math.cos(a),y0=cy+60*Math.sin(a),len=(R-66).toFixed(1);
-      out+='<line class="spk" x1="'+x0.toFixed(1)+'" y1="'+y0.toFixed(1)+'" x2="'+(cx+(R-7)*Math.cos(a)).toFixed(1)+'" y2="'+(cy+(R-7)*Math.sin(a)).toFixed(1)+'" style="--i:'+i+';--len:'+len+';stroke-dasharray:'+len+'"/>';
-      PT.push([x0,y0,cx+(R-7)*Math.cos(a),cy+(R-7)*Math.sin(a)]);out+='<circle class="pls" r="4.5" cx="'+x0.toFixed(1)+'" cy="'+y0.toFixed(1)+'"/>';out+='<circle class="tdot" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="7"><title>'+r[1]+(r[0]===2?' (random)':'')+' · '+GR[r[0]]+'</title></circle>';
-      labels[labels.length-1].a1=slot;slot++;});
-    labels.forEach(function(L){var a=-Math.PI/2+((L.a0+L.a1)/2)*step,x=cx+(R+34)*Math.cos(a),y=cy+(R+34)*Math.sin(a),anc=Math.cos(a)>.25?"start":(Math.cos(a)<-.25?"end":"middle");
-      out+='<text class="ulab" x="'+x.toFixed(1)+'" y="'+(y+4).toFixed(1)+'" text-anchor="'+anc+'">'+GR[L.g]+'</text>';});
-    out+='<circle class="hub" cx="'+cx+'" cy="'+cy+'" r="58"/><text class="hubt" x="'+cx+'" y="'+(cy-4)+'" text-anchor="middle" font-size="22">One</text><text class="hubt" x="'+cx+'" y="'+(cy+18)+'" text-anchor="middle" font-size="15">harness</text>';
-    svg.innerHTML=out;
-    var pl=svg.querySelectorAll(".pls"),td=svg.querySelectorAll(".tdot"),n=PT.length,PER=3.4,TR=.75,t=0,run=false,last=0;
-    function fr(now){if(!run)return;var d=Math.min(.05,(now-last)/1000);last=now;t+=d;
-      for(var i=0;i<n;i++){var ph=((t-i*PER/n)%PER+PER)%PER,q=PT[i];
-        if(ph<TR){var k=ph/TR,e=k*k*(3-2*k);pl[i].setAttribute("cx",(q[0]+(q[2]-q[0])*e).toFixed(1));pl[i].setAttribute("cy",(q[1]+(q[3]-q[1])*e).toFixed(1));pl[i].style.opacity=1;}
-        else pl[i].style.opacity=0;
-        var hit=ph>=TR&&ph<TR+.6;if(hit!==td[i]._h){td[i]._h=hit;td[i].classList.toggle("hit",hit);}}
-      requestAnimationFrame(fr);}
-    if(!REDUCE&&"IntersectionObserver" in window)new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v&&!run){run=true;last=performance.now();requestAnimationFrame(fr);}else if(!v)run=false;},{threshold:.15}).observe(svg);
-  })();
-
-
-  function renderWild(){var el=document.getElementById("wildchart");if(!el)return;
-    var X=Array.from({length:31},function(_,i){return i;});
-    var WL=[{n:"From scratch",c:"#6b6b6b",d:"6 5",v:[0.166975, 0.17687, 0.218535, 0.2338125, 0.30048, 0.31159000000000003, 0.3143675, 0.3341575, 0.3341575, 0.33572, 0.355515, 0.3638475, 0.3638475, 0.3638475, 0.3638475, 0.36612, 0.36612, 0.39112, 0.394245, 0.394245, 0.394245, 0.4025775, 0.4025775, 0.40414, 0.40414, 0.4124725, 0.4124725, 0.4124725, 0.4124725, 0.4124725, 0.4124725]},
-            {n:"Harness Pre-training",c:"var(--s-pre)",d:"",v:[0.1293375, 0.1954825, 0.30798000000000003, 0.328815, 0.328815, 0.3371475, 0.3371475, 0.3477525, 0.3732725, 0.37796, 0.383515, 0.4038275, 0.4038275, 0.41664, 0.436535, 0.441535, 0.45039, 0.45872250000000003, 0.45872250000000003, 0.45872250000000003, 0.45872250000000003, 0.45872250000000003, 0.45872250000000003, 0.460995, 0.460995, 0.460995, 0.460995, 0.460995, 0.4632675, 0.4632675, 0.4632675]},
-            {n:"Robota-Harness",c:"var(--fb-g)",d:"",v:[0.1664875, 0.26406, 0.4145775, 0.46077, 0.48993749999999997, 0.50296, 0.5187575, 0.5187575, 0.5187575, 0.5187575, 0.52032, 0.52032, 0.5494875, 0.5494875, 0.566155, 0.6300475, 0.63005, 0.63005, 0.6323225, 0.640655, 0.640655, 0.6429275, 0.6429275, 0.6429275, 0.665145, 0.665145, 0.665145, 0.665145, 0.6818175, 0.6818175, 0.6818175]}];
-    var W=Math.max(220,el.clientWidth||640),H=W<420?280:320,L=34,Rm=52,T=14,B=40,sx=function(x){return L+(W-L-Rm)*x/30;},sy=function(y){return T+(H-T-B)*(1-y/0.75);};
-    function smooth(P){var n=P.length,d=[],m=[],i;for(i=0;i<n-1;i++)d[i]=(P[i+1][1]-P[i][1])/(P[i+1][0]-P[i][0]);
-      m[0]=d[0];m[n-1]=d[n-2];for(i=1;i<n-1;i++)m[i]=d[i-1]*d[i]<=0?0:(d[i-1]+d[i])/2;
-      for(i=0;i<n-1;i++){if(d[i]===0){m[i]=m[i+1]=0;continue;}var a=m[i]/d[i],b=m[i+1]/d[i],q=a*a+b*b;if(q>9){var t=3/Math.sqrt(q);m[i]=t*a*d[i];m[i+1]=t*b*d[i];}}
-      var p="M"+P[0][0].toFixed(1)+","+P[0][1].toFixed(1);
-      for(i=0;i<n-1;i++){var h=(P[i+1][0]-P[i][0])/3;p+=" C"+(P[i][0]+h).toFixed(1)+","+(P[i][1]+m[i]*h).toFixed(1)+" "+(P[i+1][0]-h).toFixed(1)+","+(P[i+1][1]-m[i+1]*h).toFixed(1)+" "+P[i+1][0].toFixed(1)+","+P[i+1][1].toFixed(1);}
-      return p;}
-    var s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Mean best development progress against RSI steps: from scratch ends at 0.412, from Harness Pre-training at 0.463, from Robota-Harness at 0.682"><defs><clipPath id="wclip"><rect id="wclipr" x="0" y="0" width="'+W+'" height="'+H+'"/></clipPath></defs>';
-    [0,.2,.4,.6].forEach(function(y){s+='<line x1="'+L+'" x2="'+(W-Rm)+'" y1="'+sy(y)+'" y2="'+sy(y)+'" stroke="var(--fb-line)" stroke-width="1"/><text x="'+(L-8)+'" y="'+(sy(y)+4)+'" text-anchor="end" font-size="11" fill="var(--fb-muted)">'+y.toFixed(1)+'</text>';});
-    [0,5,10,15,20,25,30].forEach(function(x){s+='<text x="'+sx(x)+'" y="'+(H-B+20)+'" text-anchor="middle" font-size="11" fill="var(--fb-muted)">'+x+'</text>';});
-    s+='<text x="'+((L+W-Rm)/2)+'" y="'+(H-4)+'" text-anchor="middle" font-size="11" fill="var(--fb-muted)">RSI steps</text><g clip-path="url(#wclip)">';
-    WL.forEach(function(w){
-      var p=X.map(function(x,i){return (i?"L":"M")+sx(x).toFixed(1)+","+sy(w.v[i]).toFixed(1);}).join(" ");
-      s+='<path d="'+p+'" fill="none" stroke="'+w.c+'" stroke-width="'+(w.n==="Robota-Harness"?3:2)+'" stroke-dasharray="'+w.d+'" stroke-linejoin="round" stroke-linecap="round"/>';
-      [0,6,12,18,24,30].forEach(function(i){s+='<circle cx="'+sx(X[i])+'" cy="'+sy(w.v[i])+'" r="4" fill="'+w.c+'" stroke="var(--fb-card)" stroke-width="2"><title>'+w.n+', '+X[i]+' RSI steps: '+w.v[i].toFixed(3)+'</title></circle>';});
-      s+='<text x="'+(sx(30)+10)+'" y="'+(sy(w.v[30])+4)+'" font-size="12" fill="var(--fb-ink-2)">'+w.v[30].toFixed(3)+'</text>';
-    });
-    el.innerHTML=s+'</g></svg>';
-    HOOKS.wild=function(){var r=document.getElementById("wclipr");if(!r)return;var t0=performance.now(),D=1600;
-      function tick(now){var k=Math.max(0,Math.min(1,(now-t0)/D)),e=1-Math.pow(1-k,3);r.setAttribute("width",(W*e).toFixed(1));if(k<1)requestAnimationFrame(tick);}
-      r.setAttribute("width","0");requestAnimationFrame(tick);};
-  }
-  renderWild();window.addEventListener("resize",renderWild);
-
-  var PAIRS={
-    t3:{note:"Execution examples for placing an object in a drawer.",o:"assets/libero/final/ours_t3_r10.mp4",a:"assets/libero/final/opus_t3_r10.mp4",ok:[null,null]},
-    t9:{note:"Execution examples for placing an object in a microwave.",o:"assets/libero/final/ours_t9_r10.mp4",a:"assets/libero/final/opus_t9_r10.mp4",ok:[null,null]}
-  };
-  var vo=document.getElementById("pv-ours"),va=document.getElementById("pv-opus");
-  function setPair(k){var p=PAIRS[k];vo.src=p.o;va.closest("figure").hidden=!p.a;if(p.a)va.src=p.a;else{va.removeAttribute("src");va.load();}document.getElementById("pair-note").textContent=p.note;
-    [["pc-ours",p.ok[0]],["pc-opus",p.ok[1]]].forEach(function(x){if(x[1]===null)return;var e=document.getElementById(x[0]);e.textContent=x[1]?"success":"failure";e.className=x[1]?"ok":"no";});
-    document.querySelectorAll(".pairbar button").forEach(function(b){var on=b.getAttribute("data-k")===k;b.setAttribute("aria-pressed",on?"true":"false");b.classList.toggle("fill",on);});}
-  document.querySelectorAll(".pairbar button").forEach(function(b){b.addEventListener("click",function(){setPair(b.getAttribute("data-k"));});});
-  setPair("t3");
-
-  (function(){var root=document.getElementById("patterns");if(!root)return;root.classList.add("anim");
-    var tabs=[].slice.call(root.querySelectorAll(".pat-tabs button")),pans=[].slice.call(root.querySelectorAll(".pat")),cur=0;
-    function show(i){cur=i;tabs.forEach(function(b,j){b.setAttribute("aria-selected",j===i?"true":"false");b.tabIndex=j===i?0:-1;});
-      pans.forEach(function(p,j){var on=j===i;p.hidden=!on;p.classList.toggle("on",on);p.classList.remove("play");if(on){void p.offsetWidth;p.classList.add("play");}});}
-    tabs.forEach(function(b,j){b.addEventListener("click",function(){show(j);});
-      b.addEventListener("keydown",function(e){if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;e.preventDefault();var k=(j+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;tabs[k].focus();show(k);});});
-    if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){show(cur);io.disconnect();}},{threshold:.3});io.observe(root);}else show(0);
-  })();
-
-  var ex=document.getElementById("expand");
-  ex.addEventListener("click",function(){var open=ex.textContent==="Expand all";document.querySelectorAll("#faq details").forEach(function(d){d.open=open;});ex.textContent=open?"Collapse all":"Expand all";});
-
-  observe();
-
-  if(!window.__r3dOK){
-    document.querySelectorAll("canvas.la").forEach(function(c){c.style.display="none";var o=c.parentNode.querySelector(".lao");o.style.position="static";var d=document.createElement("div");d.className="lal fb";d.textContent=c.getAttribute("data-fb");o.appendChild(d);c.parentNode.style.minHeight="200px";});
-    var gs=document.querySelector(".gc-stage");if(gs)gs.style.display="none";
-    ["cmp","cmp-play"].forEach(function(id){var e=document.getElementById(id);if(e)e.style.display="none";});
-    var gn=document.getElementById("gc-n");if(gn)gn.textContent="168";
-  }
-
-  (function(){var cards=document.querySelectorAll("#pipe .stagecard"),i=0,tm=null;if(!cards.length)return;
-    function tick(){cards.forEach(function(c,j){c.classList.toggle("on",j===i);});i=(i+1)%cards.length;}
-    if(REDUCE||!("IntersectionObserver" in window))return;
-    new IntersectionObserver(function(es){if(es[0].isIntersecting){if(!tm){tick();tm=setInterval(tick,2600);}}else if(tm){clearInterval(tm);tm=null;}},{threshold:.25}).observe(document.getElementById("pipe"));})();
-
-  (function(){var wall=document.getElementById("filmwall");if(!wall)return;
-    var SRC=[["assets/kong_r5_L13.mp4","Make Kong · Opus 5.5"],["assets/ttt_L12.mp4","Tic-Tac-Toe · Opus 5.5"],["assets/libero/ours_t4_r0.mp4","LIBERO · two mugs"],
-      ["assets/pear_stack_L14.mp4","Stack Blocks · PEAR"],["assets/libero/ours_t9_r2.mp4","LIBERO · microwave"],["assets/libero/ours_t3_r1.mp4","LIBERO · drawer"]];
-    var hold=document.createElement("div");hold.style.cssText="position:absolute;left:0;top:0;width:2px;height:2px;overflow:hidden;opacity:0;pointer-events:none";wall.parentNode.appendChild(hold);
-    var V=SRC.map(function(s){var v=document.createElement("video");v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("muted","");v.preload="auto";v.src=s[0];hold.appendChild(v);return {v:v,lb:s[1]};});
-    var small=window.matchMedia&&matchMedia("(max-width:640px)").matches,NR=small?6:9,FPS=small?10:15,SC=.7,GAP=10,rows=[];
-    for(var r=0;r<NR;r++){var d=document.createElement("div");d.className="frow"+(r%2?" rev":"");var c=document.createElement("canvas");d.appendChild(c);wall.appendChild(d);
-      rows.push({d:d,c:c,ctx:c.getContext("2d"),seq:[],len:0,h:0,spd:18+((r*7)%5)*5,r:r});}
-    function asp(i){var v=V[i].v;return (v.videoWidth&&v.videoHeight)?v.videoWidth/v.videoHeight:4/3;}
-    function rr(ctx,x,y,w,h,q){ctx.beginPath();ctx.moveTo(x+q,y);ctx.arcTo(x+w,y,x+w,y+h,q);ctx.arcTo(x+w,y+h,x,y+h,q);ctx.arcTo(x,y+h,x,y,q);ctx.arcTo(x,y,x+w,y,q);ctx.closePath();}
-    function layout(){var cw=wall.clientWidth;rows.forEach(function(R){var h=R.d.clientHeight;if(!h||!cw)return;R.h=h;var seq=[],len=0,j=0;
-        while((len<cw*1.05||seq.length<4)&&j<80){var i=(R.r*5+j*3+(R.r%2?4:0))%V.length;seq.push(i);len+=h*asp(i)+GAP;j++;}
-        R.seq=seq;R.len=len;R.c.width=Math.round(2*len*SC);R.c.height=Math.round(h*SC);R.c.style.width=(2*len)+"px";R.c.style.height=h+"px";
-        R.c.style.animationDuration=(len/R.spd).toFixed(1)+"s";R.c.style.animationDelay=(-((R.r*13)%17))+"s";R.wl={};});paint();}
-    function paint(){rows.forEach(function(R){if(!R.len)return;var ctx=R.ctx,h=R.h*SC,g=GAP*SC,x=0,L=Math.round(R.len*SC);ctx.clearRect(0,0,R.c.width,R.c.height);
-        ctx.font=(10*SC)+'px "JetBrains Mono", ui-monospace, monospace';ctx.textBaseline="middle";
-        R.seq.forEach(function(i){var w=h*asp(i),v=V[i].v;ctx.save();rr(ctx,x,0,w,h,8*SC);ctx.clip();
-          if(v.readyState>=2)ctx.drawImage(v,x,0,w,h);else{ctx.fillStyle="#141414";ctx.fillRect(x,0,w,h);}ctx.restore();
-          var lb=V[i].lb,lw=R.wl[lb]||(R.wl[lb]=ctx.measureText(lb).width);ctx.fillStyle="rgba(0,0,0,.6)";rr(ctx,x+8*SC,h-26*SC,lw+26*SC,18*SC,9*SC);ctx.fill();
-          ctx.fillStyle="#76B900";ctx.beginPath();ctx.arc(x+17*SC,h-17*SC,3*SC,0,7);ctx.fill();ctx.fillStyle="#fff";ctx.fillText(lb,x+25*SC,h-17*SC);x+=w+g;});
-        ctx.drawImage(R.c,0,0,L,R.c.height,L,0,L,R.c.height);});}
-    var run=false,lastP=0,seen=false;
-    function tick(now){if(!run)return;if(now-lastP>=1000/FPS){lastP=now;paint();}requestAnimationFrame(tick);}
-    function setRun(on){if(on&&!run){run=true;wall.classList.remove("paused");V.forEach(function(o){var p=o.v.play();if(p&&p.catch)p.catch(function(){});});requestAnimationFrame(tick);}
-      else if(!on&&run){run=false;wall.classList.add("paused");V.forEach(function(o){o.v.pause();});}}
-    var ready=0,laid=false;function go(){if(laid)return;laid=true;layout();
-      if(REDUCE){V.forEach(function(o){o.v.addEventListener("loadeddata",paint);});return;}
-      if("IntersectionObserver" in window){new IntersectionObserver(function(es){seen=es[0].isIntersecting;setRun(seen&&!document.hidden);},{threshold:.05}).observe(wall.parentNode);
-        document.addEventListener("visibilitychange",function(){setRun(seen&&!document.hidden);});}else setRun(true);}
-    V.forEach(function(o){o.v.addEventListener("loadedmetadata",function(){if(++ready>=V.length)go();},{once:true});});setTimeout(go,1500);
-    var rt;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){if(laid)layout();},200);});})();
-
-  var zs=document.querySelectorAll(".zoomin"),zq=false;
-  function paintZoom(){zq=false;if(REDUCE)return;var vh=window.innerHeight;
-    zs.forEach(function(el){var r=el.getBoundingClientRect(),p=Math.max(0,Math.min(1,(vh-r.top)/(vh*.85)));el.style.transform="scale("+(0.88+0.12*p).toFixed(4)+")";});}
-  window.addEventListener("scroll",function(){if(!zq){zq=true;requestAnimationFrame(paintZoom);}},{passive:true});
-  window.addEventListener("resize",paintZoom);paintZoom();
-
-  var hv=document.getElementById("heroV");
-  if(hv){if(REDUCE){hv.removeAttribute("autoplay");hv.pause();hv.setAttribute("controls","");}
-    else if("IntersectionObserver" in window){new IntersectionObserver(function(es){if(es[0].isIntersecting){var p=hv.play();if(p&&p.catch)p.catch(function(){});}else hv.pause();},{threshold:.1}).observe(hv);}}
-
-  (function(){
-    if(window.__arm3d)return;
-    var cv=document.getElementById("arm");if(!cv||!cv.getContext)return;
-    var ctx=cv.getContext("2d");
-    var W=760,H=400,TB=90,L1=170,L2=160,G=46,PI=Math.PI;
-    var SH={L:{x:110,y:150},R:{x:650,y:150}};
-    var HOME={L:{x:190,y:290,a:0,w:56},R:{x:570,y:290,a:0,w:56}};
-    var C={},s=1;
-    function colors(){var cs=getComputedStyle(document.documentElement);function v(n){return cs.getPropertyValue(n).trim();}
-      C={ink:v("--ink"),ink2:v("--ink-2"),muted:v("--muted"),line:v("--line"),band:v("--band"),card:v("--card"),g:v("--g"),gt:v("--g-text"),
-         onG:v("--on-g"),arm:v("--arm"),edge:v("--arm-edge"),a:v("--obj-a"),b:v("--obj-b"),soft:v("--g-soft"),none:v("--s-none")};}
-    function size(){var dpr=Math.min(2,window.devicePixelRatio||1),w=cv.clientWidth||700;cv.width=Math.round(w*dpr);cv.height=Math.round(w*H/W*dpr);s=cv.width/W;}
-    function X(x){return x*s;} function Y(y){return (H-y)*s;}
-    function ease(k){return k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;}
-    function lerp(a,b,k){return {x:a.x+(b.x-a.x)*k,y:a.y+(b.y-a.y)*k,a:a.a+(b.a-a.a)*k,w:a.w+(b.w-a.w)*k};}
-    function cp(p){return {x:p.x,y:p.y,a:p.a,w:p.w};}
-    function ik(sh,wx,wy){
-      var dx=wx-sh.x,dy=wy-sh.y,d=Math.hypot(dx,dy),dmax=L1+L2-1,dmin=Math.abs(L1-L2)+2;
-      if(d>dmax){dx*=dmax/d;dy*=dmax/d;d=dmax;} if(d<dmin){dx*=dmin/d;dy*=dmin/d;d=dmin;}
-      var c2=(d*d-L1*L1-L2*L2)/(2*L1*L2),q=Math.acos(Math.max(-1,Math.min(1,c2))),phi=Math.atan2(dy,dx),best=null;
-      [q,-q].forEach(function(q2){var q1=phi-Math.atan2(L2*Math.sin(q2),L1+L2*Math.cos(q2)),ex=sh.x+L1*Math.cos(q1),ey=sh.y+L1*Math.sin(q1);
-        if(!best||ey>best.ey)best={ex:ex,ey:ey,wx:sh.x+dx,wy:sh.y+dy};});
-      return best;
-    }
-    function rr(x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h);}
-    function box(cx,cy,w,h,th,fill,stroke,dash){ctx.save();ctx.translate(X(cx),Y(cy));ctx.rotate(-th);rr(-w/2*s,-h/2*s,w*s,h*s,Math.min(5,w/3,h/3)*s);
-      if(fill){ctx.fillStyle=fill;ctx.fill();} if(stroke){ctx.setLineDash(dash?dash.map(function(d){return d*s;}):[]);ctx.lineWidth=1.5*s;ctx.strokeStyle=stroke;ctx.stroke();ctx.setLineDash([]);} ctx.restore();}
-    function seg(x1,y1,x2,y2,wd,fill){ctx.lineCap="round";ctx.beginPath();ctx.moveTo(X(x1),Y(y1));ctx.lineTo(X(x2),Y(y2));ctx.strokeStyle=C.edge;ctx.lineWidth=(wd+3)*s;ctx.stroke();ctx.strokeStyle=fill;ctx.lineWidth=wd*s;ctx.stroke();}
-    function joint(x,y,r,fill){ctx.beginPath();ctx.arc(X(x),Y(y),r*s,0,7);ctx.fillStyle=fill;ctx.fill();ctx.lineWidth=1.5*s;ctx.strokeStyle=C.edge;ctx.stroke();}
-    function font(px,w){ctx.font=(w||500)+" "+(px*s).toFixed(1)+'px "JetBrains Mono", ui-monospace, monospace';}
-    function label(x,y,t,col,left){font(12);var tw=ctx.measureText(t).width,pad=6*s,bx=left?X(x):X(x)-tw/2-pad,by=Y(y)-10*s;
-      rr(bx,by,tw+2*pad,20*s,6*s);ctx.fillStyle=C.card;ctx.fill();ctx.lineWidth=1*s;ctx.strokeStyle=C.line;ctx.stroke();
-      ctx.fillStyle=col||C.ink2;ctx.textBaseline="middle";ctx.textAlign="left";ctx.fillText(t,bx+pad,by+10*s);}
-    function drawArm(k,P,alpha,active){
-      var sh=SH[k],g={x:Math.sin(P.a),y:-Math.cos(P.a)},p={x:Math.cos(P.a),y:Math.sin(P.a)},q=ik(sh,P.x-G*g.x,P.y-G*g.y);
-      ctx.globalAlpha=alpha;
-      seg(sh.x,sh.y,q.ex,q.ey,18,C.arm);seg(q.ex,q.ey,q.wx,q.wy,14,C.arm);
-      var bx=q.wx+16*g.x,by=q.wy+16*g.y,hw=Math.max(34,P.w+14);
-      box(q.wx+8*g.x,q.wy+8*g.y,hw,16,P.a,C.arm,C.edge);
-      [-1,1].forEach(function(sg){var off=sg*(P.w/2+3);box(bx+off*p.x+15*g.x,by+off*p.y+15*g.y,6,30,P.a,C.edge,null);});
-      joint(sh.x,sh.y,11,C.arm);joint(q.ex,q.ey,9,active?C.g:C.arm);joint(q.wx,q.wy,7,C.arm);
-      ctx.globalAlpha=1;
-    }
-    function bb(o){var c=Math.abs(Math.cos(o.th)),sn=Math.abs(Math.sin(o.th));return {hw:o.w/2*c+o.h/2*sn,hh:o.w/2*sn+o.h/2*c};}
-
-    var O={},arms={L:cp(HOME.L),R:cp(HOME.R)},from={},ov=[],time=0,st=0,si=-1,scene=null,key="carry",loop=true,typedN=-1;
-    var btn={dy:0,count:0,latch:false,lit:false};
-    function attach(k,a){var o=O[k],P=arms[a],dx=o.x-P.x,dy=o.y-P.y,c=Math.cos(-P.a),sn=Math.sin(-P.a);o.att={arm:a,rx:dx*c-dy*sn,ry:dx*sn+dy*c,rth:o.th-P.a};}
-    function detach(k){O[k].att=null;}
-    function follow(){for(var k in O){var o=O[k];if(!o.att)continue;var P=arms[o.att.arm],c=Math.cos(P.a),sn=Math.sin(P.a);
-      o.x=P.x+o.att.rx*c-o.att.ry*sn;o.y=P.y+o.att.rx*sn+o.att.ry*c;o.th=P.a+o.att.rth;}}
-    var Q=PI/4,HALF=PI/2;
-    var SC={
-      carry:{call:'carry("dark block", onto="grey block")',res:"ok · on the grey block",
-        stages:[["locate","masks + depth → 3-D body"],["check","dry run: the path is reachable"],["grasp","object held after the test lift"],["place","set down on the support"],["verify","measured: on target"]],
-        objs:function(){return {B:{x:390,y:TB+18,w:64,h:36,th:0,f:"b"},A:{x:250,y:TB+20,w:40,h:40,th:0,f:"a"}};},
-        steps:[
-          {d:1.2,call:1},
-          {d:1.2,stage:0,ov:[{t:"loc",o:"A",lb:"dark block"},{t:"loc",o:"B",lb:"grey block",dl:.35}]},
-          {d:1.4,stage:1,ov:[{t:"path",pts:[[190,290],[250,200],[250,110],[250,230],[390,230],[390,146]],ghost:{L:{x:390,y:146,a:0,w:40}},lb:"dry run ✓"}]},
-          {d:.7,stage:2,L:{x:250,y:200,a:0,w:56},ov:[]},
-          {d:.55,L:{x:250,y:110,a:0,w:56}},
-          {d:.3,L:{x:250,y:110,a:0,w:40},end:function(){attach("A","L");}},
-          {d:.55,L:{x:250,y:230,a:0,w:40}},
-          {d:.85,stage:3,L:{x:390,y:230,a:0,w:40}},
-          {d:.55,L:{x:390,y:146,a:0,w:40}},
-          {d:.3,L:{x:390,y:146,a:0,w:56},at:function(){detach("A");}},
-          {d:.45,L:{x:390,y:220,a:0,w:56}},
-          {d:1.0,stage:4,L:HOME.L,ov:[{t:"ok",o:"A",lb:"on target"}]},
-          {d:1.8,res:1}]},
-      press:{call:'press("green button", times=2)',res:"ok · pressed 2 times",
-        stages:[["locate","button found"],["check","dry run: reachable"],["press","two strokes, each released"],["verify","count matches: 2"]],
-        objs:function(){return {btn:{x:540,y:TB+10,w:46,h:20,th:0,f:"btn"}};},
-        steps:[
-          {d:1.2,call:1},
-          {d:1.0,stage:0,ov:[{t:"loc",o:"btn",lb:"green button"}]},
-          {d:1.3,stage:1,ov:[{t:"path",pts:[[570,290],[540,180],[540,108]],ghost:{R:{x:540,y:108,a:0,w:10}},lb:"dry run ✓"}]},
-          {d:.65,stage:2,R:{x:540,y:180,a:0,w:10},ov:[{t:"cnt"}]},
-          {d:.4,R:{x:540,y:105,a:0,w:10}},
-          {d:.35,R:{x:540,y:150,a:0,w:10}},
-          {d:.4,R:{x:540,y:105,a:0,w:10}},
-          {d:.4,R:{x:540,y:180,a:0,w:10}},
-          {d:1.0,stage:3,R:HOME.R,ov:[{t:"cnt"},{t:"ok",o:"btn",lb:"2 presses"}]},
-          {d:1.8,res:1}]},
-      stand:{call:'stand_up("tile")',res:"ok · upright in the slot",
-        stages:[["locate","tile and slot found"],["check","hand-over reachable for both arms"],["grasp","left hand holds the tile"],["hand-over","receiver grip confirmed"],["place","set into the slot"],["verify","standing upright"]],
-        objs:function(){return {S:{x:470,y:TB+25,w:14,h:50,th:0,f:"slot"},T:{x:250,y:TB+6,w:50,h:12,th:0,f:"a"}};},
-        steps:[
-          {d:1.0,call:1},
-          {d:1.1,stage:0,ov:[{t:"loc",o:"T",lb:"tile"},{t:"loc",o:"S",lb:"slot",dl:.35}]},
-          {d:1.5,stage:1,ov:[{t:"path",pts:[[190,290],[250,96],[360,250]]},{t:"path",pts:[[570,290],[430,300],[362,262],[472,127]],ghost:{L:{x:360,y:250,a:HALF,w:50},R:{x:362,y:262,a:-Q,w:14}},lb:"dry run ✓"}]},
-          {d:.6,stage:2,L:{x:250,y:190,a:0,w:64},ov:[]},
-          {d:.5,L:{x:250,y:96,a:0,w:64}},
-          {d:.3,L:{x:250,y:96,a:0,w:50},end:function(){attach("T","L");}},
-          {d:.5,L:{x:250,y:200,a:0,w:50}},
-          {d:.9,stage:3,L:{x:360,y:250,a:HALF,w:50}},
-          {d:.7,R:{x:430,y:300,a:-Q,w:40}},
-          {d:.5,R:{x:362,y:262,a:-Q,w:40}},
-          {d:.3,R:{x:362,y:262,a:-Q,w:14},end:function(){detach("T");attach("T","R");}},
-          {d:.35,L:{x:360,y:250,a:HALF,w:66}},
-          {d:.5,L:{x:300,y:250,a:HALF,w:66}},
-          {d:.85,stage:4,L:HOME.L,R:{x:472,y:220,a:-Q,w:14}},
-          {d:.6,R:{x:472,y:127,a:-Q,w:14}},
-          {d:.3,R:{x:472,y:127,a:-Q,w:40},at:function(){detach("T");}},
-          {d:.45,R:{x:520,y:220,a:-Q,w:40}},
-          {d:1.0,stage:5,R:HOME.R,ov:[{t:"ok",o:"T",lb:"upright"}]},
-          {d:1.8,res:1}]}
-    };
-    var ORDER=["carry","press","stand"];
-    var pCode=document.getElementById("tp-code"),pSt=document.getElementById("tp-st"),pRes=document.getElementById("tp-res"),pN=document.getElementById("tp-n");
-    var tlFill=document.getElementById("tl-fill"),tlKnob=document.getElementById("tl-knob"),tlLab=document.getElementById("tl-lab"),T0=[],TT=1,stStarts=[],lastP=-1,lastOn=-2;
-    function tlInit(){T0=[];var acc=0;scene.steps.forEach(function(x){T0.push(acc);acc+=x.d;});TT=acc;stStarts=[];
-      scene.steps.forEach(function(x,i){if(x.stage!=null&&stStarts[x.stage]==null)stStarts[x.stage]=T0[i];});
-      tlLab.innerHTML=scene.stages.map(function(x,i){return '<span style="left:'+(stStarts[i]/TT*100).toFixed(2)+'%">'+x[0]+'</span>';}).join("");lastP=-1;lastOn=-2;}
-    function tlPaint(){var e=si<scene.steps.length?T0[si]+st:TT,p=Math.max(0,Math.min(1,e/TT)),on=-1;
-      if(Math.abs(p-lastP)>.002){lastP=p;tlFill.style.transform="scaleX("+p.toFixed(4)+")";tlKnob.style.left=(p*100).toFixed(2)+"%";}
-      stStarts.forEach(function(t,i){if(e>=t)on=i;});
-      if(on!==lastOn){lastOn=on;Array.prototype.forEach.call(tlLab.children,function(sp,i){sp.classList.toggle("on",i===on);});}}
-    function panelInit(){tlInit();pCode.textContent="";typedN=-1;pRes.classList.remove("show");pRes.querySelector("code").textContent=scene.res;
-      pSt.innerHTML=scene.stages.map(function(x){return '<li data-s="pending"><i></i><span class="nm">'+x[0]+'</span><span class="dd">'+x[1]+'</span></li>';}).join("");
-      pN.textContent=(ORDER.indexOf(key)+1)+" / "+ORDER.length;
-      document.querySelectorAll(".tp-tabs button").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-k")===key?"true":"false");});}
-    function panelStage(i){Array.prototype.forEach.call(pSt.children,function(li,j){li.setAttribute("data-s",j<i?"done":(j===i?"active":"pending"));});}
-    function panelDone(){panelStage(99);pRes.classList.add("show");}
-    function startScene(k){key=k;scene=SC[k];O=scene.objs();arms={L:cp(HOME.L),R:cp(HOME.R)};ov=[];si=-1;st=0;btn={dy:0,count:0,latch:false,lit:false};panelInit();nextStep();}
-    function nextStep(){
-      if(si>=0){var p=scene.steps[si];if(p.L)arms.L=cp(p.L);if(p.R)arms.R=cp(p.R);follow();if(p.call){pCode.textContent=scene.call;}if(p.end)p.end();}
-      si++;
-      if(si>=scene.steps.length){if(loop){startScene(ORDER[(ORDER.indexOf(key)+1)%ORDER.length]);}return;}
-      var c=scene.steps[si];from={L:cp(arms.L),R:cp(arms.R)};
-      if(c.stage!=null)panelStage(c.stage);
-      if(c.ov)ov=c.ov.map(function(o){var x={};for(var q in o)x[q]=o[q];x.t0=time;return x;});
-      if(c.res)panelDone();
-      if(c.at)c.at();
-    }
-    function update(dt){
-      time+=dt;st+=dt;var c=scene.steps[si],guard=0;
-      while(c&&st>=c.d&&guard++<200){st-=c.d;var before=scene;nextStep();if(scene!==before){st=0;}c=scene.steps[si];}
-      if(!c){tlPaint();return;}
-      var k=ease(Math.min(1,st/c.d));
-      if(c.L)arms.L=lerp(from.L,c.L,k); if(c.R)arms.R=lerp(from.R,c.R,k);
-      follow();
-      if(c.call){var n=Math.round(scene.call.length*Math.min(1,st/(c.d*.85)));if(n!==typedN){typedN=n;pCode.textContent=scene.call.slice(0,n);}}
-      if(O.btn){var P=arms.R,dy=(Math.abs(P.x-540)<16)?Math.max(0,Math.min(6,112-P.y)):0;btn.dy=dy;
-        if(dy>=5&&!btn.latch){btn.latch=true;btn.count++;btn.lit=true;} if(dy<1)btn.latch=false;}
-      tlPaint();
-    }
-    function drawLoc(o,el){var t=el-(o.dl||0);if(t<0)return;var ob=O[o.o],b=bb(ob),pad=8+18*Math.max(0,1-t/.45),x0=ob.x-b.hw-pad,x1=ob.x+b.hw+pad,y0=ob.y-b.hh-pad,y1=ob.y+b.hh+pad,L=10;
-      ctx.strokeStyle=C.g;ctx.lineWidth=2.2*s;ctx.lineCap="round";ctx.globalAlpha=Math.min(1,t/.25);
-      [[x0,y0,1,1],[x1,y0,-1,1],[x0,y1,1,-1],[x1,y1,-1,-1]].forEach(function(c){ctx.beginPath();ctx.moveTo(X(c[0]+c[2]*L),Y(c[1]));ctx.lineTo(X(c[0]),Y(c[1]));ctx.lineTo(X(c[0]),Y(c[1]+c[3]*L));ctx.stroke();});
-      label(ob.x,y1+16,o.lb,C.gt);ctx.globalAlpha=1;}
-    function drawPath(o,el){var k=Math.min(1,el/1.0),pts=o.pts,tot=0,seglen=[];for(var i=1;i<pts.length;i++){var l=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seglen.push(l);tot+=l;}
-      var lim=tot*ease(k),acc=0;ctx.setLineDash([5*s,6*s]);ctx.strokeStyle=C.g;ctx.lineWidth=2*s;ctx.beginPath();ctx.moveTo(X(pts[0][0]),Y(pts[0][1]));var end=pts[0];
-      for(var j=1;j<pts.length;j++){var l2=seglen[j-1];if(acc+l2<=lim){ctx.lineTo(X(pts[j][0]),Y(pts[j][1]));acc+=l2;end=pts[j];}else{var f=(lim-acc)/l2;end=[pts[j-1][0]+(pts[j][0]-pts[j-1][0])*f,pts[j-1][1]+(pts[j][1]-pts[j-1][1])*f];ctx.lineTo(X(end[0]),Y(end[1]));break;}}
-      ctx.stroke();ctx.setLineDash([]);ctx.beginPath();ctx.arc(X(end[0]),Y(end[1]),4*s,0,7);ctx.fillStyle=C.g;ctx.fill();
-      if(o.ghost&&k>.45){var ga=.22*Math.min(1,(k-.45)/.4);for(var a in o.ghost)drawArm(a,o.ghost[a],ga,false);}
-      if(o.lb&&k>=1){var last=pts[pts.length-1];label(last[0]+(last[0]>380?-46:46),last[1]+26,o.lb,C.gt);}}
-    function drawOk(o,el){var ob=O[o.o],b=bb(ob),k=Math.min(1,el/.4),r=12*(1-Math.pow(1-k,3)),cx=ob.x,cy=ob.y+b.hh+30;
-      ctx.beginPath();ctx.arc(X(cx),Y(cy),r*s,0,7);ctx.fillStyle=C.g;ctx.fill();
-      if(k>.6){ctx.strokeStyle=C.onG;ctx.lineWidth=2.4*s;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(X(cx-5),Y(cy));ctx.lineTo(X(cx-1),Y(cy-4));ctx.lineTo(X(cx+6),Y(cy+5));ctx.stroke();
-        label(cx+18,cy,o.lb,C.gt,true);}}
-    function drawCnt(){if(!btn.count)return;var cx=540,cy=TB+52;ctx.beginPath();ctx.arc(X(cx-34),Y(cy),11*s,0,7);ctx.fillStyle=C.soft;ctx.fill();ctx.strokeStyle=C.g;ctx.lineWidth=1.5*s;ctx.stroke();
-      font(12,600);ctx.fillStyle=C.gt;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(String(btn.count),X(cx-34),Y(cy));}
-    function draw(){
-      ctx.clearRect(0,0,cv.width,cv.height);
-      box(380,TB-6,700,12,0,C.band,C.line);
-      ["L","R"].forEach(function(k){var sh=SH[k];box(sh.x,(TB+sh.y-8)/2,40,sh.y-8-TB,0,C.band,C.edge);box(sh.x,TB+4,64,8,0,C.edge,null);});
-      for(var k in O){var o=O[k];
-        if(o.f==="slot")box(o.x,o.y,o.w,o.h,0,null,C.muted,[4,4]);
-        else if(o.f==="btn"){box(540,TB+5,46,10,0,C.b,C.edge);box(540,TB+15-btn.dy,28,10,0,btn.lit?C.g:C.muted,C.edge);}
-        else box(o.x,o.y,o.w,o.h,o.th,o.f==="a"?C.a:C.b,C.edge);}
-      var cur=scene.steps[si]||{};
-      drawArm("L",arms.L,1,!!cur.L);drawArm("R",arms.R,1,!!cur.R);
-      ov.forEach(function(o){var el=time-o.t0;if(o.t==="loc")drawLoc(o,el);else if(o.t==="path")drawPath(o,el);else if(o.t==="ok")drawOk(o,el);else if(o.t==="cnt")drawCnt();});
-    }
-    var running=false,last=0,vis=false;
-    function frame(now){if(!running)return;var dt=Math.min(.05,(now-last)/1000);last=now;update(dt);draw();requestAnimationFrame(frame);}
-    function sync(){var want=vis&&!document.hidden&&!REDUCE;if(want&&!running){running=true;last=performance.now();requestAnimationFrame(frame);}else if(!want)running=false;}
-    function staticFrame(k){loop=false;startScene(k);update(200);draw();}
-    colors();size();
-    if(REDUCE){staticFrame("carry");}
-    else{startScene("carry");update(5.2);draw();}
-    document.querySelectorAll(".tp-tabs button").forEach(function(b){b.addEventListener("click",function(){var k=b.getAttribute("data-k");if(REDUCE){staticFrame(k);}else{loop=true;startScene(k);draw();}});});
-    if("IntersectionObserver" in window){new IntersectionObserver(function(es){vis=es[0].isIntersecting;sync();},{threshold:.2}).observe(cv);}else{vis=true;sync();}
-    document.addEventListener("visibilitychange",sync);
-    var rt;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){size();draw();},120);});
-    if(window.matchMedia){var mq=matchMedia("(prefers-color-scheme: dark)");var re=function(){setTimeout(function(){colors();draw();},30);};if(mq.addEventListener)mq.addEventListener("change",re);}
-    if(window.MutationObserver)new MutationObserver(function(){colors();draw();}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme","class","style"]});
-  })();
-})();
-</script>
-
-<script>
-(function(){var bs=[].slice.call(document.querySelectorAll(".pill.soon"));
-  function hideAll(){bs.forEach(function(b){var t=document.getElementById(b.getAttribute("aria-describedby"));if(t)t.hidden=true;});}
-  bs.forEach(function(b){var t=document.getElementById(b.getAttribute("aria-describedby")),tm=null;
-    b.addEventListener("click",function(e){e.stopPropagation();var show=t.hidden;hideAll();t.hidden=!show;clearTimeout(tm);if(show)tm=setTimeout(function(){t.hidden=true;},2500);});});
-  document.addEventListener("click",hideAll);document.addEventListener("keydown",function(e){if(e.key==="Escape")hideAll();});})();
-</script>
-<script>
-(function(){var R=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;if(R)return;
-  [].slice.call(document.querySelectorAll("video[data-auto]")).forEach(function(v){var on=false;v.muted=true;v.loop=true;
-    function go(){if(on&&v.paused&&v.getAttribute("src")){var p=v.play();if(p&&p.catch)p.catch(function(){});}}
-    v.addEventListener("loadedmetadata",go);v.addEventListener("loadeddata",go);
-    if(!("IntersectionObserver" in window)){on=true;go();return;}
-    new IntersectionObserver(function(es){on=es[0].isIntersecting;if(on)go();else v.pause();},{threshold:.05}).observe(v);});})();
-</script>
+<script src="media.js"></script>
+<script src="home.js"></script>
+</body></html>
