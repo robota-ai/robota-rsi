@@ -353,7 +353,7 @@ function plateMesh(parent,w,h,d,fill,edge){var g=new T.Group(),m=new T.Mesh(new 
 })();
 (function(){
   var cv=document.querySelector('canvas.la[data-la="race"]');if(!cv)return;
-  var LEN=3.2,SPM=.42,TG=6.81,TB=10.12;
+  var LEN=3.2,SPM=.42,TG=5.19,TB=12.65;
   var v=cardView(cv,4/3,function(v){
     var trackM=mat(0xEDE9E0,{roughness:.9}),lineM=mat(0x222222);
     [-.45,.45].forEach(function(z){var t=new T.Mesh(new T.BoxGeometry(LEN+.6,.03,.55),trackM);t.position.set(LEN/2,-.015,z);t.receiveShadow=true;v.scene.add(t);});
@@ -365,7 +365,7 @@ function plateMesh(parent,w,h,d,fill,edge){var g=new T.Group(),m=new T.Mesh(new 
     v.rg=plateMesh(v.scene,.3,.3,.3,mat(GREEN,{roughness:.45,emissive:new T.Color(0x1a2a00)}),0x3B6000);v.rg.position.z=.45;
   });
   if(!v)return;
-  var lB=v.lab("","<span>0.00 min</span><small>before consolidation</small>"),lG=v.lab("g","<span>0.00 min</span><small>Robota-Harness</small>");
+  var lB=v.lab("","<span>0.00 min</span><small>without a harness</small>"),lG=v.lab("g","<span>0.00 min</span><small>Robota-Harness</small>");
   var PER=TB*SPM+2.4;
   v.frame=function(){var t=REDUCE?PER-1:(v.time%PER),m=t/SPM,sw=REDUCE?0:Math.sin(v.time*.3)*.18;
     v.cam.position.set(1.6+Math.sin(sw)*.45,2.8,5.0);v.cam.lookAt(1.6,.05,0);

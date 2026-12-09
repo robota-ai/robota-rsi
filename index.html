@@ -1171,9 +1171,9 @@ footer .cite{max-width:900px;margin-inline:auto}
         <p class="foot">Each plate ≈ 1,000 output tokens. Per-episode means over the 101 layouts both versions solve.</p>
       </article>
       <article class="hl rv" style="--d:.12s">
-        <h3>1.49× faster.<br>About 45.5% cheaper.</h3>
-        <div class="vis lav"><canvas class="la" data-la="race" data-fb="6.81 vs 10.12 min" role="img" aria-label="Animation: two runners on parallel tracks. Robota-Harness finishes in 6.81 minutes, compared with 10.12 before consolidation."></canvas><div class="lao"></div></div>
-        <p class="foot">Per-episode time and model cost on 101 jointly successful layouts. Model cost: $1.266 → $0.690.</p>
+        <h3>2.44× faster.<br>62.2% cheaper.</h3>
+        <div class="vis lav"><canvas class="la" data-la="race" data-fb="5.19 vs 12.65 min" role="img" aria-label="Animation: two runners on parallel tracks. Robota-Harness finishes in 5.19 minutes, compared with 12.65 without a harness."></canvas><div class="lao"></div></div>
+        <p class="foot">Opus 5.5 with and without the harness, per-episode means on the layouts both solve. Model cost: $1.372 → $0.519.</p>
       </article>
       <article class="hl rv" style="--d:.16s">
         <h3>Tic-Tac-Toe: 3/10 → 10/10.<br>Make Kong: 0/10 → 10/10.</h3>
@@ -1352,7 +1352,7 @@ footer .cite{max-width:900px;margin-inline:auto}
     </div>
 
     <div class="gains">
-      <div class="gain rv"><div class="g-k">Opus 5.5</div><div class="g-v"><span class="dim">38.5%</span><span class="to">→</span><b>49.4%</b></div><p>1.49× faster, 45.5% lower model cost on jointly solved layouts</p></div>
+      <div class="gain rv"><div class="g-k">Opus 5.5</div><div class="g-v"><span class="dim">38.5%</span><span class="to">→</span><b>49.4%</b></div><p>2.44× faster, 62.2% lower model cost than without a harness</p></div>
       <div class="gain rv" style="--d:.08s"><div class="g-k">GPT-6.2 Astra</div><div class="g-v"><span class="dim">48.5%</span><span class="to">→</span><b>65.3%</b></div><p>Task score 0.563 → 0.717, the same harness used as is</p></div>
       <div class="gain rv" style="--d:.16s"><div class="g-k">PEAR</div><div class="g-v"><span class="dim">16.8%</span><span class="to">→</span><b>24.4%</b></div><p>66.9% fewer total tokens on jointly solved layouts</p></div>
     </div>
@@ -1550,7 +1550,7 @@ footer .cite{max-width:900px;margin-inline:auto}
   </div>
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="r3d.js"></script>
+<script src="r3d.js?v=2"></script>
 <script src="media.js"></script>
 <script src="home.js"></script>
 <script src="home-sections.js"></script>

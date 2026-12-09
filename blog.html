@@ -547,7 +547,7 @@ figcaption{font-size:13px;line-height:1.55;margin-top:10px}
     <section class="sec tldr rv" id="tldr">
       <h2>TL;DR</h2>
       <p>Robota-RSI learns <b>one shared harness</b> from execution feedback while keeping model weights fixed. <b>Pre-training</b> learns a strategy and executable library across RoboDojo tasks. <b>Consolidation</b> packages recurring tool compositions into checked native skills, producing <b>Robota-Harness</b>. The learned harness transfers directly to other backbones and reaches LIBERO through a new platform adapter, profile and tool settings. <b>Post-training</b> adapts an independent strategy for each target task.</p>
-      <p>With Opus 5.5, this raises RoboDojo success from <b>9.1% to 49.4%</b>. On layouts solved before and after consolidation, runs become <b>1.49× faster</b> at <b>45.5% lower estimated model cost</b>. The learned harness also transfers across backbones and improves final RoboWild performance after task-specific post-training.</p>
+      <p>With Opus 5.5, this raises RoboDojo success from <b>9.1% to 49.4%</b>. On layouts solved both with and without the harness, runs become <b>2.44× faster</b> at <b>62.2% lower estimated model cost</b>. The learned harness also transfers across backbones and improves final RoboWild performance after task-specific post-training.</p>
     </section>
     <figure class="rv"><div class="fig">
 <div class="ov" id="ov">
@@ -853,12 +853,12 @@ figcaption{font-size:13px;line-height:1.55;margin-top:10px}
       <p><a href="#r19">Depth Anything 3</a> supplies a learned depth prior. <a href="#r20">RoMa</a> correspondences are triangulated with known camera poses. <a href="#r18">SAM 3</a> supplies text-prompted masks in each view. Masked points are fused in world coordinates, excluding robot pixels, to measure the requested object.</p>
 
       <h3 id="l-accel">Execution efficiency</h3>
-      <p>Consolidation moves repeated operations and their checks into native tools. On the 101 RoboDojo layouts solved by both Opus 5.5 harnesses, output tokens and native control steps decrease even though controller decisions become more frequent.</p>
+      <p>Native tools move repeated operations and their checks out of the model's output. On the 28 RoboDojo layouts Opus 5.5 solves both with and without the harness, every cost falls.</p>
       <div class="levers">
-        <div class="lever"><span class="v">−67.6%</span><b>Output tokens</b><span>Native calls reduce generated output from 18,046 to 5,846 tokens per episode.</span></div>
-        <div class="lever"><span class="v">−25.6%</span><b>Native control steps</b><span>Shared skills reduce mean control steps from 503.25 to 374.19.</span></div>
-        <div class="lever"><span class="v">−45.5%</span><b>Estimated model cost</b><span>Mean model cost falls from $1.266 to $0.690 per episode.</span></div>
-        <div class="lever"><span class="v">1.49×</span><b>Faster execution</b><span>Mean completion time falls from 10.12 to 6.81 minutes.</span></div>
+        <div class="lever"><span class="v">−87.0%</span><b>Output tokens</b><span>Native calls reduce generated output from 31,310 to 4,055 tokens per episode.</span></div>
+        <div class="lever"><span class="v">−65.8%</span><b>Controller decisions</b><span>Mean decisions per episode fall from 42.71 to 14.61.</span></div>
+        <div class="lever"><span class="v">−62.2%</span><b>Estimated model cost</b><span>Mean model cost falls from $1.372 to $0.519 per episode.</span></div>
+        <div class="lever"><span class="v">2.44×</span><b>Faster execution</b><span>Mean completion time falls from 12.65 to 5.19 minutes.</span></div>
       </div>
 
       <h3 id="l-skill">Native tools</h3>
