@@ -339,6 +339,10 @@ footer{padding-block:50px 70px;text-align:center;color:var(--muted);font-size:13
 .rp h3{font-size:20px;letter-spacing:-.02em;margin:12px 0 6px}
 .rp p{margin:0;font-size:15px;line-height:1.5;color:var(--ink-2);max-width:48ch}
 @media (max-width:900px){.fd,.rp{grid-template-columns:1fr}}
+.dl-count{justify-self:center;display:inline-flex;align-items:center;gap:8px;margin:2px 0 0;padding:7px 15px 7px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px;color:var(--ink-2)}
+.dl-count[hidden]{display:none}
+.dl-count b{color:var(--g-text);font-weight:700;font-variant-numeric:tabular-nums}
+.dl-count svg{width:16px;height:16px;fill:none;stroke:var(--g-text);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 <meta property="og:title" content="Robota-Harness: Native Tools">
 <meta property="og:description" content="Explore how perception, motion, checks and recovery compose into reusable Robota-Harness skills.">
@@ -396,6 +400,7 @@ footer{padding-block:50px 70px;text-align:center;color:var(--muted);font-size:13
     <div class="center section-head">
       <h2>Check out our demo!</h2>
       <p class="lede">Everything runs on your machine.</p>
+      <p class="dl-count" id="dlCount" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg><span><b>0</b> demo downloads so far</span></p>
     </div>
     <div class="fd">
       <div class="fd-info">
@@ -813,6 +818,21 @@ document.querySelectorAll(".rt-copy").forEach(function(b){b.addEventListener("cl
   if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,function(){});}
   else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");done();}catch(e){}a.remove();}
 });});
+</script>
+<script>
+/* Demo download counter: the public download counts of the demo files on the GitHub release (no server of ours). */
+(function(){
+  var el=document.getElementById("dlCount"); if(!el||!window.fetch) return;
+  var KEY="robotaDlCount", show=function(n){ if(!(n>0)) return; el.querySelector("b").textContent=n.toLocaleString("en-US"); el.hidden=false; };
+  try{ var c=JSON.parse(sessionStorage.getItem(KEY)||"null"); if(c&&Date.now()-c.t<6e5){ show(c.n); return; } }catch(e){}
+  fetch("https://api.github.com/repos/robota-ai/robota-rsi/releases?per_page=100",{headers:{"Accept":"application/vnd.github+json"}})
+    .then(function(r){ return r.ok?r.json():Promise.reject(r.status); })
+    .then(function(rels){
+      var n=0; rels.forEach(function(r){ (r.assets||[]).forEach(function(a){ if(/^robota-(demo|preview)\.tar\.gz$/.test(a.name)) n+=a.download_count||0; }); });
+      try{ sessionStorage.setItem(KEY,JSON.stringify({n:n,t:Date.now()})); }catch(e){}
+      show(n);
+    }).catch(function(){});
+})();
 </script>
 <script src="tools-code.js?v=5"></script>
 </body>
