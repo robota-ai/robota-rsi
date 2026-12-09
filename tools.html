@@ -315,7 +315,7 @@ footer{padding-block:50px 70px;text-align:center;color:var(--muted);font-size:13
 .rt-lab{display:flex;align-items:center;min-height:40px;font:500 12.5px/1 var(--body);color:#9A9A9A;padding:0 84px 0 16px;border-bottom:1px solid #1E1E1E}
 .rt-code pre{margin:0;padding:14px 16px 16px;overflow-x:auto;font:12px/1.65 var(--code);color:#EDEDED}
 .rt-code .c{color:#7A7A7A;-webkit-user-select:none;user-select:none}
-.rt-copy{position:absolute;top:7px;right:8px;font:500 12px/1 var(--body);padding:7px 11px;border-radius:8px;border:1px solid #333;background:#171717;color:#D0D0D0;cursor:pointer}
+.rt-dl{position:absolute;top:7px;right:72px;font:500 12px/1 var(--body);padding:7px 11px;border-radius:8px;border:1px solid #333;background:#171717;color:#D0D0D0;text-decoration:none}.rt-copy{position:absolute;top:7px;right:8px;font:500 12px/1 var(--body);padding:7px 11px;border-radius:8px;border:1px solid #333;background:#171717;color:#D0D0D0;cursor:pointer}
 .rt-copy:hover{background:#222}
 .rt-copy.ok{color:#B5E05A;border-color:#3d5c00}
 @media (max-width:900px){.rt-grid,.rt-run{grid-template-columns:1fr}}
@@ -389,15 +389,10 @@ footer{padding-block:50px 70px;text-align:center;color:var(--muted);font-size:13
         <li><b>Train your own</b>every call can be saved as chat-format tool-call data for fine-tuning.</li>
       </ul></div>
     </div>
-    <div class="rt-run"><div class="rt-code"><div class="rt-lab">Demo replay</div><button class="rt-copy" type="button" aria-label="Copy commands">Copy</button><pre>curl -LO \
-  https://robota-ai.github.io/robota-rsi/assets/robota-preview.tar.gz
-tar xzf robota-preview.tar.gz &amp;&amp; cd robota-preview
+    <div class="rt-run"><div class="rt-code"><div class="rt-lab" style="padding-right:170px">Demo replay</div><a class="rt-dl" href="assets/robota-preview.tar.gz" download>Download</a><button class="rt-copy" type="button" aria-label="Copy commands">Copy</button><pre>tar xzf robota-preview.tar.gz &amp;&amp; cd robota-preview
 ./robota compare libero_10 3   <span class="c">  # with vs without the demo</span>
 ./robota run libero_10 3       <span class="c">  # step through, turn by turn</span>
-./robota video libero_10 3     <span class="c">  # watch the episode</span></pre></div><div class="rt-code"><div class="rt-lab">Full demo</div><button class="rt-copy" type="button" aria-label="Copy commands">Copy</button><pre>curl -LO \
-  https://robota-ai.github.io/robota-rsi/assets/robota-demo.tar.gz
-tar xzf robota-demo.tar.gz &amp;&amp; cd robota-demo
-./robota setup                 <span class="c">  # builds the image here from official sources, ~1 h</span>
+./robota video libero_10 3     <span class="c">  # watch the episode</span></pre></div><div class="rt-code"><div class="rt-lab">Full demo</div><button class="rt-copy" type="button" aria-label="Copy commands">Copy</button><pre>./robota setup                 <span class="c">  # fetches the full demo, builds the image here, ~1 h</span>
 docker run --gpus all --network host -it \
   -e ANTHROPIC_API_KEY -e OMNI_KIT_ACCEPT_EULA=YES \
   -v $ASSETS:/workspace/RoboDojo/Assets:ro -v $SAM3:/ckpt_sam3:ro \
