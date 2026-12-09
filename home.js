@@ -3,15 +3,49 @@
   var stage = document.getElementById("hstage"), cards = Array.from(hero.querySelectorAll(".hface"));
   var tabs = Array.from(hero.querySelectorAll(".hd")), pauseButton = hero.querySelector(".hpz");
   var videos = cards.map(function (card) { return card.querySelector("video"); });
-  var current = 0, paused = false;
+  var seek = document.getElementById("hero-seek"), elapsed = document.getElementById("hero-elapsed"), duration = document.getElementById("hero-duration");
+  var current = 0, paused = false, scrubbing = null;
+  function clock(seconds) {
+    seconds = Math.max(0, Math.floor(seconds || 0));
+    return Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
+  }
+  function updateSeek() {
+    var v = videos[current], ready = Number.isFinite(v.duration) && v.duration > 0;
+    seek.disabled = !ready;
+    seek.max = ready ? v.duration : 1;
+    if (!scrubbing) seek.value = ready ? v.currentTime : 0;
+    var time = Number(seek.value);
+    seek.style.setProperty("--seek-progress", (ready ? time / v.duration * 100 : 0) + "%");
+    elapsed.textContent = clock(time);
+    duration.textContent = ready ? clock(v.duration) : "--:--";
+    seek.setAttribute("aria-label", "Seek " + tabs[current].querySelector(".t").textContent + " video");
+    seek.setAttribute("aria-valuetext", ready ? clock(time) + " of " + clock(v.duration) : "Loading video");
+  }
+  function finishSeek(resume) {
+    if (!scrubbing) return;
+    var drag = scrubbing;
+    scrubbing = null;
+    if (resume && drag.video === videos[current] && drag.playing) {
+      if (drag.video.currentTime >= drag.video.duration && !M.reducedMotion()) {
+        select((current + 1) % videos.length);
+        return;
+      }
+      M.play(drag.video, { userGesture: true });
+    }
+    updateSeek(); label();
+  }
   videos.forEach(function (video, i) {
     video.loop = false;
     M.register(video, { manual: true, target: stage, autoplay: false, active: false });
     video.addEventListener("timeupdate", function () {
       var fill = tabs[i].querySelector(".pf");
       fill.style.width = video.duration ? Math.min(100, video.currentTime / video.duration * 100) + "%" : "0%";
+      if (i === current) updateSeek();
     });
-    video.addEventListener("ended", function () { if (i === current && !paused && !M.reducedMotion()) select((i + 1) % videos.length); });
+    ["loadedmetadata", "durationchange", "emptied", "seeked"].forEach(function (event) {
+      video.addEventListener(event, function () { if (i === current) updateSeek(); });
+    });
+    video.addEventListener("ended", function () { if (i === current && !scrubbing && !paused && !M.reducedMotion()) select((i + 1) % videos.length); });
   });
   function label() {
     tabs.forEach(function (tab, i) {
@@ -21,15 +55,37 @@
       cards[i].setAttribute("aria-hidden", active ? "false" : "true");
       videos[i].tabIndex = active ? 0 : -1;
     });
-    pauseButton.classList.toggle("paused", paused || M.reducedMotion() && videos[current].paused);
-    pauseButton.setAttribute("aria-label", paused || M.reducedMotion() && videos[current].paused ? "Play demo" : "Pause demo");
+    var showPlay = paused || videos[current].ended || M.reducedMotion() && videos[current].paused;
+    pauseButton.classList.toggle("paused", showPlay);
+    pauseButton.setAttribute("aria-label", showPlay ? "Play demo" : "Pause demo");
   }
   function select(i) {
+    finishSeek(false);
     M.setActive(videos[current], false);
     current = i; paused = false; label();
     M.setActive(videos[i], true, { reset: true });
     M.play(videos[i]);
+    updateSeek();
   }
+  seek.addEventListener("pointerdown", function (event) {
+    if (seek.disabled || event.button !== 0 || scrubbing) return;
+    var v = videos[current];
+    scrubbing = { video: v, playing: !v.paused, pointerId: event.pointerId };
+    seek.setPointerCapture(event.pointerId);
+    M.pause(v);
+  });
+  seek.addEventListener("input", function () {
+    if (seek.disabled) return;
+    videos[current].currentTime = Math.min(Number(seek.value), videos[current].duration);
+    updateSeek();
+  });
+  function releaseSeek(event) {
+    if (scrubbing && event.pointerId === scrubbing.pointerId) finishSeek(true);
+  }
+  seek.addEventListener("pointerup", releaseSeek);
+  seek.addEventListener("pointercancel", releaseSeek);
+  seek.addEventListener("lostpointercapture", releaseSeek);
+  seek.addEventListener("blur", function () { finishSeek(true); });
   tabs.forEach(function (tab, i) {
     tab.addEventListener("click", function () { select(i); });
     tab.addEventListener("keydown", function (event) {
@@ -41,7 +97,10 @@
   cards.forEach(function (card, i) { card.addEventListener("click", function () { if (i !== current) select(i); }); });
   pauseButton.addEventListener("click", function () {
     var v = videos[current];
-    if (paused || M.reducedMotion() && v.paused) { paused = false; M.play(v, { userGesture: true }); }
+    if (paused || v.ended || M.reducedMotion() && v.paused) {
+      if (v.ended) v.currentTime = 0;
+      paused = false; M.play(v, { userGesture: true });
+    }
     else { paused = true; M.pause(v); }
     label();
   });
