@@ -301,6 +301,24 @@ footer{padding-block:50px 70px;text-align:center;color:var(--muted);font-size:13
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ck{color:#C4A3FF}:root:not([data-theme="light"]) .cs{color:#F2B266}:root:not([data-theme="light"]) .cn{color:#7FB2FF}}
 @media (max-width:760px){.tcv-pre{font-size:11px}.tcv-pre .tl i{width:4.5ch;margin-right:10px}}
 :root[data-theme="dark"] .ck{color:#C4A3FF}:root[data-theme="dark"] .cs{color:#F2B266}:root[data-theme="dark"] .cn{color:#7FB2FF}
+
+.rt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:18px}
+.rt-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,2.4vw,30px)}
+.rt-card h3{font-size:22px;letter-spacing:-.02em;margin-bottom:14px}
+.rt-card ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.rt-card li{font-size:15.5px;line-height:1.5;color:var(--ink-2)}
+.rt-card li b{display:block;font-weight:600;color:var(--ink);font-size:15px}
+.rt-link{font-weight:600;color:var(--g-text);text-decoration:none}
+.rt-link:hover{text-decoration:underline}
+.rt-run{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:start}
+.rt-code{position:relative;background:#0B0B0B;border:1px solid #232323;border-radius:16px;min-width:0}
+.rt-lab{display:flex;align-items:center;min-height:40px;font:500 12.5px/1 var(--body);color:#9A9A9A;padding:0 84px 0 16px;border-bottom:1px solid #1E1E1E}
+.rt-code pre{margin:0;padding:14px 16px 16px;overflow-x:auto;font:12px/1.65 var(--code);color:#EDEDED}
+.rt-code .c{color:#7A7A7A}
+.rt-copy{position:absolute;top:7px;right:8px;font:500 12px/1 var(--body);padding:7px 11px;border-radius:8px;border:1px solid #333;background:#171717;color:#D0D0D0;cursor:pointer}
+.rt-copy:hover{background:#222}
+.rt-copy.ok{color:#B5E05A;border-color:#3d5c00}
+@media (max-width:900px){.rt-grid,.rt-run{grid-template-columns:1fr}}
 </style>
 <meta property="og:title" content="Robota-Harness: Native Tools">
 <meta property="og:description" content="Explore how perception, motion, checks and recovery compose into reusable Robota-Harness skills.">
@@ -321,7 +339,7 @@ footer{padding-block:50px 70px;text-align:center;color:var(--muted);font-size:13
 <div class="nav-wrap">
   <div class="bar">
     <a class="logo" href="index.html">Robota-RSI</a>
-    <div class="pills"><a class="pill opt" href="#gallery">Gallery</a><a class="pill opt" href="#library">Library</a><a class="pill opt" href="#patterns">Patterns</a><a class="pill opt" href="assets/robota-rsi-report.pdf">Tech Report</a><a class="pill fill" href="index.html">← Main page</a></div>
+    <div class="pills"><a class="pill opt" href="#gallery">Gallery</a><a class="pill opt" href="#library">Library</a><a class="pill opt" href="#patterns">Patterns</a><a class="pill opt" href="#terminal">Try it</a><a class="pill opt" href="assets/robota-rsi-report.pdf">Tech Report</a><a class="pill fill" href="index.html">← Main page</a></div>
   </div>
 </div>
 
@@ -407,6 +425,41 @@ footer{padding-block:50px 70px;text-align:center;color:var(--muted);font-size:13
       <p class="lede">A shared skill can combine several patterns. The controller chooses a subgoal while the skill runs its operations, checks, and recovery.</p>
     </div>
     <div class="checks" id="checks"></div>
+  </div>
+</section>
+
+<section class="band" id="terminal">
+  <div class="wrap">
+    <div class="center section-head">
+      <h2>Try it in your terminal.</h2>
+      <p class="lede">Everything runs on your machine. The license is checked offline.</p>
+    </div>
+    <div class="rt-grid">
+      <div class="rt-card"><h3>What you need</h3><ul>
+        <li><b>Demo replay</b>any computer with Python 3.9+. No GPU, no key.</li>
+        <li><b>Full harness</b>Linux x86_64, one NVIDIA GPU, Docker with the NVIDIA Container Toolkit, RoboDojo assets and the SAM 3 checkpoint.</li>
+        <li><b>A model</b>your own API key (Anthropic, OpenAI-compatible), or an open model served with vLLM on your GPU.</li>
+        <li><b>A license key</b><a class="rt-link" href="https://github.com/robota-ai/robota-rsi/issues/new?title=Robota-Harness%20access%20request" target="_blank" rel="noopener">request one with the image →</a></li>
+      </ul></div>
+      <div class="rt-card"><h3>What you can do</h3><ul>
+        <li><b>See the difference</b>the same model on the same task, with and without the harness.</li>
+        <li><b>Test any model</b>closed models through their APIs, open models on your own GPU.</li>
+        <li><b>Train your own</b>every call can be saved as chat-format tool-call data for fine-tuning.</li>
+      </ul></div>
+    </div>
+    <div class="rt-run"><div class="rt-code"><div class="rt-lab">Demo replay · any computer</div><button class="rt-copy" type="button" aria-label="Copy commands">Copy</button><pre>curl -LO \
+  https://robota-ai.github.io/robota-rsi/assets/robota-preview.tar.gz
+tar xzf robota-preview.tar.gz &amp;&amp; cd robota-preview
+./robota compare libero_10 3   <span class="c">  # with vs without the harness</span>
+./robota run libero_10 3       <span class="c">  # step through, turn by turn</span></pre></div><div class="rt-code"><div class="rt-lab">Full harness · NVIDIA GPU</div><button class="rt-copy" type="button" aria-label="Copy commands">Copy</button><pre>docker load -i robota-harness.tar
+docker run --gpus all --network host -it -e ROBOTA_LICENSE \
+  -e ANTHROPIC_API_KEY -e OMNI_KIT_ACCEPT_EULA=YES \
+  -v $ASSETS:/workspace/RoboDojo/Assets:ro -v $SAM3:/ckpt_sam3:ro \
+  -v $PWD/runs:/out robota-harness
+robota run robodojo stack_blocks --model anthropic:claude-opus-5-5@high
+robota run robodojo stack_blocks --model openai:Qwen/Qwen3-VL-8B-Instruct
+robota decide --model openai:Qwen/Qwen3-VL-8B-Instruct --task &quot;...&quot; \
+  --image front.png -o train.jsonl <span class="c">  # training data</span></pre></div></div>
   </div>
 </section>
 
@@ -729,6 +782,14 @@ footer{padding-block:50px 70px;text-align:center;color:var(--muted);font-size:13
 </script>
 <script src="tools-gallery-data.js"></script>
 <script src="tools-gallery.js"></script>
+<script>
+document.querySelectorAll(".rt-copy").forEach(function(b){b.addEventListener("click",function(){
+  var t=b.parentNode.querySelector("pre").innerText;
+  var done=function(){b.textContent="Copied";b.classList.add("ok");setTimeout(function(){b.textContent="Copy";b.classList.remove("ok");},1400);};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,function(){});}
+  else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");done();}catch(e){}a.remove();}
+});});
+</script>
 <script src="tools-code.js?v=5"></script>
 </body>
 </html>
