@@ -389,7 +389,8 @@ footer{padding-block:50px 70px;text-align:center;color:var(--muted);font-size:13
         <li><b>Train your own</b>every call can be saved as chat-format tool-call data for fine-tuning.</li>
       </ul></div>
     </div>
-    <div class="rt-run"><div class="rt-code"><div class="rt-lab" style="padding-right:170px">Demo replay</div><a class="rt-dl" href="assets/robota-preview.tar.gz" download>Download</a><button class="rt-copy" type="button" aria-label="Copy commands">Copy</button><pre>tar xzf robota-preview.tar.gz &amp;&amp; cd robota-preview
+    <div class="rt-run"><div class="rt-code"><div class="rt-lab" style="padding-right:170px">Demo replay</div><a class="rt-dl" href="assets/robota-preview.tar.gz" download>Download</a><button class="rt-copy" type="button" aria-label="Copy commands">Copy</button><pre><span hidden>curl -fsSLO https://robota-ai.github.io/robota-rsi/assets/robota-preview.tar.gz
+</span>tar xzf robota-preview.tar.gz &amp;&amp; cd robota-preview
 ./robota compare libero_10 3   <span class="c">  # with vs without the demo</span>
 ./robota run libero_10 3       <span class="c">  # step through, turn by turn</span>
 ./robota video libero_10 3     <span class="c">  # watch the episode</span></pre></div><div class="rt-code"><div class="rt-lab">Full demo</div><button class="rt-copy" type="button" aria-label="Copy commands">Copy</button><pre>./robota setup                 <span class="c">  # fetches the full demo, builds the image here, ~1 h</span>
