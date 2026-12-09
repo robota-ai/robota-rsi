@@ -54,14 +54,14 @@
   box.innerHTML = '<div class="gcv-box"><div class="gcv-head"><div><h3 id="tcv-title"></h3><p class="tcv-src"></p></div>' +
     '<div class="tcv-btns"><button type="button" class="gcv-x tcv-copy">Copy</button><button type="button" class="gcv-x tcv-close" aria-label="Close">Esc</button></div></div>' +
     '<div class="gcv-tabs" role="tablist"></div><pre class="tcv-pre"><code></code></pre>' +
-    '<p class="gcv-note">Verbatim from Robota-Harness <span class="tcv-ver"></span>. The first part is what the model sees, the description and parameters (an <code>@macro</code> block or the base tool\'s spec); the code after it runs when the model calls the tool. Helpers it calls live in the same files.</p></div>';
+    '<p class="gcv-note">The tool\'s own code. The first part is what the model sees, the description and parameters; the code after it runs when the model calls the tool.</p></div>';
   document.body.appendChild(box);
   var cur = null, last = null, loading = null;
 
   var cache = {};
   function load(tool) {
     if (cache[tool]) return cache[tool];
-    cache[tool] = fetch("assets/code/" + encodeURIComponent(tool) + ".json").then(function (r) {
+    cache[tool] = fetch("assets/code/" + encodeURIComponent(tool) + ".json?v=2").then(function (r) {
       if (!r.ok) throw new Error(r.status);
       return r.json();
     }).catch(function (e) { delete cache[tool]; throw e; });
@@ -70,16 +70,16 @@
   function render(D, k) {
     var parts = D.parts, p = parts[k];
     cur = { D: D, k: k };
-    box.querySelector(".tcv-ver").textContent = D.version.split(" · ").slice(0, 2).join(" (") + ")";
-    box.querySelector(".tcv-src").textContent = p.file + " · lines " + p.start + "–" + p.end;
+    var n = 0; parts.forEach(function (q) { n += q.code.split("\n").length; });
+    box.querySelector(".tcv-src").textContent = n + " lines" + (parts.length > 1 ? " in " + parts.length + " parts" : "");
     var tabs = box.querySelector(".gcv-tabs");
     tabs.hidden = parts.length < 2;
     tabs.innerHTML = parts.map(function (q, i) {
-      return '<button type="button" role="tab" data-k="' + i + '" aria-selected="' + (i === k) + '">' + esc(q.fn) + " · " + (q.end - q.start + 1) + " lines</button>";
+      return '<button type="button" role="tab" data-k="' + i + '" aria-selected="' + (i === k) + '">' + esc(q.label) + " · " + q.code.split("\n").length + " lines</button>";
     }).join("");
     var lines = highlight(p.code).split("\n");
     box.querySelector(".tcv-pre code").innerHTML = lines.map(function (l, i) {
-      return '<span class="tl"><i>' + (p.start + i) + "</i>" + (l || " ") + "</span>";
+      return '<span class="tl"><i>' + (i + 1) + "</i>" + (l || " ") + "</span>";
     }).join("");
     box.querySelector(".tcv-pre").scrollTop = 0;
     box.querySelector(".tcv-copy").textContent = "Copy";

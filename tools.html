@@ -59,7 +59,7 @@ section{padding-block:clamp(60px,7vw,88px)}
 .hero h1{grid-column:1;grid-row:1/3;font-size:clamp(48px,5.7vw,76px);letter-spacing:-.04em;line-height:1.03;font-weight:700}
 .hero h1 em{font-style:normal;color:#76B900}
 .hero .lede{grid-column:2;color:#CFCFCF;margin-top:0;max-width:46ch}
-.hstats{grid-column:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:0}
+.hstats{grid-column:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:0}
 .hstats div{display:grid;gap:7px;align-content:start;padding-right:14px;border-right:1px solid #2b2b2b}
 .hstats div:last-child{border:0;padding-right:0}
 .hstats b{font-family:var(--display);font-weight:600;font-size:46px;letter-spacing:-.04em;line-height:1;color:#76B900;font-variant-numeric:tabular-nums}
@@ -327,6 +327,7 @@ footer{padding-block:50px 70px;text-align:center;color:var(--muted);font-size:13
     <h1>Native tools.<br><em>Reusable skills.</em></h1>
     <p class="lede">Robota-RSI consolidates recurring tool sequences into Robota-Harness skills, exposed to the model as native tools with local checks and bounded recovery. One shared library supports the source tasks and initializes task-specific post-training.</p>
     <div class="hstats">
+      <div><b>42</b><small>native tools</small></div>
       <div><b>5</b><small>tool capability families</small></div>
       <div><b>4</b><small>composition patterns</small></div>
       <div><b>1</b><small>shared source harness</small></div>
@@ -353,7 +354,7 @@ footer{padding-block:50px 70px;text-align:center;color:var(--muted);font-size:13
   <div class="wrap">
     <div class="center section-head">
       <h2>Operations become native tools.</h2>
-      <p class="lede">Each native tool packages checked operations behind one call. All 42 tools of Robota-Harness v5.3.1 are here, plus the checks and recovery that run inside them; every card opens its real code. Filter by capability family.</p>
+      <p class="lede">Each native tool packages checked operations behind one call. All 42 tools of Robota-Harness are here, plus the checks and recovery that run inside them; every card opens its real code. Filter by capability family.</p>
     </div>
     <div class="filters" role="group" aria-label="Filter tools by family" id="filters"></div>
     <div class="grid" id="grid"></div>
@@ -725,6 +726,6 @@ footer{padding-block:50px 70px;text-align:center;color:var(--muted);font-size:13
 </script>
 <script src="tools-gallery-data.js"></script>
 <script src="tools-gallery.js"></script>
-<script src="tools-code.js"></script>
+<script src="tools-code.js?v=2"></script>
 </body>
 </html>
