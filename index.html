@@ -1135,7 +1135,7 @@ footer .cite{max-width:900px;margin-inline:auto}
 <main id="content">
 <section class="tldr" id="tldr">
   <div class="wrap">
-    <div class="tl-head rv"><span class="tl-k">TL;DR</span><p><b>One shared harness, evolved through execution.</b> Robota-RSI improves a strategy and tool library while keeping model weights fixed. Pre-training and consolidation produce <b>Robota-Harness</b>, shared across RoboDojo configurations and transferred directly to other backbones. Against Opus 5.5 without a harness, it raises RoboDojo success from 9.1% to <b>49.4%</b>, and on the layouts both solve it runs <b>2.44× faster</b> at <b>$0.52 per episode, 62.2% less</b>. Downstream post-training adapts a separate copy to each new task.</p></div>
+    <div class="tl-head rv"><span class="tl-k">TL;DR</span><p><b>One shared harness, evolved through execution.</b> Robota-RSI improves a strategy and tool library while keeping model weights fixed. Pre-training and consolidation produce <b>Robota-Harness</b>, shared across RoboDojo configurations and transferred directly to other backbones. Against Opus 5.5 without a harness, it raises RoboDojo success from 9.1% to <b>49.4%</b>, and on the layouts both solve it runs <b>2.44× faster</b> at <b>$0.52 per episode, 62.2% less</b>. On LIBERO, with a new platform adapter, it lifts the open-weight base <b>Qwen3.8-27B</b> from 2% to <b>38%</b> success (1/48 → 18/48). Downstream post-training adapts a separate copy to each new task.</p></div>
     <div class="uni tl-uni rv">
       <div class="uni-fig"><svg id="unisvg" viewBox="0 0 640 420" role="img" aria-label="RoboDojo task configurations in six groups, every one connected to the same single harness"></svg></div>
       <div class="uni-big uvis">
