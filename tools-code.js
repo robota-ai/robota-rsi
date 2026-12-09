@@ -1,19 +1,20 @@
-/* Tools page: "View code" on every tool card. Fetches assets/code/<tool>.json on first use and shows the tool's real source. */
+/* Tools page: "Click to View" on every tool card (hover overlay, like the gallery). Fetches assets/code/<tool>.json on first use and shows the tool's real source. */
 (function () {
   var grid = document.getElementById("grid");
   if (!grid) return;
-  var CODE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>';
+  var EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>';
 
   // a button on each card (cards are rendered by the page script before this file runs)
   [].forEach.call(grid.querySelectorAll(".tool"), function (card) {
-    var nm = card.querySelector(".nm"), tags = card.querySelector(".tags");
+    var nm = card.querySelector(".nm"), ico = card.querySelector(".ico");
     var id = card.getAttribute("data-t");
-    if (!id || !tags) return;
+    if (!id || !ico) return;
     var b = document.createElement("button");
     b.type = "button"; b.className = "tcode"; b.setAttribute("data-t", id);
     b.setAttribute("aria-label", "View code: " + (nm ? nm.textContent : id));
-    b.innerHTML = CODE + "<span>View code</span>";
-    tags.appendChild(b);
+    b.innerHTML = EYE + "<span>Click to View</span>";
+    ico.appendChild(b);
+    card.classList.add("has-code");
   });
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -99,7 +100,10 @@
     }, function () { box.querySelector(".tcv-src").textContent = "Could not load the source."; });
   }
   function close() { box.hidden = true; document.body.style.overflow = ""; if (last) last.focus(); }
-  grid.addEventListener("click", function (ev) { var b = ev.target.closest(".tcode"); if (b) open(b.getAttribute("data-t"), b); });
+  grid.addEventListener("click", function (ev) {
+    var card = ev.target.closest(".tool.has-code"); if (!card) return;
+    var b = card.querySelector(".tcode"); open(b.getAttribute("data-t"), b);
+  });
   box.addEventListener("click", function (ev) {
     if (ev.target === box || ev.target.closest(".tcv-close")) return close();
     var t = ev.target.closest("[data-k]"); if (t && cur) return render(cur.D, +t.getAttribute("data-k"));

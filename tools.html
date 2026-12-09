@@ -279,13 +279,16 @@ footer{padding-block:50px 70px;text-align:center;color:var(--muted);font-size:13
 .gcv-note{margin:0;font-size:12.5px;color:var(--muted)}
 @media (max-width:760px){.gal{grid-template-columns:1fr}.gcv{padding:10px}.gcv-box{padding:16px}}
 
-/* View code on each tool card */
+/* Click to View on each tool card: the same hover overlay as the gallery */
 .tags{align-items:center}
-.tcode{margin-left:auto;display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:none;color:var(--ink-2);border-radius:999px;padding:3px 10px 3px 8px;font:600 12px/1.4 var(--body);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
-.tcode svg{width:14px;height:14px;color:var(--g-text)}
-.tcode:hover,.tcode:focus-visible{background:var(--g);border-color:var(--g);color:var(--on-g)}
-.tcode:hover svg,.tcode:focus-visible svg{color:var(--on-g)}
-.tcode:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.tool.has-code{cursor:pointer}
+.tcode{position:absolute;inset:0;z-index:3;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff;font:600 17px/1 var(--display);letter-spacing:-.01em;cursor:pointer;
+  background:rgba(10,10,10,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .25s var(--ease)}
+.tool .ico .tcode svg,.r3 .tool .ico.c3 .tcode svg{width:32px;height:32px;max-width:none;flex:none;visibility:visible;color:var(--g)}
+.tool:hover .tcode,.tcode:focus-visible{opacity:1}
+.tcode:focus-visible{outline:3px solid var(--g);outline-offset:-3px}
+@media (hover:none){.tcode{opacity:1;inset:auto 8px 8px auto;flex-direction:row;font-size:13px;padding:6px 10px;border-radius:9px;gap:5px}.tool .ico .tcode svg,.r3 .tool .ico.c3 .tcode svg{width:17px;height:17px}}
+@media (hover:none) and (max-width:760px){.tcode{inset:auto 5px 5px auto;padding:4px;border-radius:7px}.tcode span{display:none}.tool .ico .tcode svg,.r3 .tool .ico.c3 .tcode svg{width:15px;height:15px}}
 .tcv .gcv-box{max-width:1080px}
 .tcv-src{margin:4px 0 0;font:12.5px/1.4 var(--code);color:var(--muted)}
 .tcv-btns{display:flex;gap:6px;align-self:flex-start}
@@ -726,6 +729,6 @@ footer{padding-block:50px 70px;text-align:center;color:var(--muted);font-size:13
 </script>
 <script src="tools-gallery-data.js"></script>
 <script src="tools-gallery.js"></script>
-<script src="tools-code.js?v=4"></script>
+<script src="tools-code.js?v=5"></script>
 </body>
 </html>
