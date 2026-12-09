@@ -83,7 +83,7 @@ section{padding-block:clamp(60px,7vw,88px)}
 .tool .ico{background:var(--band);border-radius:14px;aspect-ratio:2/1;display:grid;place-items:center;overflow:hidden;position:relative}
 .tool .ico svg{width:100%;height:100%;max-width:200px}
 .tool .ico canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.r3 .tool .ico svg{visibility:hidden}
+.r3 .tool .ico.c3 svg{visibility:hidden}
 .tool .nm{font-family:var(--mono);font-size:16px;font-weight:600;line-height:1.3}
 .tool .d{font-size:14px;color:var(--ink-2);line-height:1.5;overflow-wrap:break-word}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
@@ -242,6 +242,62 @@ footer{padding-block:50px 70px;text-align:center;color:var(--muted);font-size:13
   .pstep{grid-template-columns:18px minmax(0,1fr) 76px;gap:6px 8px;padding:12px}
   .pstep>.pico,.pstep>svg{width:76px}
 }
+
+/* task gallery (recorded pairs + call viewer) */
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.gcard{margin:0}
+.gpair{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:4px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000}
+.gclip{position:relative;aspect-ratio:1/1}
+.gclip video{width:100%;height:100%;object-fit:cover;display:block}
+.gtag{position:absolute;bottom:10px;left:10px;font:600 12px/1 var(--body);padding:6px 9px;border-radius:7px;color:#fff;letter-spacing:-.005em}
+.gfail{background:rgba(190,40,40,.85)}.gpass{background:rgba(70,120,0,.92)}
+.gview{position:absolute;inset:0;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;font:600 20px/1 var(--display);letter-spacing:-.01em;cursor:pointer;
+  background:rgba(10,10,10,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .25s var(--ease)}
+.gview svg{width:40px;height:40px;color:var(--g)}
+.gpair:hover .gview,.gview:focus-visible{opacity:1}
+.gview:focus-visible{outline:3px solid var(--g);outline-offset:-3px}
+@media (hover:none){.gview{opacity:1;inset:auto 10px 10px auto;flex-direction:row;font-size:14px;padding:8px 12px;border-radius:9px;gap:6px}.gview svg{width:20px;height:20px}}
+.gcard figcaption{margin-top:12px;display:grid;gap:3px}
+.gcard figcaption b{font:600 16px/1.3 var(--display);letter-spacing:-.01em}
+.gcard figcaption span{font-size:13.5px;color:var(--muted)}
+.gcv{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:24px}
+.gcv[hidden]{display:none}
+.gcv-box{background:var(--card);color:var(--ink);border-radius:16px;max-width:980px;width:100%;max-height:88vh;display:flex;flex-direction:column;padding:22px 24px;border:1px solid var(--line)}
+.gcv-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.gcv-head h3{margin:0;font:600 20px/1.25 var(--display);letter-spacing:-.015em}
+.gcv-x{border:1px solid var(--line);background:none;color:var(--muted);border-radius:8px;padding:5px 9px;font:600 12px var(--body);cursor:pointer}
+.gcv-tabs{display:flex;gap:6px;margin:14px 0 10px;flex-wrap:wrap}
+.gcv-tabs button{border:1px solid var(--line);background:none;color:var(--ink-2);border-radius:999px;padding:7px 13px;font:600 13px var(--body);cursor:pointer}
+.gcv-tabs button[aria-selected=true]{background:var(--g);border-color:var(--g);color:var(--on-g)}
+.gcv-list{margin:0;padding:0 0 0 2.6em;overflow:auto;flex:1;font:12.5px/1.55 var(--code);background:var(--band);border-radius:10px;padding-top:10px;padding-bottom:10px;padding-right:12px}
+.gcv-list li{margin:0 0 9px;padding-left:4px}
+.gcv-list li::marker{color:var(--muted)}
+.gcv-list code{font:inherit;word-break:break-word}
+.gcv-list .gr{display:block;color:var(--muted)}
+.gf{color:var(--g-text);font-weight:600}.gs{color:#B45309}.gn{color:#2563EB}
+.gcv-end{margin:12px 0 4px;font-size:14px}.gok{color:var(--g-text)}.gno{color:#B42318}
+.gcv-note{margin:0;font-size:12.5px;color:var(--muted)}
+@media (max-width:760px){.gal{grid-template-columns:1fr}.gcv{padding:10px}.gcv-box{padding:16px}}
+
+/* View code on each tool card */
+.tags{align-items:center}
+.tcode{margin-left:auto;display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:none;color:var(--ink-2);border-radius:999px;padding:3px 10px 3px 8px;font:600 12px/1.4 var(--body);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.tcode svg{width:14px;height:14px;color:var(--g-text)}
+.tcode:hover,.tcode:focus-visible{background:var(--g);border-color:var(--g);color:var(--on-g)}
+.tcode:hover svg,.tcode:focus-visible svg{color:var(--on-g)}
+.tcode:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.tcv .gcv-box{max-width:1080px}
+.tcv-src{margin:4px 0 0;font:12.5px/1.4 var(--code);color:var(--muted)}
+.tcv-btns{display:flex;gap:6px;align-self:flex-start}
+.tcv .gcv-tabs[hidden]{display:none}
+.tcv-pre{margin:12px 0 10px;flex:1;min-height:0;overflow:auto;background:var(--band);border-radius:10px;padding:10px 0;font:12.5px/1.55 var(--code);tab-size:4}
+.tcv-pre code{font:inherit;display:block;min-width:max-content}
+.tcv-pre .tl{display:block;white-space:pre;padding-right:16px}
+.tcv-pre .tl i{display:inline-block;width:5.5ch;margin-right:14px;text-align:right;font-style:normal;color:var(--muted);opacity:.7;user-select:none;-webkit-user-select:none}
+.ck{color:#7C3AED;font-weight:600}.cs{color:#B45309}.cn{color:#2563EB}.cc{color:var(--muted);font-style:italic}.cd,.cf{color:var(--g-text);font-weight:600}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ck{color:#C4A3FF}:root:not([data-theme="light"]) .cs{color:#F2B266}:root:not([data-theme="light"]) .cn{color:#7FB2FF}}
+@media (max-width:760px){.tcv-pre{font-size:11px}.tcv-pre .tl i{width:4.5ch;margin-right:10px}}
+:root[data-theme="dark"] .ck{color:#C4A3FF}:root[data-theme="dark"] .cs{color:#F2B266}:root[data-theme="dark"] .cn{color:#7FB2FF}
 </style>
 <meta property="og:title" content="Robota-Harness: Native Tools">
 <meta property="og:description" content="Explore how perception, motion, checks and recovery compose into reusable Robota-Harness skills.">
@@ -262,7 +318,7 @@ footer{padding-block:50px 70px;text-align:center;color:var(--muted);font-size:13
 <div class="nav-wrap">
   <div class="bar">
     <a class="logo" href="index.html">Robota-RSI</a>
-    <div class="pills"><a class="pill opt" href="#library">Library</a><a class="pill opt" href="#patterns">Patterns</a><a class="pill opt" href="assets/robota-rsi-report.pdf">Tech Report</a><a class="pill fill" href="index.html">← Main page</a></div>
+    <div class="pills"><a class="pill opt" href="#gallery">Gallery</a><a class="pill opt" href="#library">Library</a><a class="pill opt" href="#patterns">Patterns</a><a class="pill opt" href="assets/robota-rsi-report.pdf">Tech Report</a><a class="pill fill" href="index.html">← Main page</a></div>
   </div>
 </div>
 
@@ -283,11 +339,21 @@ footer{padding-block:50px 70px;text-align:center;color:var(--muted);font-size:13
   </div>
 </header>
 
+<section id="gallery">
+  <div class="wrap">
+    <div class="center section-head">
+      <h2>Calls, not code.</h2>
+      <p class="lede">Each episode is a short list of native tool calls. Hover a clip to open the calls the model made, with and without Robota-Harness. The code lives in the tools: open any tool below to read it.</p>
+    </div>
+    <div class="gal" id="gal"></div>
+  </div>
+</section>
+
 <section id="library">
   <div class="wrap">
     <div class="center section-head">
       <h2>Operations become native tools.</h2>
-      <p class="lede">Each native tool packages checked operations behind one call. Filter by capability family.</p>
+      <p class="lede">Each native tool packages checked operations behind one call. All 42 tools of Robota-Harness v5.3.1 are here, plus the checks and recovery that run inside them; every card opens its real code. Filter by capability family.</p>
     </div>
     <div class="filters" role="group" aria-label="Filter tools by family" id="filters"></div>
     <div class="grid" id="grid"></div>
@@ -347,24 +413,52 @@ footer{padding-block:50px 70px;text-align:center;color:var(--muted);font-size:13
   var REDUCE=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
   var FAM=[["see","Perception / geometry"],["plan","Planning"],["manip","Manipulation"],["verify","Verification"],["recover","Local recovery"]];
   var TOOLS=[
-    ["locate","see","Localize an object and estimate its geometry.",["operation"]],
+    ["locate","see","Localize an object and estimate its geometry.",["operation","base"]],
+    ["locate_all","see","Find every object of one kind and measure each one.",["operation"]],
+    ["observe","see","Take fresh camera pictures, optionally cropped and zoomed.",["operation","base"]],
+    ["back_project","see","Turn a pixel in a picture into a point in 3-D.",["operation","base"]],
+    ["triangulate","see","Find the 3-D point that one spot shows in two or three cameras.",["operation","base"]],
     ["heights","see","Estimate surface height for manipulation.",["operation"]],
     ["grid_cells","see","Measure cell geometry for placement.",["operation"]],
-    ["reach","plan","Check whether an arm can reach a subgoal endpoint.",["operation"]],
-    ["plan_to","plan","Construct a collision-checked motion.",["operation"]],
+    ["row_end","see","Find where one more piece stands flush at a row's end.",["operation"]],
+    ["row_views","see","Bring both wrist cameras before a row to read its faces.",["operation"]],
+    ["watch_order","see","Watch a demonstrator move objects and record the order.",["operation"]],
+    ["wait_for_change","see","Wait until the picture changes and settles, without spending calls.",["operation"]],
+    ["await_turn","see","Give the turn to the other side and wait for its move.",["operation"]],
+    ["wait","see","Hold both arms still while another arm in the scene moves.",["operation","base"],null,"wait_for_change"],
+    ["measure_hand","see","Measure the robot's own gripper by touching the table.",["operation","switch"]],
+    ["reach","plan","Check whether an arm can reach a subgoal endpoint.",["operation","not offered"]],
+    ["plan_to","plan","Construct a collision-checked motion.",["operation","base"]],
+    ["move_ee","plan","Move one hand through a few poses, refusing collisions.",["operation","base"]],
+    ["home","plan","Return an arm to its start pose, gripper open.",["operation","base"]],
+    ["act","plan","Low-level arm and gripper actions.",["operation","base"]],
+    ["register_program","plan","Register a short Python program over the tool API.",["operation","base"]],
+    ["run_program","plan","Run a registered program within capped steps and time.",["operation","base"]],
     ["pick","manip","Grasp an object for transport.",["operation"]],
+    ["grasp","manip","Take an object with a grasp suited to its shape.",["operation"]],
     ["place","manip","Place the held object at its destination.",["operation"]],
+    ["drop_in","manip","Let the held object go into an open container.",["operation"]],
     ["pour","manip","Tilt a held container to pour its contents.",["operation"]],
     ["insert","manip","Coordinate motion to seat a held part.",["operation"]],
     ["carry","manip","Compose localization, planning, grasping, placement, and verification.",["shared skill"]],
+    ["carry_both","manip","Carry a long body level with both hands.",["operation","switch"]],
     ["stand_up","manip","Coordinate a two-arm handoff with a controller orientation decision.",["shared skill"]],
+    ["tip_over","manip","Topple a standing object so it falls flat, away from the hand.",["operation"]],
+    ["catch","manip","Take an object riding a conveyor as it passes.",["operation","switch"]],
+    ["push","manip","Slide things along the table in a straight line.",["operation"]],
+    ["push_to","manip","Push an item too wide for the jaw to its place.",["operation"]],
+    ["push_bar","manip","Push a long bar with both hands to line objects up.",["operation"]],
+    ["press","manip","Press a button or key with a straight stroke.",["operation"]],
+    ["shut","manip","Push an open drawer or door shut.",["operation","switch"]],
     ["advance","manip","Detect contact from the gap between commanded and measured motion.",["operation"]],
-    ["grip_check","verify","Check that the object remains held.",["check"],"Grip retention","pick"],
-    ["placement_check","verify","Check whether placement reached the intended subgoal.",["check"],"Placement","place"],
-    ["depth_check","verify","Use depth measurements to check geometry.",["check"],"Depth","heights"],
+    ["parallel","manip","Run two single-arm tools at once, one per arm.",["operation","switch"]],
+    ["wrap_up","manip","End pose: grippers open, arms home.",["operation","not offered"]],
+    ["grip_check","verify","Check that the object remains held.",["check","inside tools"],"Grip retention","pick"],
+    ["placement_check","verify","Check whether placement reached the intended subgoal.",["check","inside tools"],"Placement","place"],
+    ["depth_check","verify","Use depth measurements to check geometry.",["check","inside tools"],"Depth","heights"],
     ["nudge","recover","Apply a bounded motion correction.",["operation"]],
     ["park","recover","Move an arm out of the observation area.",["operation"]],
-    ["repick","recover","Retry grasping and placement after a placement check fails.",["bounded recovery"],"Re-pick","pick"]
+    ["repick","recover","Retry grasping and placement after a placement check fails.",["bounded recovery","inside tools"],"Re-pick","pick"]
   ];
   var TB='<line class="tb" x1="10" y1="70" x2="110" y2="70"/>';
   function grip(x,y,anim,open){var o=open||7;return '<g class="'+(anim||"")+'"><rect class="blk" x="'+(x-11)+'" y="'+(y-8)+'" width="22" height="7" rx="2"/><rect class="blk" x="'+(x-3)+'" y="'+(y-20)+'" width="6" height="13" rx="2"/>'+
@@ -411,6 +505,10 @@ footer{padding-block:50px 70px;text-align:center;color:var(--muted);font-size:13
     home:'<path class="ln" d="M60 16 L90 40 V70 H30 V40 Z"/><rect class="gr a-blink" x="54" y="50" width="12" height="20" rx="2"/>',
     reach:TB+'<path class="dash" d="M20 70 A44 44 0 0 1 100 70"/><circle class="blk" cx="60" cy="70" r="5"/><path class="grs a-draw" d="M70 44 L76 50 L88 36"/>',
     done:TB+'<line class="ln" x1="46" y1="70" x2="46" y2="18"/><g class="a-bob"><path class="gr" d="M46 18 H80 L72 28 L80 38 H46 Z"/></g>',
+    shut:TB+'<rect class="soft" x="26" y="26" width="58" height="44" rx="3"/><g class="a-slideb" style="animation-direction:alternate-reverse"><rect class="blk2" x="62" y="44" width="34" height="14" rx="2"/></g><path class="grs a-blink" d="M110 51 H100 M104 46 L99 51 L104 56"/>',
+    triangulate:'<rect class="ln" x="6" y="8" width="20" height="13" rx="3"/><rect class="ln" x="50" y="2" width="20" height="13" rx="3"/><rect class="ln" x="94" y="8" width="20" height="13" rx="3"/><path class="dash a-draw" d="M16 21 L60 60 M60 15 L60 60 M104 21 L60 60"/><circle class="gr a-pop" cx="60" cy="60" r="4.5"/>',
+    register_program:'<rect class="soft" x="22" y="12" width="76" height="56" rx="6"/><path class="grs" d="M46 28 L34 40 L46 52 M74 28 L86 40 L74 52"/><path class="ln" d="M64 26 L56 54"/>',
+    run_program:'<rect class="soft" x="22" y="12" width="76" height="56" rx="6"/><path class="gr a-blink" d="M52 26 L74 40 L52 54 Z"/>',
     measure_hand:TB+'<g class="a-sink">'+gripS(56,44,"",2)+'</g><path class="grs" d="M78 40 V70 M74 48 H82 M74 56 H82 M74 64 H82"/><text class="txtg" x="84" y="30">geometry</text>'
   };
   function fill(id,list,green){var h=list.map(function(n,i){return '<span'+(green&&i%3===0?' class="g"':'')+'>'+n+'()</span>';}).join("");document.getElementById(id).innerHTML=h+h;}
@@ -421,8 +519,8 @@ footer{padding-block:50px 70px;text-align:center;color:var(--muted);font-size:13
   fl.innerHTML='<button type="button" data-f="all" aria-pressed="true">All<b>'+TOOLS.length+'</b></button>'+FAM.map(function(f){return '<button type="button" data-f="'+f[0]+'" aria-pressed="false">'+f[1]+'<b>'+cnt[f[0]]+'</b></button>';}).join("");
   var famName={};FAM.forEach(function(f){famName[f[0]]=f[1];});
   document.getElementById("grid").innerHTML=TOOLS.map(function(t,i){
-    var tags='<span class="tag fam">'+famName[t[1]]+'</span>'+t[3].map(function(g){return '<span class="tag'+(g==="switch"?' sw':'')+'">'+(g==="switch"?"behind a switch":g)+'</span>';}).join("");
-    return '<article class="tool" data-f="'+t[1]+'" data-viz="'+(t[5]||t[0])+'" style="--d:'+((i%8)*0.04).toFixed(2)+'s"><div class="ico"><svg viewBox="0 0 120 84" aria-hidden="true">'+(IC[t[5]||t[0]]||"")+'</svg></div><div class="nm">'+(t[4]||t[0]+'()')+'</div><p class="d">'+t[2]+'</p><div class="tags">'+tags+'</div></article>';}).join("");
+    var tags='<span class="tag fam">'+famName[t[1]]+'</span>'+t[3].map(function(g){var L={"switch":"behind a switch","not offered":"not offered by default","base":"base tool","inside tools":"runs inside tools"};return '<span class="tag'+(g==="switch"||g==="not offered"?' sw':'')+'">'+(L[g]||g)+'</span>';}).join("");
+    return '<article class="tool" data-t="'+t[0]+'" data-f="'+t[1]+'" data-viz="'+(t[5]||t[0])+'" style="--d:'+((i%8)*0.04).toFixed(2)+'s"><div class="ico"><svg viewBox="0 0 120 84" aria-hidden="true">'+(IC[t[5]||t[0]]||"")+'</svg></div><div class="nm">'+(t[4]||t[0]+'()')+'</div><p class="d">'+t[2]+'</p><div class="tags">'+tags+'</div></article>';}).join("");
   fl.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;cur=b.getAttribute("data-f");
     fl.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});
     document.querySelectorAll(".tool").forEach(function(c){c.classList.toggle("out",cur!=="all"&&c.getAttribute("data-f")!==cur);});});
@@ -571,7 +669,7 @@ footer{padding-block:50px 70px;text-align:center;color:var(--muted);font-size:13
   var cards=Array.prototype.slice.call(document.querySelectorAll(".tool")),items=[],W=0,H=0;
   function sz(){var ico=document.querySelector(".tool:not(.out) .ico");if(!ico)return false;var w=Math.max(120,Math.round(ico.clientWidth)),ratio=ico.clientWidth?ico.clientHeight/ico.clientWidth:.5,h=Math.round(w*ratio);if(w===W&&h===H)return false;W=w;H=h;R.setSize(W,H,false);
     items.forEach(function(it){it.c.width=Math.round(W*DPR);it.c.height=Math.round(H*DPR);it.k&&(it.k.cam.aspect=W/H,it.k.cam.updateProjectionMatrix());it.dirty=true;});return true;}
-  cards.forEach(function(card){var name=card.getAttribute("data-viz");if(!B[name])return;var ico=card.querySelector(".ico"),c=document.createElement("canvas");c.setAttribute("aria-hidden","true");ico.appendChild(c);
+  cards.forEach(function(card){var name=card.getAttribute("data-viz");if(!B[name])return;var ico=card.querySelector(".ico"),c=document.createElement("canvas");c.setAttribute("aria-hidden","true");ico.appendChild(c);ico.classList.add("c3");
     items.push({name:name,c:c,ctx:c.getContext("2d"),k:null,up:null,vis:false,t0:Math.random()*3,dirty:true});});
   sz();
   function build(it){it.k=kit();it.k.cam.aspect=W/H;it.k.cam.updateProjectionMatrix();it.up=B[it.name](it.k);}
@@ -625,5 +723,8 @@ footer{padding-block:50px 70px;text-align:center;color:var(--muted);font-size:13
   document.getElementById("filters").addEventListener("click",function(){setTimeout(function(){if(sz())items.forEach(function(it){if(it.vis)draw(it,time);});},60);});
 })();
 </script>
+<script src="tools-gallery-data.js"></script>
+<script src="tools-gallery.js"></script>
+<script src="tools-code.js"></script>
 </body>
 </html>
