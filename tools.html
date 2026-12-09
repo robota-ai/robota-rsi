@@ -437,11 +437,11 @@ footer{padding-block:50px 70px;text-align:center;color:var(--muted);font-size:13
     <div class="rt-grid">
       <div class="rt-card"><h3>What you need</h3><ul>
         <li><b>Demo replay</b>any computer with Python 3.9+. No GPU, no key.</li>
-        <li><b>Full harness</b>Linux x86_64, one NVIDIA GPU, Docker with the NVIDIA Container Toolkit, RoboDojo assets and the SAM 3 checkpoint.</li>
+        <li><b>Full version</b>Linux x86_64, one NVIDIA GPU, Docker with the NVIDIA Container Toolkit, RoboDojo assets and the SAM 3 checkpoint.</li>
         <li><b>A model</b>your own API key (Anthropic, OpenAI-compatible), or an open model served with vLLM on your GPU.</li>
       </ul></div>
       <div class="rt-card"><h3>What you can do</h3><ul>
-        <li><b>See the difference</b>the same model on the same task, with and without the harness.</li>
+        <li><b>See the difference</b>the same model on the same task, with and without Robota.</li>
         <li><b>Test any model</b>closed models through their APIs, open models on your own GPU.</li>
         <li><b>Train your own</b>every call can be saved as chat-format tool-call data for fine-tuning.</li>
       </ul></div>
@@ -449,12 +449,12 @@ footer{padding-block:50px 70px;text-align:center;color:var(--muted);font-size:13
     <div class="rt-run"><div class="rt-code"><div class="rt-lab">Demo replay · any computer</div><button class="rt-copy" type="button" aria-label="Copy commands">Copy</button><pre>curl -LO \
   https://robota-ai.github.io/robota-rsi/assets/robota-preview.tar.gz
 tar xzf robota-preview.tar.gz &amp;&amp; cd robota-preview
-./robota compare libero_10 3   <span class="c">  # with vs without the harness</span>
-./robota run libero_10 3       <span class="c">  # step through, turn by turn</span></pre></div><div class="rt-code"><div class="rt-lab">Full harness · NVIDIA GPU</div><button class="rt-copy" type="button" aria-label="Copy commands">Copy</button><pre>docker load -i robota-harness.tar
+./robota compare libero_10 3   <span class="c">  # with vs without Robota</span>
+./robota run libero_10 3       <span class="c">  # step through, turn by turn</span></pre></div><div class="rt-code"><div class="rt-lab">Full version · NVIDIA GPU</div><button class="rt-copy" type="button" aria-label="Copy commands">Copy</button><pre>docker load -i robota.tar
 docker run --gpus all --network host -it \
   -e ANTHROPIC_API_KEY -e OMNI_KIT_ACCEPT_EULA=YES \
   -v $ASSETS:/workspace/RoboDojo/Assets:ro -v $SAM3:/ckpt_sam3:ro \
-  -v $PWD/runs:/out robota-harness
+  -v $PWD/runs:/out robota
 robota run robodojo stack_blocks --model anthropic:claude-opus-5-5@high
 robota run robodojo stack_blocks --model openai:Qwen/Qwen3-VL-8B-Instruct
 robota decide --model openai:Qwen/Qwen3-VL-8B-Instruct --task &quot;...&quot; \
