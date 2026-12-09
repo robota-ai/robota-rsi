@@ -314,7 +314,7 @@ footer{padding-block:50px 70px;text-align:center;color:var(--muted);font-size:13
 .rt-code{position:relative;background:#0B0B0B;border:1px solid #232323;border-radius:16px;min-width:0}
 .rt-lab{display:flex;align-items:center;min-height:40px;font:500 12.5px/1 var(--body);color:#9A9A9A;padding:0 84px 0 16px;border-bottom:1px solid #1E1E1E}
 .rt-code pre{margin:0;padding:14px 16px 16px;overflow-x:auto;font:12px/1.65 var(--code);color:#EDEDED}
-.rt-code .c{color:#7A7A7A}
+.rt-code .c{color:#7A7A7A;-webkit-user-select:none;user-select:none}
 .rt-copy{position:absolute;top:7px;right:8px;font:500 12px/1 var(--body);padding:7px 11px;border-radius:8px;border:1px solid #333;background:#171717;color:#D0D0D0;cursor:pointer}
 .rt-copy:hover{background:#222}
 .rt-copy.ok{color:#B5E05A;border-color:#3d5c00}
@@ -783,7 +783,9 @@ robota decide --model openai:Qwen/Qwen3-VL-8B-Instruct --task &quot;...&quot; \
 <script src="tools-gallery.js"></script>
 <script>
 document.querySelectorAll(".rt-copy").forEach(function(b){b.addEventListener("click",function(){
-  var t=b.parentNode.querySelector("pre").innerText;
+  var pre=b.parentNode.querySelector("pre").cloneNode(true);
+  [].forEach.call(pre.querySelectorAll(".c"),function(c){c.remove();});   /* no '# ...' comments: zsh would pass them on as arguments */
+  var t=pre.textContent.split("\n").map(function(l){return l.replace(/\s+$/,"");}).join("\n");
   var done=function(){b.textContent="Copied";b.classList.add("ok");setTimeout(function(){b.textContent="Copy";b.classList.remove("ok");},1400);};
   if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,function(){});}
   else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");done();}catch(e){}a.remove();}
