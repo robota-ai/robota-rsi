@@ -206,6 +206,19 @@ sup.n a{text-decoration:none;color:var(--muted)}
 .hpz.paused::before{left:15px;top:12px;width:0;height:0;border-radius:0;background:none;border-style:solid;border-width:6.5px 0 6.5px 10px;border-color:transparent transparent transparent #bdbdbd}
 .hpz.paused::after{display:none}
 .hd:focus-visible,.hpz:focus-visible{outline:2px solid #76B900;outline-offset:2px}
+/* Run it yourself: one short, prominent strip under the hero */
+section.gpu-cta{padding-block:30px 0}
+.gpu-strip{display:flex;align-items:center;gap:16px;padding:14px 14px 14px 16px;border-radius:18px;background:var(--g);color:#000;text-decoration:none;box-shadow:0 14px 36px -22px rgba(118,185,0,.9);transition:transform .2s,box-shadow .2s}
+.gpu-strip:hover{transform:translateY(-2px);box-shadow:0 18px 40px -20px rgba(118,185,0,.95)}
+.gpu-ic{flex:none;width:44px;height:44px;border-radius:12px;background:rgba(0,0,0,.1);display:grid;place-items:center}
+.gpu-ic svg{width:24px;height:24px;fill:none;stroke:#000;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gpu-txt{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;min-width:0}
+.gpu-txt b{font-family:var(--display);font-size:clamp(18px,1.9vw,23px);letter-spacing:-.02em;line-height:1.2}
+.gpu-txt span{font-size:15.5px;color:rgba(0,0,0,.72)}
+.gpu-go{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:8px;background:#000;color:#fff;font:600 14.5px/1 var(--body);padding:12px 18px;border-radius:999px;white-space:nowrap}
+.gpu-go i{font-style:normal;transition:transform .2s}.gpu-strip:hover .gpu-go i{transform:translateX(3px)}
+.gpu-cta + .tldr{padding-top:38px}
+@media (max-width:640px){.gpu-strip{flex-wrap:wrap}.gpu-txt{flex:1 1 calc(100% - 60px)}.gpu-go{width:100%;justify-content:center;margin-left:0}}
 .tldr{padding-block:54px 18px}
 .tl-head{display:flex;gap:16px;align-items:baseline;max-width:920px;margin-bottom:22px}
 .tl-k{font:600 19px/1.45 var(--display);color:var(--g-text);flex:none}
@@ -1133,6 +1146,15 @@ footer .cite{max-width:900px;margin-inline:auto}
   </div>
 </header>
 <main id="content">
+<section class="gpu-cta" id="run-yourself">
+  <div class="wrap">
+    <a class="gpu-strip" href="tools.html#terminal">
+      <span class="gpu-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/><path d="M9.5 3v3.5M14.5 3v3.5M9.5 17.5V21M14.5 17.5V21M3 9.5h3.5M3 14.5h3.5M17.5 9.5H21M17.5 14.5H21"/></svg></span>
+      <span class="gpu-txt"><b>Inference and training, on your own GPU.</b><span>Run Robota-Harness with any model.</span></span>
+      <span class="gpu-go">Try the demo <i aria-hidden="true">→</i></span>
+    </a>
+  </div>
+</section>
 <section class="tldr" id="tldr">
   <div class="wrap">
     <div class="tl-head rv"><span class="tl-k">TL;DR</span><p><b>One shared harness, evolved through execution.</b> Robota-RSI improves a strategy and tool library while keeping model weights fixed. Pre-training and consolidation produce <b>Robota-Harness</b>, shared across RoboDojo configurations and transferred directly to other backbones. Against Opus 5.5 without a harness, it raises RoboDojo success from 9.1% to <b>49.4%</b>, and on the layouts both solve it runs <b>2.44× faster</b> at <b>$0.52 per episode, 62.2% less</b>. On LIBERO, with a new platform adapter, it lifts the open-weight base <b>Qwen3.8-27B</b> from 2% to <b>38%</b> success (1/48 → 18/48). Downstream post-training adapts a separate copy to each new task.</p></div>
