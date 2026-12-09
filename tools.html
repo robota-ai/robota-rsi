@@ -446,11 +446,11 @@ footer{padding-block:50px 70px;text-align:center;color:var(--muted);font-size:13
         <li><b>Train your own</b>every call can be saved as chat-format tool-call data for fine-tuning.</li>
       </ul></div>
     </div>
-    <div class="rt-run"><div class="rt-code"><div class="rt-lab">Demo replay · any computer</div><button class="rt-copy" type="button" aria-label="Copy commands">Copy</button><pre>curl -LO \
+    <div class="rt-run"><div class="rt-code"><div class="rt-lab">Demo replay</div><button class="rt-copy" type="button" aria-label="Copy commands">Copy</button><pre>curl -LO \
   https://robota-ai.github.io/robota-rsi/assets/robota-preview.tar.gz
 tar xzf robota-preview.tar.gz &amp;&amp; cd robota-preview
 ./robota compare libero_10 3   <span class="c">  # with vs without Robota</span>
-./robota run libero_10 3       <span class="c">  # step through, turn by turn</span></pre></div><div class="rt-code"><div class="rt-lab">Full version · NVIDIA GPU</div><button class="rt-copy" type="button" aria-label="Copy commands">Copy</button><pre>docker load -i robota.tar
+./robota run libero_10 3       <span class="c">  # step through, turn by turn</span></pre></div><div class="rt-code"><div class="rt-lab">Full version</div><button class="rt-copy" type="button" aria-label="Copy commands">Copy</button><pre>docker load -i robota.tar
 docker run --gpus all --network host -it \
   -e ANTHROPIC_API_KEY -e OMNI_KIT_ACCEPT_EULA=YES \
   -v $ASSETS:/workspace/RoboDojo/Assets:ro -v $SAM3:/ckpt_sam3:ro \
