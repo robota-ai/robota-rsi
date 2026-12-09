@@ -324,7 +324,7 @@ footer{padding-block:50px 70px;text-align:center;color:var(--muted);font-size:13
 .fd-badge,.rp-badge{display:inline-block;font:600 12.5px/1 var(--body);letter-spacing:.01em;padding:7px 12px;border-radius:999px}
 .fd-badge{background:var(--g);color:var(--on-g)}
 .rp-badge{background:var(--band);color:var(--muted);border:1px solid var(--line)}
-.fd h3{font-family:var(--display);font-size:clamp(28px,3.1vw,40px);line-height:1.08;letter-spacing:-.03em;margin:16px 0 12px}
+.fd h3{font-family:var(--display);font-size:clamp(28px,3.1vw,40px);line-height:1.08;letter-spacing:-.03em;margin:16px 0 20px}
 .fd-lede{font-size:16.5px;line-height:1.5;color:var(--ink-2);margin:0 0 18px;max-width:46ch}
 .fd-feats{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:13px}
 .fd-feats li{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.5;color:var(--ink-2)}
@@ -334,7 +334,7 @@ footer{padding-block:50px 70px;text-align:center;color:var(--muted);font-size:13
 .fd-feats li:first-child svg{fill:var(--on-g);stroke:none}
 .fd-req{margin:0;font-size:13.5px;line-height:1.5;color:var(--muted)}
 .fd-req b{color:var(--ink);font-weight:600;margin-right:4px}
-.fd-req code{font:12.5px var(--code);background:var(--band);border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--ink)}
+.fd-req code{white-space:nowrap;font:12.5px var(--code);background:var(--band);border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--ink)}
 .rp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,2.6vw,36px);align-items:center;margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,2.2vw,28px)}
 .rp h3{font-size:20px;letter-spacing:-.02em;margin:12px 0 6px}
 .rp p{margin:0;font-size:15px;line-height:1.5;color:var(--ink-2);max-width:48ch}
@@ -399,15 +399,14 @@ footer{padding-block:50px 70px;text-align:center;color:var(--muted);font-size:13
     </div>
     <div class="fd">
       <div class="fd-info">
-        <span class="fd-badge">Full demo · the complete experience</span>
+        <span class="fd-badge">Full demo</span>
         <h3>Inference and training,<br>on your own GPU.</h3>
-        <p class="fd-lede">The complete demo, live in the simulator: run any model on real tasks, then turn its runs into training data for your own.</p>
         <ul class="fd-feats">
-          <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></i><div><b>Live inference</b>RoboDojo and LIBERO tasks, run live in the simulator on your GPU, with or without the demo.</div></li>
-          <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/><path d="M9.5 3v3.5M14.5 3v3.5M9.5 17.5V21M14.5 17.5V21M3 9.5h3.5M3 14.5h3.5M17.5 9.5H21M17.5 14.5H21"/></svg></i><div><b>Any model</b>closed models through their APIs (Anthropic, OpenAI-compatible), or open models served with vLLM on your GPU.</div></li>
-          <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg></i><div><b>Train your own</b>every call can be saved as chat-format tool-call data, ready for fine-tuning on your GPU.</div></li>
+          <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></i><div><b>Live inference</b>RoboDojo and LIBERO, live in the simulator.</div></li>
+          <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/><path d="M9.5 3v3.5M14.5 3v3.5M9.5 17.5V21M14.5 17.5V21M3 9.5h3.5M3 14.5h3.5M17.5 9.5H21M17.5 14.5H21"/></svg></i><div><b>Any model</b>API models, or open models with vLLM.</div></li>
+          <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg></i><div><b>Train your own</b>every call saved as fine-tuning data.</div></li>
         </ul>
-        <p class="fd-req"><b>Needs</b> Linux x86_64 and one NVIDIA GPU. <code>robota setup</code> installs the rest; you only request SAM 3 access on Hugging Face.</p>
+        <p class="fd-req"><b>Needs</b> Linux, one NVIDIA GPU, SAM 3 access on Hugging Face. <code>robota setup</code> does the rest.</p>
       </div>
       <div class="rt-code fd-code"><div class="rt-step"><div class="rt-lab">Full demo · install</div><button class="rt-copy" type="button" aria-label="Copy commands">Copy</button><pre><span hidden>curl -fsSLO https://github.com/robota-ai/robota-rsi/releases/latest/download/robota-demo.tar.gz
 tar xzf robota-demo.tar.gz &amp;&amp; cd robota-demo
@@ -419,7 +418,7 @@ robota decide --model openai:Qwen/Qwen3-VL-8B-Instruct --task &quot;...&quot; \
   --image front.png -o train.jsonl <span class="c">  # training data</span></pre></div></div>
     </div>
     <div class="rp">
-      <div class="rp-info"><span class="rp-badge">Demo replay</span><h3>Just looking?</h3><p>Recorded episodes on any computer with Python 3.9+. No GPU, no key. See the same model on the same task with and without the demo, watch the video, or step through it turn by turn.</p></div>
+      <div class="rp-info"><span class="rp-badge">Demo replay</span><h3>Just looking?</h3><p>Any computer with Python 3.9+. No GPU, no key.</p></div>
       <div class="rt-code"><div class="rt-lab">Demo replay</div><button class="rt-copy" type="button" aria-label="Copy commands">Copy</button><pre><span hidden>curl -fsSLO https://github.com/robota-ai/robota-rsi/releases/latest/download/robota-preview.tar.gz
 </span>tar xzf robota-preview.tar.gz &amp;&amp; cd robota-preview
 ./robota compare libero_10 3   <span class="c">  # with vs without the demo</span>
