@@ -61,7 +61,7 @@
   var cache = {};
   function load(tool) {
     if (cache[tool]) return cache[tool];
-    cache[tool] = fetch("assets/code/" + encodeURIComponent(tool) + ".json?v=3").then(function (r) {
+    cache[tool] = fetch("assets/code/" + encodeURIComponent(tool) + ".json?v=4").then(function (r) {
       if (!r.ok) throw new Error(r.status);
       return r.json();
     }).catch(function (e) { delete cache[tool]; throw e; });
