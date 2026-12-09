@@ -319,6 +319,26 @@ footer{padding-block:50px 70px;text-align:center;color:var(--muted);font-size:13
 .rt-copy:hover{background:#222}
 .rt-copy.ok{color:#B5E05A;border-color:#3d5c00}
 @media (max-width:900px){.rt-grid,.rt-run{grid-template-columns:1fr}}
+/* Full demo first and prominent, replay second */
+.fd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,2.6vw,36px);align-items:center;background:linear-gradient(160deg,var(--g-soft),var(--card) 55%);border:2px solid var(--g);border-radius:24px;padding:clamp(22px,3vw,40px);box-shadow:0 18px 50px -28px rgba(118,185,0,.55)}
+.fd-badge,.rp-badge{display:inline-block;font:600 12.5px/1 var(--body);letter-spacing:.01em;padding:7px 12px;border-radius:999px}
+.fd-badge{background:var(--g);color:var(--on-g)}
+.rp-badge{background:var(--band);color:var(--muted);border:1px solid var(--line)}
+.fd h3{font-family:var(--display);font-size:clamp(28px,3.1vw,40px);line-height:1.08;letter-spacing:-.03em;margin:16px 0 12px}
+.fd-lede{font-size:16.5px;line-height:1.5;color:var(--ink-2);margin:0 0 18px;max-width:46ch}
+.fd-feats{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:13px}
+.fd-feats li{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.5;color:var(--ink-2)}
+.fd-feats li b{display:block;font-weight:600;color:var(--ink)}
+.fd-feats i{flex:none;width:34px;height:34px;border-radius:10px;background:var(--g);display:grid;place-items:center}
+.fd-feats svg{width:18px;height:18px;fill:none;stroke:var(--on-g);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.fd-feats li:first-child svg{fill:var(--on-g);stroke:none}
+.fd-req{margin:0;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.fd-req b{color:var(--ink);font-weight:600;margin-right:4px}
+.fd-req code{font:12.5px var(--code);background:var(--band);border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--ink)}
+.rp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,2.6vw,36px);align-items:center;margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,2.2vw,28px)}
+.rp h3{font-size:20px;letter-spacing:-.02em;margin:12px 0 6px}
+.rp p{margin:0;font-size:15px;line-height:1.5;color:var(--ink-2);max-width:48ch}
+@media (max-width:900px){.fd,.rp{grid-template-columns:1fr}}
 </style>
 <meta property="og:title" content="Robota-Harness: Native Tools">
 <meta property="og:description" content="Explore how perception, motion, checks and recovery compose into reusable Robota-Harness skills.">
@@ -377,30 +397,35 @@ footer{padding-block:50px 70px;text-align:center;color:var(--muted);font-size:13
       <h2>Check out our demo!</h2>
       <p class="lede">Everything runs on your machine.</p>
     </div>
-    <div class="rt-grid">
-      <div class="rt-card"><h3>What you need</h3><ul>
-        <li><b>Demo replay</b>any computer with Python 3.9+. No GPU, no key.</li>
-        <li><b>Full demo</b>Linux x86_64 and one NVIDIA GPU; robota setup installs the rest. You only request SAM 3 access on Hugging Face.</li>
-        <li><b>A model</b>your own API key (Anthropic, OpenAI-compatible), or an open model served with vLLM on your GPU.</li>
-      </ul></div>
-      <div class="rt-card"><h3>What you can do</h3><ul>
-        <li><b>See the difference</b>the same model on the same task, with and without the demo.</li>
-        <li><b>Test any model</b>closed models through their APIs, open models on your own GPU.</li>
-        <li><b>Train your own</b>every call can be saved as chat-format tool-call data for fine-tuning.</li>
-      </ul></div>
-    </div>
-    <div class="rt-run"><div class="rt-code"><div class="rt-lab">Demo replay</div><button class="rt-copy" type="button" aria-label="Copy commands">Copy</button><pre><span hidden>curl -fsSLO https://github.com/robota-ai/robota-rsi/releases/latest/download/robota-preview.tar.gz
-</span>tar xzf robota-preview.tar.gz &amp;&amp; cd robota-preview
-./robota compare libero_10 3   <span class="c">  # with vs without the demo</span>
-./robota video libero_10 3     <span class="c">  # watch the episode</span>
-./robota run libero_10 3       <span class="c">  # step through, turn by turn</span></pre></div><div class="rt-code"><div class="rt-step"><div class="rt-lab">Full demo · install</div><button class="rt-copy" type="button" aria-label="Copy commands">Copy</button><pre><span hidden>curl -fsSLO https://github.com/robota-ai/robota-rsi/releases/latest/download/robota-demo.tar.gz
+    <div class="fd">
+      <div class="fd-info">
+        <span class="fd-badge">Full demo · the complete experience</span>
+        <h3>Inference and training,<br>on your own GPU.</h3>
+        <p class="fd-lede">The complete demo, live in the simulator: run any model on real tasks, then turn its runs into training data for your own.</p>
+        <ul class="fd-feats">
+          <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></i><div><b>Live inference</b>RoboDojo and LIBERO tasks, run live in the simulator on your GPU, with or without the demo.</div></li>
+          <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/><path d="M9.5 3v3.5M14.5 3v3.5M9.5 17.5V21M14.5 17.5V21M3 9.5h3.5M3 14.5h3.5M17.5 9.5H21M17.5 14.5H21"/></svg></i><div><b>Any model</b>closed models through their APIs (Anthropic, OpenAI-compatible), or open models served with vLLM on your GPU.</div></li>
+          <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg></i><div><b>Train your own</b>every call can be saved as chat-format tool-call data, ready for fine-tuning on your GPU.</div></li>
+        </ul>
+        <p class="fd-req"><b>Needs</b> Linux x86_64 and one NVIDIA GPU. <code>robota setup</code> installs the rest; you only request SAM 3 access on Hugging Face.</p>
+      </div>
+      <div class="rt-code fd-code"><div class="rt-step"><div class="rt-lab">Full demo · install</div><button class="rt-copy" type="button" aria-label="Copy commands">Copy</button><pre><span hidden>curl -fsSLO https://github.com/robota-ai/robota-rsi/releases/latest/download/robota-demo.tar.gz
 tar xzf robota-demo.tar.gz &amp;&amp; cd robota-demo
 </span>./robota setup                 <span class="c">  # installs everything: Docker, images, assets, weights</span></pre></div><div class="rt-step"><div class="rt-lab">Full demo · start</div><button class="rt-copy" type="button" aria-label="Copy commands">Copy</button><pre>export ANTHROPIC_API_KEY=your-key
 ./robota start                 <span class="c">  # opens the demo</span></pre></div><div class="rt-step"><div class="rt-lab">Full demo · then, inside, for example</div><pre>robota run robodojo stack_blocks --model anthropic:claude-opus-5-5@high
 robota run robodojo stack_blocks --model openai:Qwen/Qwen3-VL-8B-Instruct
 robota run libero_10 3 --model anthropic:claude-opus-5-5@high
 robota decide --model openai:Qwen/Qwen3-VL-8B-Instruct --task &quot;...&quot; \
-  --image front.png -o train.jsonl <span class="c">  # training data</span></pre></div></div></div>
+  --image front.png -o train.jsonl <span class="c">  # training data</span></pre></div></div>
+    </div>
+    <div class="rp">
+      <div class="rp-info"><span class="rp-badge">Demo replay</span><h3>Just looking?</h3><p>Recorded episodes on any computer with Python 3.9+. No GPU, no key. See the same model on the same task with and without the demo, watch the video, or step through it turn by turn.</p></div>
+      <div class="rt-code"><div class="rt-lab">Demo replay</div><button class="rt-copy" type="button" aria-label="Copy commands">Copy</button><pre><span hidden>curl -fsSLO https://github.com/robota-ai/robota-rsi/releases/latest/download/robota-preview.tar.gz
+</span>tar xzf robota-preview.tar.gz &amp;&amp; cd robota-preview
+./robota compare libero_10 3   <span class="c">  # with vs without the demo</span>
+./robota video libero_10 3     <span class="c">  # watch the episode</span>
+./robota run libero_10 3       <span class="c">  # step through, turn by turn</span></pre></div>
+    </div>
   </div>
 </section>
 
