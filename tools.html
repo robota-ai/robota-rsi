@@ -394,13 +394,17 @@ footer{padding-block:50px 70px;text-align:center;color:var(--muted);font-size:13
 tar xzf robota-preview.tar.gz &amp;&amp; cd robota-preview
 ./robota compare libero_10 3   <span class="c">  # with vs without the demo</span>
 ./robota run libero_10 3       <span class="c">  # step through, turn by turn</span>
-./robota video libero_10 3     <span class="c">  # watch the episode</span></pre></div><div class="rt-code"><div class="rt-lab">Full demo</div><button class="rt-copy" type="button" aria-label="Copy commands">Copy</button><pre>docker load -i robota.tar
+./robota video libero_10 3     <span class="c">  # watch the episode</span></pre></div><div class="rt-code"><div class="rt-lab">Full demo</div><button class="rt-copy" type="button" aria-label="Copy commands">Copy</button><pre>curl -LO \
+  https://github.com/robota-ai/robota-rsi/releases/latest/download/robota-demo.tar.gz
+tar xzf robota-demo.tar.gz &amp;&amp; cd robota-demo
+./robota setup                 <span class="c">  # builds the image here from official sources, ~1 h</span>
 docker run --gpus all --network host -it \
   -e ANTHROPIC_API_KEY -e OMNI_KIT_ACCEPT_EULA=YES \
   -v $ASSETS:/workspace/RoboDojo/Assets:ro -v $SAM3:/ckpt_sam3:ro \
   -v $PWD/runs:/out robota
 robota run robodojo stack_blocks --model anthropic:claude-opus-5-5@high
 robota run robodojo stack_blocks --model openai:Qwen/Qwen3-VL-8B-Instruct
+robota run libero_10 3 --model anthropic:claude-opus-5-5@high
 robota decide --model openai:Qwen/Qwen3-VL-8B-Instruct --task &quot;...&quot; \
   --image front.png -o train.jsonl <span class="c">  # training data</span></pre></div></div>
   </div>
