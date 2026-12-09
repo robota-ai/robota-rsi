@@ -380,7 +380,7 @@ footer{padding-block:50px 70px;text-align:center;color:var(--muted);font-size:13
     <div class="rt-grid">
       <div class="rt-card"><h3>What you need</h3><ul>
         <li><b>Demo replay</b>any computer with Python 3.9+. No GPU, no key.</li>
-        <li><b>Full demo</b>Linux x86_64, one NVIDIA GPU, Docker with the NVIDIA Container Toolkit, RoboDojo assets and the SAM 3 checkpoint.</li>
+        <li><b>Full demo</b>Linux x86_64 and one NVIDIA GPU; robota setup installs the rest. You only request SAM 3 access on Hugging Face.</li>
         <li><b>A model</b>your own API key (Anthropic, OpenAI-compatible), or an open model served with vLLM on your GPU.</li>
       </ul></div>
       <div class="rt-card"><h3>What you can do</h3><ul>
@@ -393,11 +393,9 @@ footer{padding-block:50px 70px;text-align:center;color:var(--muted);font-size:13
 </span>tar xzf robota-preview.tar.gz &amp;&amp; cd robota-preview
 ./robota compare libero_10 3   <span class="c">  # with vs without the demo</span>
 ./robota run libero_10 3       <span class="c">  # step through, turn by turn</span>
-./robota video libero_10 3     <span class="c">  # watch the episode</span></pre></div><div class="rt-code"><div class="rt-lab">Full demo</div><button class="rt-copy" type="button" aria-label="Copy commands">Copy</button><pre>./robota setup                 <span class="c">  # fetches the full demo, builds the image here, ~1 h</span>
-docker run --gpus all --network host -it \
-  -e ANTHROPIC_API_KEY -e OMNI_KIT_ACCEPT_EULA=YES \
-  -v $ASSETS:/workspace/RoboDojo/Assets:ro -v $SAM3:/ckpt_sam3:ro \
-  -v $PWD/runs:/out robota
+./robota video libero_10 3     <span class="c">  # watch the episode</span></pre></div><div class="rt-code"><div class="rt-lab">Full demo</div><button class="rt-copy" type="button" aria-label="Copy commands">Copy</button><pre>./robota setup                 <span class="c">  # installs everything: Docker, images, assets, weights</span>
+export ANTHROPIC_API_KEY=your-key
+./robota start                 <span class="c">  # opens the demo</span>
 robota run robodojo stack_blocks --model anthropic:claude-opus-5-5@high
 robota run robodojo stack_blocks --model openai:Qwen/Qwen3-VL-8B-Instruct
 robota run libero_10 3 --model anthropic:claude-opus-5-5@high
