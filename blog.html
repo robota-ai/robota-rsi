@@ -477,7 +477,7 @@ figcaption{font-size:13px;line-height:1.55;margin-top:10px}
   <div class="shell brand"><a href="index.html">Robota-RSI</a><span class="r">Research blog</span></div>
   <div class="hero">
     <a class="back" href="index.html">← Project page</a>
-    <a class="back" href="assets/robota-rsi-report.pdf">Tech Report ↗</a>
+    <a class="back" href="https://arxiv.org/abs/2612.13193">Tech Report ↗</a>
     <a class="back" href="https://github.com/robota-ai/robota" title="Coming in two weeks" aria-label="Code. Coming in two weeks">Code ↗</a>
     <div class="tag">Harness learning</div>
     <h1>Robota-RSI: Training a Unified, Efficient Robot Harness the Way Models Are Trained</h1>
@@ -926,26 +926,27 @@ figcaption{font-size:13px;line-height:1.55;margin-top:10px}
       <p><b>Harness design for robot-use agents.</b> Robot-use agents combine model reasoning with physical control through tools and program interfaces. <a href="https://arxiv.org/abs/2611.34778v1">X-Harness</a> <a href="#r4">[4]</a> studies perception, policy-code structure and model-call scheduling. It evolves policy-code candidates per task and also evaluates shared tool banks and cross-task skill cards.</p>
       <p><b>Reusable programs and skills.</b> SayCan grounds language plans in skill feasibility <a href="#r5">[5]</a>. Code as Policies composes perception and control APIs in programs <a href="#r6">[6]</a>. Voyager and ASPIRE retain experience as reusable skills <a href="#r7">[7]</a> <a href="#r8">[8]</a>. Shared learning is also central to <a href="https://arxiv.org/abs/2610.02204">RPG</a> <a href="#r9">[9]</a>, which refines a common prompt and skill library, and <a href="https://arxiv.org/abs/2610.12369">COAP</a> <a href="#r22">[22]</a>, which improves a shared stateful code library and executes it without a runtime VLM. Robota-RSI retains a model for online subgoal selection and connects shared pre-training to consolidation and task-specific post-training.</p>
       <p><b>Search over agent programs.</b> ADAS <a href="#r10">[10]</a>, GEPA <a href="#r11">[11]</a>, the Darwin Gödel Machine <a href="#r12">[12]</a>, Eureka <a href="#r13">[13]</a>, EmbodiedEvo <a href="#r14">[14]</a> and EmbodiedRSI <a href="#r15">[15]</a> improve agents, prompts, rewards or skills from execution feedback. Robota-RSI applies execution-guided revision to one shared robot harness, evaluated across the whole source suite.</p>
-      <p><b>Model training for robot use.</b> <a href="https://arxiv.org/abs/2611.18562">PEAR</a> <a href="#r1">[1]</a> trains a reasoning model in simulation to use robots. Our transfer experiments improve PEAR's performance through learned instructions and tools while its weights stay fixed. The <a href="assets/robota-rsi-report.pdf#page=16">report's related work</a> places this lifecycle within the broader literature.</p>
+      <p><b>Model training for robot use.</b> <a href="https://arxiv.org/abs/2611.18562">PEAR</a> <a href="#r1">[1]</a> trains a reasoning model in simulation to use robots. Our transfer experiments improve PEAR's performance through learned instructions and tools while its weights stay fixed. The <a href="https://arxiv.org/pdf/2612.13193#page=16">report's related work</a> places this lifecycle within the broader literature.</p>
     </section>
     <section class="sec" id="end">
       <h2>8. Conclusion</h2>
       <p>Robota-RSI learns a shared strategy and library across source tasks, then consolidates them into Robota-Harness. This harness transfers across backbones and provides a stronger starting point for task-specific post-training. The learned instructions and code carry experience forward while model weights remain fixed.</p>
-      <p><a href="assets/robota-rsi-report.pdf">Read the complete report ↗</a> · <a href="index.html">Project page ↗</a></p>
+      <p><a href="https://arxiv.org/abs/2612.13193">Read the complete report ↗</a> · <a href="index.html">Project page ↗</a></p>
     </section>
     <section class="sec cite" id="cite">
       <h2>Citation</h2>
-<pre>@techreport{liu2026robotarsi,
-  title  = {Robota-RSI: Toward Unified Harness Pre-Training, Consolidation,
-            and Post-Training for Robot-Use Agents},
-  author = {Liu, Yunze and Wang, Jing and Cao, Jin and Ge, Haonan and
-            He, Wenkun and Zhang, Zhuoyang and Niu, Dantong and Liu, Yunong and
-            Li, Boyi and Dong, Zhen and Zhu, Yuke and Fan, Linxi and Han, Song and
-            Cai, Han},
-  institution = {NVIDIA},
-  year   = {2026},
-  month  = dec,
-  url    = {https://robota-ai.github.io/robota-rsi/assets/robota-rsi-report.pdf}
+<pre>@misc{liu2026robotarsiunifiedharnesspretraining,
+  title = {Robota-RSI: Toward Unified Harness Pre-Training, Consolidation,
+           and Post-Training for Robot-Use Agents},
+  author = {Yunze Liu and Jing Wang and Jin Cao and Haonan Ge and
+            Wenkun He and Zhuoyang Zhang and Dantong Niu and Yunong Liu and
+            Boyi Li and Zhen Dong and Yuke Zhu and Linxi "Jim" Fan and
+            Song Han and Han Cai},
+  year = {2026},
+  eprint = {2612.13193},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.RO},
+  url = {https://arxiv.org/abs/2612.13193}
 }</pre>
       <h3 id="refs">References</h3>
       <ol class="refs">
