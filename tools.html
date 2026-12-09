@@ -339,7 +339,7 @@ footer{padding-block:50px 70px;text-align:center;color:var(--muted);font-size:13
 <div class="nav-wrap">
   <div class="bar">
     <a class="logo" href="index.html">Robota-RSI</a>
-    <div class="pills"><a class="pill opt" href="#gallery">Gallery</a><a class="pill opt" href="#library">Library</a><a class="pill opt" href="#patterns">Patterns</a><a class="pill opt" href="#terminal">Try it</a><a class="pill opt" href="assets/robota-rsi-report.pdf">Tech Report</a><a class="pill fill" href="index.html">← Main page</a></div>
+    <div class="pills"><a class="pill opt" href="#gallery">Gallery</a><a class="pill opt" href="#library">Library</a><a class="pill opt" href="#patterns">Patterns</a><a class="pill opt" href="#terminal">Demo</a><a class="pill opt" href="assets/robota-rsi-report.pdf">Tech Report</a><a class="pill fill" href="index.html">← Main page</a></div>
   </div>
 </div>
 
@@ -431,15 +431,14 @@ footer{padding-block:50px 70px;text-align:center;color:var(--muted);font-size:13
 <section class="band" id="terminal">
   <div class="wrap">
     <div class="center section-head">
-      <h2>Try it in your terminal.</h2>
-      <p class="lede">Everything runs on your machine. The license is checked offline.</p>
+      <h2>Check out our demo!</h2>
+      <p class="lede">Everything runs on your machine.</p>
     </div>
     <div class="rt-grid">
       <div class="rt-card"><h3>What you need</h3><ul>
         <li><b>Demo replay</b>any computer with Python 3.9+. No GPU, no key.</li>
         <li><b>Full harness</b>Linux x86_64, one NVIDIA GPU, Docker with the NVIDIA Container Toolkit, RoboDojo assets and the SAM 3 checkpoint.</li>
         <li><b>A model</b>your own API key (Anthropic, OpenAI-compatible), or an open model served with vLLM on your GPU.</li>
-        <li><b>A license key</b><a class="rt-link" href="https://github.com/robota-ai/robota-rsi/issues/new?title=Robota-Harness%20access%20request" target="_blank" rel="noopener">request one with the image →</a></li>
       </ul></div>
       <div class="rt-card"><h3>What you can do</h3><ul>
         <li><b>See the difference</b>the same model on the same task, with and without the harness.</li>
@@ -452,7 +451,7 @@ footer{padding-block:50px 70px;text-align:center;color:var(--muted);font-size:13
 tar xzf robota-preview.tar.gz &amp;&amp; cd robota-preview
 ./robota compare libero_10 3   <span class="c">  # with vs without the harness</span>
 ./robota run libero_10 3       <span class="c">  # step through, turn by turn</span></pre></div><div class="rt-code"><div class="rt-lab">Full harness · NVIDIA GPU</div><button class="rt-copy" type="button" aria-label="Copy commands">Copy</button><pre>docker load -i robota-harness.tar
-docker run --gpus all --network host -it -e ROBOTA_LICENSE \
+docker run --gpus all --network host -it \
   -e ANTHROPIC_API_KEY -e OMNI_KIT_ACCEPT_EULA=YES \
   -v $ASSETS:/workspace/RoboDojo/Assets:ro -v $SAM3:/ckpt_sam3:ro \
   -v $PWD/runs:/out robota-harness
