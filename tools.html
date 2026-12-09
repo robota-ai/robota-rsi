@@ -313,7 +313,7 @@ footer{padding-block:50px 70px;text-align:center;color:var(--muted);font-size:13
 .rt-run{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:start}
 .rt-code{position:relative;background:#0B0B0B;border:1px solid #232323;border-radius:16px;min-width:0}
 .rt-lab{display:flex;align-items:center;min-height:40px;font:500 12.5px/1 var(--body);color:#9A9A9A;padding:0 84px 0 16px;border-bottom:1px solid #1E1E1E}
-.rt-code pre{margin:0;padding:14px 16px 16px;overflow-x:auto;font:12px/1.65 var(--code);color:#EDEDED}
+.rt-step{position:relative}.rt-step+.rt-step{border-top:1px solid #1E1E1E}.rt-code pre{margin:0;padding:14px 16px 16px;overflow-x:auto;font:12px/1.65 var(--code);color:#EDEDED}
 .rt-code .c{color:#7A7A7A;-webkit-user-select:none;user-select:none}
 .rt-copy{position:absolute;top:7px;right:8px;font:500 12px/1 var(--body);padding:7px 11px;border-radius:8px;border:1px solid #333;background:#171717;color:#D0D0D0;cursor:pointer}
 .rt-copy:hover{background:#222}
@@ -392,15 +392,15 @@ footer{padding-block:50px 70px;text-align:center;color:var(--muted);font-size:13
     <div class="rt-run"><div class="rt-code"><div class="rt-lab">Demo replay</div><button class="rt-copy" type="button" aria-label="Copy commands">Copy</button><pre><span hidden>curl -fsSLO https://github.com/robota-ai/robota-rsi/releases/latest/download/robota-preview.tar.gz
 </span>tar xzf robota-preview.tar.gz &amp;&amp; cd robota-preview
 ./robota compare libero_10 3   <span class="c">  # with vs without the demo</span>
-./robota run libero_10 3       <span class="c">  # step through, turn by turn</span>
-./robota video libero_10 3     <span class="c">  # watch the episode</span></pre></div><div class="rt-code"><div class="rt-lab">Full demo</div><button class="rt-copy" type="button" aria-label="Copy commands">Copy</button><pre>./robota setup                 <span class="c">  # installs everything: Docker, images, assets, weights</span>
-export ANTHROPIC_API_KEY=your-key
-./robota start                 <span class="c">  # opens the demo</span>
-robota run robodojo stack_blocks --model anthropic:claude-opus-5-5@high
+./robota video libero_10 3     <span class="c">  # watch the episode</span>
+./robota run libero_10 3       <span class="c">  # step through, turn by turn</span></pre></div><div class="rt-code"><div class="rt-step"><div class="rt-lab">Full demo · install</div><button class="rt-copy" type="button" aria-label="Copy commands">Copy</button><pre><span hidden>curl -fsSLO https://github.com/robota-ai/robota-rsi/releases/latest/download/robota-demo.tar.gz
+tar xzf robota-demo.tar.gz &amp;&amp; cd robota-demo
+</span>./robota setup                 <span class="c">  # installs everything: Docker, images, assets, weights</span></pre></div><div class="rt-step"><div class="rt-lab">Full demo · start</div><button class="rt-copy" type="button" aria-label="Copy commands">Copy</button><pre>export ANTHROPIC_API_KEY=your-key
+./robota start                 <span class="c">  # opens the demo</span></pre></div><div class="rt-step"><div class="rt-lab">Full demo · then, inside, for example</div><pre>robota run robodojo stack_blocks --model anthropic:claude-opus-5-5@high
 robota run robodojo stack_blocks --model openai:Qwen/Qwen3-VL-8B-Instruct
 robota run libero_10 3 --model anthropic:claude-opus-5-5@high
 robota decide --model openai:Qwen/Qwen3-VL-8B-Instruct --task &quot;...&quot; \
-  --image front.png -o train.jsonl <span class="c">  # training data</span></pre></div></div>
+  --image front.png -o train.jsonl <span class="c">  # training data</span></pre></div></div></div>
   </div>
 </section>
 
